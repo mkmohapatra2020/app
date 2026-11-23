@@ -10,6 +10,8 @@
  *   GET  /membership/my-ai-credits            object
  *   POST /membership/subscribe                (userService.subscribe)
  *   POST /admin/membership/grant-bonus-credits { userId, credits, reason }
+ *   GET  /admin/users/lookup?email= | ?userId=   user + current plan + credits (admin)
+ *   GET  /admin/memberships/assign/{userId}/{planCode}   assign / change plan (admin, idempotent)
  *
  * MembershipEntitlementResponse = { membership, allocatedCredits, bonusCredits, usedCredits,
  * remainingCredits, maxReferenceImages, priorityQueue, maxConcurrentRequests }.
@@ -28,6 +30,33 @@ const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n :
 const has = (o, ...keys) => pick(o, ...keys) !== undefined;
 const listOf = (v, ...keys) => (Array.isArray(v) ? v : unwrapList(v, ...keys));
 const get = (ep, signal) => api.get(ep, { ...AUTH, signal });
+
+/** Admin user lookup → { userId, email, displayName, role, isActive, planCode, planName, allocated, consumed, remaining }. */
+const toAdminUser = (u) => ({
+  userId: num(pick(u, 'userId', 'id')),
+  email: str(pick(u, 'email')),
+  displayName: str(pick(u, 'displayName', 'name')),
+  role: str(pick(u, 'role')),
+  isActive: pick(u, 'isActive') === true,
+  planCode: str(pick(u, 'planCode')),
+  planName: str(pick(u, 'planName')),
+  allocated: num(pick(u, 'allocated')),
+  consumed: num(pick(u, 'consumed')),
+  remaining: num(pick(u, 'remaining')),
+});
+/** Assign-membership result. */
+const toAssignment = (a) => ({
+  userId: num(pick(a, 'userId')),
+  membershipId: num(pick(a, 'membershipId')),
+  planCode: str(pick(a, 'planCode')),
+  planName: str(pick(a, 'planName')),
+  allocated: num(pick(a, 'allocated')),
+  consumed: num(pick(a, 'consumed')),
+  remaining: num(pick(a, 'remaining')),
+  monthlyCredits: num(pick(a, 'monthlyCredits')),
+  welcomeCredits: num(pick(a, 'welcomeCredits')),
+  membershipCreated: pick(a, 'membershipCreated') === true,
+});
 
 const toMembershipRow = (m) => ({
   id: pick(m, 'membershipId', 'id'),
@@ -88,6 +117,16 @@ class MembershipService {
   myAiCredits({ signal } = {}) { return get(E.MY_AI_CREDITS, signal).then((r) => mapRes(r, (d) => toCredits(unwrap(d) || {}))); }
   /** GET /membership/my-credits — MembershipEntitlementResponse (credits + limits). */
   myCredits({ signal } = {}) { return get(E.MY_CREDITS, signal).then((r) => mapRes(r, (d) => toCredits(unwrap(d) || {}))); }
+  /** Admin: find a user by email (or numeric user ID) with their current plan and AI credits. */
+  lookupUser({ term, signal }) {
+    const t = String(term ?? '').trim();
+    const query = /^\d+$/.test(t) ? { userId: t } : { email: t };
+    return api.get(E.ADMIN_USER_LOOKUP, { ...AUTH, signal, query }).then((r) => mapRes(r, (d) => toAdminUser(unwrap(d) || {})));
+  }
+  /** Admin: assign or change a user's plan (safe to repeat). */
+  assignMembership({ userId, planCode, signal }) {
+    return api.get(E.ASSIGN_MEMBERSHIP, { ...AUTH, signal, arg: { userId, planCode } }).then((r) => mapRes(r, (d) => toAssignment(unwrap(d) || {})));
+  }
   grantBonusCredits({ userId, credits, reason, signal }) { return api.post(E.GRANT_BONUS_CREDITS, { userId: Number(userId), credits: Number(credits), reason }, { ...AUTH, signal }); }
 }
 

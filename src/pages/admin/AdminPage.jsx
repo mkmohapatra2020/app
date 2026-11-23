@@ -54,6 +54,7 @@ export default function AdminPage() {
       </div>
       <div className="admin-tools">
         <NotificationTool />
+        <AssignMembershipTool />
         <GrantCreditsTool />
       </div>
     </PageShell>
@@ -137,6 +138,88 @@ function NotificationTool() {
 }
 
 // Admin only (route is wrapped in RequireAuth admin). Never shown to normal users.
+/** Plans an admin can assign (dbo.MembershipPlans, seed 007): code, name, monthly AI credits. */
+export const ASSIGNABLE_PLANS = [
+  ['FREE', 'Free', 1], ['EXPLORER', 'Explorer', 5], ['MAKER', 'Maker', 15], ['CREATOR', 'Creator', 50],
+  ['BRONZE', 'Bronze', 5], ['SILVER', 'Silver', 15], ['GOLD', 'Gold', 30], ['CORPORATE', 'Corporate', 100],
+];
+
+/** Find a member by email (or user ID), see their plan and credits, and assign a new plan. */
+function AssignMembershipTool() {
+  const [term, setTerm] = useState('');
+  const [plan, setPlan] = useState('');
+  const [confirming, setConfirming] = useState(false);
+  const lookup = useApi((a) => membershipService.lookupUser(a));
+  const assign = useApi((a) => membershipService.assignMembership(a));
+  const { toast } = useToast();
+  const user = lookup.data;
+  const termOk = /^\d+$/.test(term.trim()) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(term.trim());
+  const planName = (code) => ASSIGNABLE_PLANS.find(([c]) => c === code)?.[1] || code || 'No plan';
+
+  const find = async (e) => {
+    e.preventDefault();
+    if (!termOk) return;
+    assign.reset(); setConfirming(false); setPlan('');
+    await lookup.execute({ term });
+  };
+  const doAssign = async () => {
+    if (!user || !plan) return;
+    const res = await assign.execute({ userId: user.userId, planCode: plan });
+    setConfirming(false);
+    if (res.success) {
+      toast(`${user.email} is now on ${planName(plan)}`);
+      refreshMembership();
+      lookup.execute({ term: String(user.userId) });
+    }
+  };
+
+  return (
+    <form className="card form-card" onSubmit={find} noValidate>
+      <h2>Assign membership</h2>
+      <p className="muted">Find a member, check their plan and AI credits, then assign a plan. Used credits are kept; the welcome credit is given only once.</p>
+      <div className="f-row">
+        <TextInput label="Email or user ID" value={term} onChange={(e) => setTerm(e.target.value)} autoComplete="off"
+          error={term && !termOk ? 'Enter an email address or a numeric user ID.' : ''} />
+      </div>
+      <SubmitButton loading={lookup.loading} loadingText="Finding…" disabled={!termOk}>Find user</SubmitButton>
+      <FormAlert>{lookup.error}</FormAlert>
+
+      {user && (
+        <div className="assign-user">
+          <dl className="assign-facts">
+            <div><dt>User</dt><dd>{user.displayName || 'N/A'} <span className="muted">(ID {user.userId})</span></dd></div>
+            <div><dt>Email</dt><dd>{user.email}</dd></div>
+            <div><dt>Status</dt><dd>{user.isActive ? 'Active' : 'Inactive'}{user.role ? ` · ${user.role}` : ''}</dd></div>
+            <div><dt>Current plan</dt><dd>{user.planCode ? planName(user.planCode) : 'No active plan'}</dd></div>
+            <div><dt>AI credits left</dt><dd>{user.remaining} <span className="muted">of {user.allocated}</span></dd></div>
+          </dl>
+          {!user.isActive && <p className="f-alert f-alert-info">This account is inactive. The plan can be assigned, but the user can't sign in until the account is activated.</p>}
+          <Select label="New plan" value={plan} onChange={(e) => { setPlan(e.target.value); setConfirming(false); }}
+            options={[['', 'Choose a plan'], ...ASSIGNABLE_PLANS.map(([c, n, credits]) => [c, `${n} · ${credits} credit${credits === 1 ? '' : 's'} a month${c === user.planCode ? ' (current)' : ''}`])]} />
+          {!confirming ? (
+            <button type="button" className="btn btn-primary" disabled={!plan || assign.loading} onClick={() => setConfirming(true)}>Assign plan</button>
+          ) : (
+            <div className="assign-confirm" role="alertdialog" aria-label="Confirm plan change">
+              <p>Change <b>{user.email}</b> from <b>{user.planCode ? planName(user.planCode) : 'no plan'}</b> to <b>{planName(plan)}</b>?</p>
+              <div className="row-btns">
+                <button type="button" className="btn btn-primary" disabled={assign.loading} onClick={() => void doAssign()}>{assign.loading ? 'Assigning…' : 'OK, assign'}</button>
+                <button type="button" className="btn btn-outline" disabled={assign.loading} onClick={() => setConfirming(false)}>Cancel</button>
+              </div>
+            </div>
+          )}
+          <FormAlert>{assign.error}</FormAlert>
+          {assign.data && (
+            <p className="f-alert f-alert-success" role="status">
+              Assigned {assign.data.planName || planName(assign.data.planCode)}: {assign.data.monthlyCredits} monthly credit{assign.data.monthlyCredits === 1 ? '' : 's'}
+              {assign.data.welcomeCredits ? ` + ${assign.data.welcomeCredits} welcome` : ''} · {assign.data.remaining} left.
+            </p>
+          )}
+        </div>
+      )}
+    </form>
+  );
+}
+
 function GrantCreditsTool() {
   const [v, setV] = useState({ userId: '', credits: '', reason: '' });
   const grant = useApi((a) => membershipService.grantBonusCredits(a));

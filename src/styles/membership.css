@@ -232,3 +232,11 @@
 .mem-join{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:0 0 24px;}
 .mem-join h3{margin:0 0 4px;}
 .mem-join p{margin:0;}
+
+/* Admin · Assign membership */
+.assign-user{display:grid;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);}
+.assign-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 18px;margin:0;}
+.assign-facts dt{font-size:.78rem;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em;}
+.assign-facts dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere;}
+.assign-confirm{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface,#fff);display:grid;gap:10px;}
+.assign-confirm p{margin:0;}

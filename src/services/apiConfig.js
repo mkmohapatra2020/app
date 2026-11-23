@@ -196,6 +196,8 @@ export const BACKEND_ENDPOINTS = {
     MY_AI_CREDITS: '/membership/my-ai-credits',
     MY_CREDITS: '/membership/my-credits',
     GRANT_BONUS_CREDITS: '/admin/membership/grant-bonus-credits',
+    ADMIN_USER_LOOKUP: '/admin/users/lookup',
+    ASSIGN_MEMBERSHIP: ({ userId, planCode }) => `/admin/memberships/assign/${encodeURIComponent(userId)}/${encodeURIComponent(planCode)}`,
   },
   DESIGN: {
     CATEGORIES: '/design-categories',
