@@ -30,6 +30,9 @@ export const tagline = 'Building Skills, Creating Spaces, Connecting Generations
 // Each item lists its links in `groups` (rendered as a dropdown): [to, label, description, icon].
 // `feature` is the highlight card shown in the dropdown. Auxiliary links live in the footer.
 export const mainNav = [
+  // Entry points that feed Design Studio (DIY-first): browse without signing in.
+  { key: 'diy-ideas', label: 'DIY Ideas', to: '/diy-ideas', icon: '⭐' },
+  { key: 'transform', label: 'Transform My Space', to: '/transform-my-space', icon: '✨' },
   {
     key: 'workshops', label: 'DIY Workshops', to: '/workshops', icon: '🔨',
     groups: [
@@ -71,7 +74,7 @@ export const mainNav = [
     key: 'kids', label: 'Kids', to: '/kids', icon: '🧒',
     action: { to: '/image-generator?for=school', label: 'School Project Work' },
   },
-  { key: 'studio', label: 'AI Design Studio', to: '/design-studio', icon: '✨' },
+  { key: 'studio', label: 'Design Studio', to: '/design-studio', icon: '🎨' },
 ];
 
 // Flat [to, label] list of every header link (used for section highlighting).
@@ -267,7 +270,9 @@ export const footerLinks = [
   ['/outdoor', 'Outdoor Living'],
   ['/seniors', 'Seniors'],
   ['/kids', 'Kids'],
-  ['/design-studio', 'AI Design Studio'],
+  ['/design-studio', 'Design Studio'],
+  ['/diy-ideas', 'DIY Ideas'],
+  ['/transform-my-space', 'Transform My Space'],
 ];
 
 // Footer "More": auxiliary links kept out of the header.

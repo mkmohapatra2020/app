@@ -381,3 +381,10 @@
 .elder-empty{background:var(--surface);border:2px dashed var(--elder-border);border-radius:22px;padding:26px;margin-bottom:22px;}
 .elder-empty p{margin:0 0 10px;}
 .hr-empty{color:#CDBE9F;border:1px dashed rgba(225,169,76,.35);border-radius:16px;padding:22px;text-align:center;margin:0;}
+
+/* Design Studio: "What would you like to do?" goal chips above the categories. */
+.studio-goals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;}
+.studio-goal{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;}
+.studio-goal:hover{border-color:var(--forest-soft);}
+.studio-goal.sel{background:var(--forest);border-color:var(--forest);color:#fff;}
+.studio-goal:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}

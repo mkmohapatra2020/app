@@ -1,0 +1,84 @@
+/* DIY Ideas & Transform My Space pages (and the home "Design Before You Build" cards). */
+.ideas-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 28px;}
+.ideas-ctas .btn{min-height:44px;}
+.ideas-section{margin:0 0 36px;}
+.ideas-section > h2,.ideas-faq > h2,.ideas-next > h2{font:600 1.5rem 'Fraunces',serif;margin:0 0 8px;}
+.ideas-section > p{max-width:72ch;line-height:1.65;}
+
+.idea-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;}
+.idea-card{height:100%;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card,#fffdf6);}
+.idea-card-img{display:block;aspect-ratio:4/3;overflow:hidden;background:var(--parchment-deep);}
+.idea-card-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.idea-card-img .ba{height:100%;}
+.idea-card-body{display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px;flex:1;}
+.idea-card-title{font:600 1.2rem 'Fraunces',serif;margin:0;}
+.idea-card-title a{color:var(--heading,var(--ink));text-decoration:none;}
+.idea-card-title a:hover,.idea-card-title a:focus-visible{text-decoration:underline;}
+.idea-card-body > p{margin:0;color:var(--ink-soft);line-height:1.5;}
+.idea-story{font-size:.92rem;}
+.idea-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px;}
+.idea-card-actions .btn{min-height:44px;}
+
+.idea-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:0;}
+.idea-facts dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);}
+.idea-facts dd{margin:2px 0 0;font-weight:600;font-size:.92rem;}
+/* Level is written out in text, so colour is only a hint (not the sole carrier of meaning). */
+.idea-level{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.82rem;border:1px solid currentColor;}
+.idea-level-easy{color:#1f5c37;}
+.idea-level-moderate{color:#7a4a05;}
+.idea-level-advanced{color:#8a1c1c;}
+
+.idea-detail{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:28px;align-items:start;margin:0 0 32px;}
+.idea-detail-img{margin:0;border-radius:var(--radius);overflow:hidden;}
+.idea-detail-img img{width:100%;height:auto;display:block;}
+.idea-detail-img figcaption{font-size:.85rem;color:var(--ink-soft);padding:8px 2px 0;}
+.idea-detail-facts{display:grid;gap:12px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card,#fffdf6);}
+.idea-detail-facts .btn{min-height:44px;}
+.ideas-list{padding-left:20px;line-height:1.8;}
+.ideas-steps{padding-left:22px;line-height:1.7;max-width:72ch;}
+.ideas-steps li{margin:0 0 6px;}
+
+.ideas-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin:0 0 36px;padding:22px 24px;border-radius:var(--radius);background:var(--teak);color:var(--parchment);}
+.ideas-band h2{font:600 1.3rem 'Fraunces',serif;margin:0 0 4px;color:var(--parchment);}
+.ideas-band p{margin:0;color:var(--parchment);opacity:.92;max-width:60ch;}
+.ideas-band .btn{min-height:44px;}
+
+.ideas-faq{margin:0 0 36px;}
+.ideas-faq details{border-bottom:1px solid var(--line);padding:4px 0;}
+.ideas-faq summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;}
+.ideas-faq summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px;}
+.ideas-faq details p{margin:0 0 12px;line-height:1.6;color:var(--ink-soft);max-width:72ch;}
+
+.ideas-next ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.ideas-next-card{display:grid;gap:4px;padding:16px 18px;min-height:44px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--card,#fffdf6);transition:border-color .2s;}
+.ideas-next-card:hover{border-color:var(--teal);}
+.ideas-next-card:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.ideas-next-card > span{font-size:1.5rem;}
+.ideas-next-card strong{font:600 1.05rem 'Fraunces',serif;}
+.ideas-next-card small{color:var(--ink-soft);}
+
+/* Home: Design Before You Build */
+.dbyb{padding:56px 0 24px;}
+.dbyb-head{text-align:center;margin:0 auto 26px;max-width:60ch;}
+.dbyb-head h2{font:600 clamp(1.6rem,3vw,2.2rem) 'Fraunces',serif;margin:6px 0;}
+.dbyb-head p{color:var(--ink-soft);margin:0;}
+.dbyb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;}
+.dbyb-card{position:relative;display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--teak);color:var(--parchment);min-height:320px;}
+.dbyb-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;}
+.dbyb-card-body{position:relative;margin-top:auto;padding:24px;background:linear-gradient(transparent,rgba(36,23,8,.88) 35%);}
+.dbyb-card h3{font:600 1.6rem 'Fraunces',serif;margin:0 0 6px;color:var(--parchment);}
+.dbyb-card p{margin:0 0 14px;color:var(--parchment);}
+.dbyb-card .btn{min-height:44px;}
+
+@media (max-width:1000px){.idea-grid,.ideas-next ul{grid-template-columns:repeat(2,minmax(0,1fr));}.idea-detail{grid-template-columns:1fr;}}
+@media (max-width:640px){.idea-grid,.ideas-next ul,.dbyb-grid{grid-template-columns:1fr;}.idea-facts{grid-template-columns:1fr 1fr;}.dbyb-card{min-height:260px;}}
+@media (prefers-reduced-motion:reduce){.ideas-next-card{transition:none;}}
+
+/* .btn-small (sections.css) paints small buttons gold: keep outline buttons transparent here. */
+.ideas-page .btn-outline.btn-small{background:transparent;}
+.ideas-page .btn-outline.btn-small:hover{background:var(--teal-deep);color:#fff;}
+:root[data-theme="dark"] .ideas-page .btn-outline.btn-small:hover{background:var(--accent-text);color:#10201F;}
+/* Dark theme: lighter level colours for contrast on dark cards. */
+:root[data-theme="dark"] .idea-level-easy{color:#9BDDB1;}
+:root[data-theme="dark"] .idea-level-moderate{color:#F0C784;}
+:root[data-theme="dark"] .idea-level-advanced{color:#F4A3A3;}

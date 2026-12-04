@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import Hero from '../sections/Hero.jsx';
+import DesignBeforeYouBuild from '../sections/DesignBeforeYouBuild.jsx';
 import LazySection from '../components/common/LazySection.jsx';
 import ErrorBoundary from '../components/common/ErrorBoundary.jsx';
 import useHashScroll from '../hooks/useHashScroll.js';
@@ -51,6 +52,7 @@ export default function HomePage() {
     <>
       <ErrorBoundary inline name="banner"><Hero /></ErrorBoundary>
       <main id="main">
+        <ErrorBoundary inline name="design before you build"><DesignBeforeYouBuild /></ErrorBoundary>
         {SECTIONS.map((s) => <LazySection key={s.name} {...s} />)}
       </main>
       {afterLoaded && <Suspense fallback={null}><NudgeModal /></Suspense>}

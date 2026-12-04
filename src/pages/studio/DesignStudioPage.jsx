@@ -41,8 +41,8 @@ export default function DesignStudioPage() {
   const onResubmit = (req) => { setResume(req); setTab('new'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   return (
-    <PageShell className="studio" title="AI Design Studio" eyebrow="Design before you build" crumbs={[[null, 'AI Design Studio']]}
-      intro="Upload photos of your space and a few reference images, pick what you want to build, and our AI creates a concept you can refine with the Weekend-Live team.">
+    <PageShell className="studio" title="Design Studio" eyebrow="Design before you build" crumbs={[[null, 'Design Studio']]}
+      intro="Choose what you want to create, upload photos of your space and a few reference images, and our AI creates a concept you can refine with the Weekend-Live team.">
       <div className="tabs" role="tablist" aria-label="Design studio">
         {TABS.map(([id, label]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={`tab${tab === id ? ' sel' : ''}`} onClick={() => { setTab(id); if (id !== 'new') history.reload(); }}>

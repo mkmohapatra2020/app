@@ -1,16 +1,27 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import useResource from '../../hooks/useResource.js';
 import { designService } from '../../services/designService.js';
 import { aiWorkflowService as W } from '../../services/aiWorkflowService.js';
 import { membershipService } from '../../services/membershipService.js';
 import { preparePhoto } from '../../utils/photo.js';
+import { isGuest } from '../../services/guestKey.js';
 import { fmtMoney } from './RequestCard.jsx';
 
 // Only the request id is kept across a refresh (never SAS links or files).
 const DRAFT_KEY = 'wl:viz-draft';
 const readDraftId = () => { try { return sessionStorage.getItem(DRAFT_KEY) || ''; } catch { return ''; } };
 const writeDraftId = (id) => { try { if (id) sessionStorage.setItem(DRAFT_KEY, id); else sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ } };
+
+// "What would you like to do?" — optional goal that narrows the category list (category codes in
+// src/data/studioCategories.js). Backend, storage and quotas are unchanged.
+const GOALS = [
+  { id: 'build', icon: '🔨', label: 'Build Something', cats: ['product', 'family-diy', 'heritage', 'kids-diy'] },
+  { id: 'transform', icon: '🏡', label: 'Transform My Space', cats: ['elevation', 'terrace', 'pergola', 'gazebo'] },
+  { id: 'outdoor', icon: '🌿', label: 'Outdoor Living', cats: ['pergola', 'gazebo', 'terrace'] },
+  { id: 'senior', icon: '👵', label: 'Senior-Friendly Upgrade', cats: ['senior'] },
+  { id: 'kids', icon: '🧒', label: 'Kids Project', cats: ['kids-diy'] },
+];
 
 const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'AED'];
 const OUTPUT_TYPES = ['Realistic render', 'Concept sketch', 'Product render', 'Lifestyle scene'];
@@ -58,6 +69,13 @@ let uid = 0;
 export default function NewDesignForm({ resume, onSubmitted }) {
   const navigate = useNavigate();
   const location = useLocation();
+  // From DIY Ideas / Transform My Space: ?goal=&category=&idea= pre-select the goal and category
+  // and suggest an idea (all optional; the user can change everything).
+  const [params] = useSearchParams();
+  const linkedCategory = params.get('category') || '';
+  const linkedIdea = (params.get('idea') || '').slice(0, 1000);
+  const fromIdea = !resume && !!(linkedCategory || linkedIdea);
+  const [goal, setGoal] = useState(() => (GOALS.some((g) => g.id === params.get('goal')) ? params.get('goal') : ''));
   const cats = useResource('design-categories', (a) => designService.categories(a), { fallback: [] });
   const categories = cats.data || [];
 
@@ -78,7 +96,7 @@ export default function NewDesignForm({ resume, onSubmitted }) {
 
   // Resume: a ChangesRequested request (same id) or the draft saved for this tab.
   useEffect(() => {
-    const id = resume?.id || readDraftId();
+    const id = resume?.id || (fromIdea ? '' : readDraftId());
     if (!id) return undefined;
     const c = new AbortController();
     W.detail({ id, signal: c.signal }).then((r) => {
@@ -100,6 +118,19 @@ export default function NewDesignForm({ resume, onSubmitted }) {
   }, [form._typeId, categories]);
 
   useEffect(() => { if (fieldSet) setCampaign((c) => ({ ...defaults(fieldSet), ...c })); }, [category?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Apply the linked category and idea once the catalogue has loaded.
+  const applied = useRef(false);
+  useEffect(() => {
+    if (!fromIdea || applied.current || !categories.length) return;
+    applied.current = true;
+    const c = categories.find((x) => x.id === linkedCategory);
+    setForm((f) => ({ ...f, categoryId: c ? c.id : f.categoryId, prompt: f.prompt || linkedIdea }));
+  }, [categories]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Categories for the chosen goal (the selected one always stays visible).
+  const goalCats = GOALS.find((g) => g.id === goal)?.cats;
+  const shownCategories = goalCats ? categories.filter((c) => goalCats.includes(c.id) || c.id === form.categoryId) : categories;
   const filesRef = useRef(files);
   filesRef.current = files;
   useEffect(() => () => { ctrl.current?.abort(); filesRef.current.forEach((f) => URL.revokeObjectURL(f.preview)); }, []);
@@ -117,8 +148,9 @@ export default function NewDesignForm({ resume, onSubmitted }) {
         const d = { ...r.data, existingSite: 0, existingRefs: 0 };
         writeDraftId(d.id);
         setDraft(d);
-        // The backend's draft response has no quota: show the remaining AI credits from membership.
-        if (d.remainingQuota === null || d.remainingQuota === undefined) {
+        // The backend's draft response has no quota: show the remaining AI credits from membership
+        // (signed-in users only; guests have no credits).
+        if (!isGuest() && (d.remainingQuota === null || d.remainingQuota === undefined)) {
           membershipService.myAiCredits().then((c) => {
             if (c.success && Number.isFinite(c.data?.remaining)) setDraft((x) => (x && x.id === d.id ? { ...x, remainingQuota: c.data.remaining } : x));
           });
@@ -188,7 +220,9 @@ export default function NewDesignForm({ resume, onSubmitted }) {
   }, [siteFiles, draft, category, form.prompt, budgetNum, form.currency, fieldSet, campaign]);
   const uploading = files.some((f) => f.state === 'uploading' || f.state === 'queued');
   const failedUploads = files.some((f) => f.state === 'error');
-  const mode = form.mode || draft?.mode || 'Auto';
+  const guest = isGuest();
+  // Guests can't follow a manual review: always generated straight away.
+  const mode = guest ? 'Auto' : form.mode || draft?.mode || 'Auto';
   const quotaKnown = !!draft && draft.remainingQuota !== null && draft.remainingQuota !== undefined;
   const noQuota = quotaKnown && draft.remainingQuota <= 0 && mode === 'Auto';
   // Quota may be unknown (the draft response has none and the credits lookup can fail): the server
@@ -273,24 +307,23 @@ export default function NewDesignForm({ resume, onSubmitted }) {
         {draftError && <p className="enq-error" role="alert">{draftError}</p>}
 
         <fieldset className="studio-step">
-          <legend><span className="studio-num">1</span>Existing site photos <em className="muted">(required)</em></legend>
-          <p className="muted">Your terrace, garden, room, structure, product or the piece to restore. Daylight, wide-angle photos work best.</p>
-          {fileTiles(siteFiles, 'site', 'Site photo', '📷', maxSite, draft?.existingSite || 0)}
-          {touched && errors.site && <p className="enq-error">{errors.site}</p>}
-        </fieldset>
-
-        <fieldset className="studio-step wf-refs">
-          <legend><span className="studio-num">2</span>Reference images <em className="muted">(optional)</em></legend>
-          <p className="muted">Designs, materials, colours or styles you like — not your own space. Your membership allows up to {maxRefs}.</p>
-          {fileTiles(refFiles, 'reference', 'Reference image', '🖼️', maxRefs, draft?.existingRefs || 0)}
-        </fieldset>
-
-        <fieldset className="studio-step">
-          <legend><span className="studio-num">3</span>Category</legend>
+          <legend><span className="studio-num">1</span>What would you like to design?</legend>
+          <p className="f-label" id="studio-goal-label">What would you like to do? <em className="muted">(optional)</em></p>
+          <div className="studio-goals" role="radiogroup" aria-labelledby="studio-goal-label">
+            <button type="button" role="radio" aria-checked={!goal} className={`studio-goal${!goal ? ' sel' : ''}`} onClick={() => setGoal('')}>
+              <span aria-hidden="true">✨</span>All categories
+            </button>
+            {GOALS.map((g) => (
+              <button key={g.id} type="button" role="radio" aria-checked={goal === g.id} className={`studio-goal${goal === g.id ? ' sel' : ''}`} onClick={() => setGoal(g.id)}>
+                <span aria-hidden="true">{g.icon}</span>{g.label}
+              </button>
+            ))}
+          </div>
+          <p className="f-label" id="studio-cat-label">Category</p>
           {cats.loading && <div className="skeleton kpi" />}
           {!cats.loading && !categories.length && <p className="enq-error" role="alert">Categories could not be loaded right now. Please try again shortly.</p>}
-          <div className="studio-cats" role="radiogroup" aria-label="Design category">
-            {categories.map((c) => (
+          <div className="studio-cats" role="radiogroup" aria-labelledby="studio-cat-label">
+            {shownCategories.map((c) => (
               <button key={c.id} type="button" role="radio" aria-checked={form.categoryId === c.id} className={`studio-cat${form.categoryId === c.id ? ' sel' : ''}`} onClick={() => setForm((f) => ({ ...f, categoryId: c.id }))}>
                 <span aria-hidden="true">{c.icon}</span><strong>{c.label}</strong><small>{c.hint}</small>
               </button>
@@ -301,7 +334,7 @@ export default function NewDesignForm({ resume, onSubmitted }) {
 
         {fieldSet && (
           <fieldset className="studio-step wf-campaign">
-            <legend><span className="studio-num">3a</span>{category.label} details</legend>
+            <legend><span className="studio-num">1a</span>{category.label} details</legend>
             <p className="wf-safety" role="note">
               {fieldSet === KIDS_FIELDS
                 ? 'A professional carpenter or qualified adult supervises all cutting, drilling, lifting, structural work and any hazardous tool use. Children never use dangerous tools unsupervised.'
@@ -320,6 +353,19 @@ export default function NewDesignForm({ resume, onSubmitted }) {
             </div>
           </fieldset>
         )}
+
+        <fieldset className="studio-step">
+          <legend><span className="studio-num">2</span>Existing site photos <em className="muted">(required)</em></legend>
+          <p className="muted">Your terrace, garden, room, structure, product or the piece to restore. Daylight, wide-angle photos work best.</p>
+          {fileTiles(siteFiles, 'site', 'Site photo', '📷', maxSite, draft?.existingSite || 0)}
+          {touched && errors.site && <p className="enq-error">{errors.site}</p>}
+        </fieldset>
+
+        <fieldset className="studio-step wf-refs">
+          <legend><span className="studio-num">3</span>Reference images <em className="muted">(optional)</em></legend>
+          <p className="muted">Designs, materials, colours or styles you like — not your own space. Your membership allows up to {maxRefs}.</p>
+          {fileTiles(refFiles, 'reference', 'Reference image', '🖼️', maxRefs, draft?.existingRefs || 0)}
+        </fieldset>
 
         <fieldset className="studio-step">
           <legend><span className="studio-num">4</span>Your idea</legend>
@@ -350,27 +396,31 @@ export default function NewDesignForm({ resume, onSubmitted }) {
             </label>
           </div>
           <p className="muted wf-hint">The budget guides the design (scope, materials, complexity). It is not a quotation.</p>
-          <fieldset className="wf-mode" disabled={!!draft && !draft.canChangeMode}>
+          {!guest && <fieldset className="wf-mode" disabled={!!draft && !draft.canChangeMode}>
             <legend className="f-label">Generation mode</legend>
             {['Auto', 'Manual'].map((m) => (
               <label key={m} className={`chip${mode === m ? ' sel' : ''}`}><input type="radio" name="wf-mode" value={m} checked={mode === m} onChange={() => setForm((f) => ({ ...f, mode: m }))} />
                 {m === 'Auto' ? 'Auto — generate straight away' : 'Manual — our team reviews first'}</label>
             ))}
-          </fieldset>
+          </fieldset>}
         </fieldset>
       </div>
 
       <aside className="studio-summary card">
         <h2>Before you submit</h2>
         <dl>
-          <div><dt>Remaining quota</dt><dd>{quotaKnown ? draft.remainingQuota : draft ? '—' : 'after first photo'}</dd></div>
+          {guest
+            ? <div><dt>Account</dt><dd>Guest (not signed in)</dd></div>
+            : <div><dt>Remaining quota</dt><dd>{quotaKnown ? draft.remainingQuota : draft ? '—' : 'after first photo'}</dd></div>}
           <div><dt>Site photos</dt><dd>{siteCount || '—'}</dd></div>
           <div><dt>Reference images</dt><dd>{refCount || '—'}</dd></div>
           <div><dt>Category</dt><dd>{category ? `${category.icon} ${category.label}` : '—'}</dd></div>
           {budgetNum > 0 && <div><dt>Maximum budget</dt><dd>{fmtMoney(budgetNum, form.currency)}</dd></div>}
           <div><dt>Mode</dt><dd>{mode}</dd></div>
         </dl>
-        <p className="muted wf-hint">Generation uses one quota unit when your request is accepted for generation{mode === 'Manual' ? ' (after our review)' : ''}.</p>
+        {guest
+          ? <p className="muted wf-hint">You're using the Studio as a guest. Your designs are kept on this device only. <Link to="/login" state={{ from: '/design-studio' }}>Sign in</Link> to keep them in your account.</p>
+          : <p className="muted wf-hint">Generation uses one quota unit when your request is accepted for generation{mode === 'Manual' ? ' (after our review)' : ''}.</p>}
         {noQuota && <p className="enq-error" role="alert">You have no AI design quota remaining. Upgrade your membership or wait for your next allocation.</p>}
         {submitError && <p className="enq-error" role="alert">{submitError}</p>}
         <button type="submit" className="btn btn-primary btn-block" disabled={!canSubmit} aria-busy={submitting}>

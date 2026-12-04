@@ -33,6 +33,10 @@ const pages = {
   ElderDiy: lazy(() => import('./pages/elderly/ElderDiyPage.jsx')),
   Incubator: lazy(() => import('./pages/incubator/IncubatorPage.jsx')),
   Studio: lazy(() => import('./pages/studio/DesignStudioPage.jsx')),
+  DiyIdeas: lazy(() => import('./pages/ideas/DiyIdeasPage.jsx')),
+  DiyIdea: lazy(() => import('./pages/ideas/DiyIdeaPage.jsx')),
+  Transform: lazy(() => import('./pages/ideas/TransformPage.jsx')),
+  TransformDetail: lazy(() => import('./pages/ideas/TransformDetailPage.jsx')),
   Project: lazy(() => import('./pages/projects/ProjectPage.jsx')),
   Shop: lazy(() => import('./pages/shop/ShopPage.jsx')),
   Product: lazy(() => import('./pages/shop/ProductPage.jsx')),
@@ -115,7 +119,13 @@ export default function App() {
                 <Route path="heritage" element={<P.Heritage />} />
                 <Route path="elderly-diy" element={<P.ElderDiy />} />
                 <Route path="incubator" element={<P.Incubator />} />
-                <Route path="design-studio" element={auth(<P.Studio />)} />
+                {/* Open to everyone: signed-out visitors use the Studio as guests (backend STUDIO_GUEST_ENABLED). */}
+                <Route path="design-studio" element={<P.Studio />} />
+                {/* DIY Ideas and Transform My Space: open to everyone; their buttons feed Design Studio. */}
+                <Route path="diy-ideas" element={<P.DiyIdeas />} />
+                <Route path="diy-ideas/:slug" element={<P.DiyIdea />} />
+                <Route path="transform-my-space" element={<P.Transform />} />
+                <Route path="transform-my-space/:slug" element={<P.TransformDetail />} />
                 <Route path="projects/:id" element={<P.Project />} />
                 <Route path="shop" element={<P.Shop />} />
                 <Route path="shop/:id" element={<P.Product />} />

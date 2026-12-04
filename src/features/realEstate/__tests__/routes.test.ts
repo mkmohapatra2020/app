@@ -9,7 +9,7 @@ const paths = [...app.matchAll(/<Route\s+(?:index\s|path="([^"]*)")/g)].map((m) 
 const EXISTING = [
   '(index)', 'login', 'register', 'forgot-password', 'reset-password', 'profile', 'my-designs', 'workshops', 'outdoor', 'seniors',
   'kids', 'build-together', 'workshops/:id', 'campaigns/:id', 'events', 'community', 'learn', 'learn/workshops/:id', 'learn/:slug',
-  'heritage', 'elderly-diy', 'incubator', 'design-studio', 'projects/:id', 'shop', 'shop/:id', 'cart', 'checkout', 'contact',
+  'heritage', 'elderly-diy', 'incubator', 'design-studio', 'diy-ideas', 'diy-ideas/:slug', 'transform-my-space', 'transform-my-space/:slug', 'projects/:id', 'shop', 'shop/:id', 'cart', 'checkout', 'contact',
   'admin', 'admin/ai-visualizations', 'membership', 'membership/benefits', 'image-generator', '*',
 ];
 

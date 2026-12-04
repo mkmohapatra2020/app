@@ -12,7 +12,7 @@ export default function OutdoorVisualizer() {
         <span className="eyebrow">AI Space Visualizer</span>
         <h3>See your terrace or backyard transformed</h3>
         <p>Upload a photo, pick the structure and its exact size, and our AI adds it to your space — or design one from scratch with a labelled spec sheet.</p>
-        <p className="vis-studio-link"><span className="pill">New</span> Need reference images, heritage or product concepts and saved requests? <Link to="/design-studio">Open the AI Design Studio →</Link></p>
+        <p className="vis-studio-link"><span className="pill">New</span> Need reference images, heritage or product concepts and saved requests? <Link to="/design-studio">Open Design Studio →</Link></p>
       </div>
       <DesignForm
         idPrefix="vis"

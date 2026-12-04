@@ -17,6 +17,10 @@ import { api, mapRes } from './backendClient.js';
 import { BACKEND_ENDPOINTS } from './apiConfig.js';
 import { pick, unwrap, unwrapList } from './adapters.js';
 import { blobService, putFile } from './blobService.js';
+import { guestHeaders } from './guestKey.js';
+
+// Signed out = guest (AI Design Studio without login): send this device's guest key.
+const G = (o = {}) => ({ ...o, headers: { ...(o.headers || {}), ...guestHeaders() } });
 
 const W = BACKEND_ENDPOINTS.AI_WORKFLOW;
 const A = BACKEND_ENDPOINTS.ADMIN_AI_VISUALIZATION;
@@ -125,7 +129,7 @@ const toSas = (d) => {
 };
 
 class AiWorkflowService {
-  createDraft({ signal } = {}) { return api.post(W.DRAFTS, {}, { signal }).then((r) => withError(mapRes(r, toDraft))); }
+  createDraft({ signal } = {}) { return api.post(W.DRAFTS, {}, G({ signal })).then((r) => withError(mapRes(r, toDraft))); }
 
   /**
    * Upload one file: SAS from the API (reused while valid, so a retry does not
@@ -138,7 +142,7 @@ class AiWorkflowService {
     if (!link) {
       const ep = kind === 'site' ? W.SITE_PHOTO_UPLOAD : W.REFERENCE_UPLOAD;
       const body = { fileName: file.name || `${kind}.jpg`, contentType: file.type || 'image/jpeg', ...(sas?.assetId ? { assetId: sas.assetId } : {}) };
-      const r = withError(mapRes(await api.post(ep, body, { arg: requestId, signal }), toSas));
+      const r = withError(mapRes(await api.post(ep, body, G({ arg: requestId, signal })), toSas));
       if (!r.success) return r;
       if (!r.data.url) return { success: false, status: 502, error: 'The upload link could not be created. Please try again.' };
       link = r.data;
@@ -150,16 +154,16 @@ class AiWorkflowService {
   }
 
   submit({ requestId, payload, signal }) {
-    return api.post(W.SUBMIT, payload, { arg: requestId, signal }).then((r) => withError(mapRes(r, (d) => {
+    return api.post(W.SUBMIT, payload, G({ arg: requestId, signal })).then((r) => withError(mapRes(r, (d) => {
       const p = unwrap(d) || {};
       return { status: str(pick(p, 'status')), mode: str(pick(p, 'generationMode')), remainingQuota: num(pick(p, 'remainingQuota'), null) };
     })));
   }
 
-  status({ id, signal }) { return api.get(W.STATUS, { arg: id, signal }).then((r) => withError(mapRes(r, (d) => { const p = unwrap(d) || {}; return { status: str(pick(p, 'status')), reviewNotes: str(pick(p, 'reviewNotes')) }; }))); }
+  status({ id, signal }) { return api.get(W.STATUS, G({ arg: id, signal })).then((r) => withError(mapRes(r, (d) => { const p = unwrap(d) || {}; return { status: str(pick(p, 'status')), reviewNotes: str(pick(p, 'reviewNotes')) }; }))); }
   /** Request detail; private Blob URLs (results, before-photo) get a read SAS so <img> can show them. */
   async detail({ id, signal }) {
-    const r = withError(mapRes(await api.get(W.BY_ID, { arg: id, signal }), toRequest));
+    const r = withError(mapRes(await api.get(W.BY_ID, G({ arg: id, signal })), toRequest));
     return r.success ? { ...r, data: await this.signUrls(r.data, signal) } : r;
   }
 
@@ -183,7 +187,7 @@ class AiWorkflowService {
    * login token, no customerId). Private Blob result URLs get a read SAS so <img> can show them.
    */
   async myHistory({ signal } = {}) {
-    const r = withError(mapRes(await api.get(W.MY_HISTORY, { auth: true, signal }), (d) => unwrapList(d, 'items', 'requests').map(toRequest).filter((x) => x.id)));
+    const r = withError(mapRes(await api.get(W.MY_HISTORY, G({ auth: true, signal })), (d) => unwrapList(d, 'items', 'requests').map(toRequest).filter((x) => x.id)));
     if (!r.success) return r;
     const data = await Promise.all(r.data.map((req) => this.signUrls(req, signal)));
     return { ...r, data };

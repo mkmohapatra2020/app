@@ -163,7 +163,7 @@ function DesignsTab() {
   const shown = open && (detail.data && detail.data.id === open.id ? { ...open, ...detail.data } : open);
 
   if (list.loading) return <SkeletonGrid count={3} />;
-  if (!list.data?.length) return <EmptyState icon="🖼️" title="No AI designs yet">Try the <Link to="/design-studio">AI Design Studio</Link>, <b>Change My Space</b> from the Try now button or the <Link to="/outdoor#visualizer">Outdoor Space Visualizer</Link> — your designs will be saved here.</EmptyState>;
+  if (!list.data?.length) return <EmptyState icon="🖼️" title="No AI designs yet">Try <Link to="/design-studio">Design Studio</Link>, <b>Change My Space</b> from the Try now button or the <Link to="/outdoor#visualizer">Outdoor Space Visualizer</Link> — your designs will be saved here.</EmptyState>;
   return (
     <div className="designs">
       <div className="design-grid">

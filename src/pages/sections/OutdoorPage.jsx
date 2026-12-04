@@ -10,7 +10,7 @@ export default function OutdoorPage() {
       intro="See featured outdoor projects, try the AI Space Visualizer on a photo of your own terrace or garden, and browse the structures we build."
       sections={[VisualizerSection, Showcase, ProjectGallery]}
       related={[
-        ['/design-studio', 'AI Design Studio', 'Full design requests with site photos and references', '✨'],
+        ['/design-studio', 'Design Studio', 'Full design requests with site photos and references', '🎨'],
         ['/workshops?q=pergola', 'Pergola workshops', 'Build one yourself with our team', '🔨'],
         ['/contact', 'Get a quote', 'Site visit and estimate for your space', '📐'],
       ]} />
