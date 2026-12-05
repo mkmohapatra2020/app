@@ -128,7 +128,7 @@
   .nav-toggle span{display:block;height:2px;width:100%;margin:4px 0;background:var(--teak);border-radius:2px;transition:transform .25s ease,opacity .25s ease;}
   .nav-mobile-cta{display:none;}
   /* nav collapses to the menu button on phones and tablets */
-  @media (max-width:980px){
+  @media (max-width:1279px){
     .nav-inner{padding:11px 18px;gap:10px;}
     .nav-logo{font-size:1.2rem;}
     .nav-cta{display:none;}
@@ -160,7 +160,7 @@
     .nav.nav-open .nav-toggle span:nth-child(2){opacity:0;}
     .nav.nav-open .nav-toggle span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
   }
-  @media (min-width:561px) and (max-width:980px){
+  @media (min-width:561px) and (max-width:1279px){
     .nav-links{left:auto;right:18px;width:300px;}
   }
   @media (max-width:760px){

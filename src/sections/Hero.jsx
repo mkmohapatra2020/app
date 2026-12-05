@@ -7,7 +7,6 @@ import { afterLoad } from '../utils/idle.js';
 import useSession from '../hooks/useSession.js';
 
 const PAIRS = showcase.filter((s) => s.before);
-import { bookWorkshop, useEnquiry } from '../features/enquiry/enquiry.js';
 
 // Hero banner with a slow cross-fading photo reel (family, workshop, elder, hands-on).
 export default function Hero() {
@@ -17,7 +16,6 @@ export default function Hero() {
   const [allSlides, setAllSlides] = useState(false);
   const [pair, setPair] = useState(0);
   const picked = useRef(false);
-  const enquiry = useEnquiry();
   useEffect(() => afterLoad(() => setAllSlides(true), 1500), []);
   useEffect(() => {
     if (!allSlides || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -40,8 +38,8 @@ export default function Hero() {
         <h1>{hero.title.map((t, n) => <span key={t} className={n === 1 ? 'accent' : ''}>{t} </span>)}</h1>
         <p className="lede">{hero.lede}</p>
         <div className="hero-ctas">
-          <button type="button" className="btn btn-primary" onClick={() => bookWorkshop(enquiry)}>Join DIY Workshop</button>
-          <Link className="btn btn-ghost" to="/outdoor">Explore Outdoor Living</Link>
+          <Link className="btn btn-primary" to="/diy-ideas">DIY Ideas</Link>
+          <Link className="btn btn-ghost" to="/transform-my-space">Transform My Space</Link>
         </div>
         <div className="hero-dots" role="tablist" aria-label="Hero photos">
           {hero.slides.map((s, n) => (

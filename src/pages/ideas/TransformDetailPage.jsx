@@ -5,20 +5,23 @@ import BeforeAfter from '../../components/common/BeforeAfter.jsx';
 import NotFoundPage from '../NotFoundPage.jsx';
 import { TRANSFORMATIONS, findTransformation, studioLink } from '../../data/ideas.js';
 import usePageSeo, { breadcrumbs, faqPage, howTo } from '../../hooks/usePageSeo.js';
-import { Faqs, NextSteps } from '../../features/ideas/IdeaParts.jsx';
+import { Faqs, GuideSections, NextSteps, VisualiseHowTo } from '../../features/ideas/IdeaParts.jsx';
+import { TRANSFORM_GUIDES } from '../../data/transformGuides.js';
 import { TransformCard } from './TransformPage.jsx';
 import '../../styles/ideas.css';
 
 export default function TransformDetailPage() {
   const { slug } = useParams();
   const item = findTransformation(slug);
+  const guide = (item && TRANSFORM_GUIDES[item.slug]) || { sections: [], faqs: [] };
+  const faqs = item ? [...item.faqs, ...guide.faqs] : [];
   usePageSeo(item ? {
     description: `${item.title} transformation ideas: ${item.summary} Indicative budget ${item.budget}. Upload a photo and see your space transformed before you build — Weekend-Live, Bhubaneswar, Odisha.`,
     path: `/transform-my-space/${item.slug}`,
     jsonLd: [
       breadcrumbs([['Home', '/'], ['Transform My Space', '/transform-my-space'], [item.title, `/transform-my-space/${item.slug}`]]),
       howTo({ name: `How to plan a ${item.title.toLowerCase()} transformation`, description: item.summary, image: item.after, steps: item.steps }),
-      faqPage(item.faqs),
+      faqPage(faqs),
     ],
   } : {});
   if (!item) return <NotFoundPage />;
@@ -52,6 +55,10 @@ export default function TransformDetailPage() {
         <ol className="ideas-steps">{item.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       </section>
 
+      <GuideSections sections={guide.sections} />
+
+      <VisualiseHowTo name={item.title.toLowerCase()} to={visualize} cta="Transform My Space" />
+
       <div className="ideas-band">
         <div>
           <h2>Upload a photo and discover what's possible</h2>
@@ -60,7 +67,7 @@ export default function TransformDetailPage() {
         <Link className="btn btn-primary" to={visualize}>Transform My Space</Link>
       </div>
 
-      <Faqs faqs={item.faqs} />
+      <Faqs faqs={faqs} />
 
       {related.length > 0 && (
         <section className="ideas-section" aria-labelledby="related-h">

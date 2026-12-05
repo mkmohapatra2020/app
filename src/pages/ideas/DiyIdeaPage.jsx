@@ -5,20 +5,23 @@ import Img from '../../components/common/Img.jsx';
 import NotFoundPage from '../NotFoundPage.jsx';
 import { DIY_IDEAS, findIdea, studioLink } from '../../data/ideas.js';
 import usePageSeo, { breadcrumbs, faqPage, howTo } from '../../hooks/usePageSeo.js';
-import { Faqs, NextSteps } from '../../features/ideas/IdeaParts.jsx';
+import { Faqs, GuideSections, NextSteps, VisualiseHowTo } from '../../features/ideas/IdeaParts.jsx';
+import { DIY_GUIDES } from '../../data/diyGuides.js';
 import { IdeaCard } from './DiyIdeasPage.jsx';
 import '../../styles/ideas.css';
 
 export default function DiyIdeaPage() {
   const { slug } = useParams();
   const idea = findIdea(slug);
+  const guide = (idea && DIY_GUIDES[idea.slug]) || { sections: [], faqs: [] };
+  const faqs = idea ? [...idea.faqs, ...guide.faqs] : [];
   usePageSeo(idea ? {
     description: `${idea.title} DIY project: ${idea.summary} Difficulty ${idea.difficulty.toLowerCase()}, about ${idea.time}. Visualize your version and join a DIY workshop in Bhubaneswar.`,
     path: `/diy-ideas/${idea.slug}`,
     jsonLd: [
       breadcrumbs([['Home', '/'], ['DIY Ideas', '/diy-ideas'], [idea.title, `/diy-ideas/${idea.slug}`]]),
       howTo({ name: `How to build ${idea.title.toLowerCase()}`, description: idea.summary, image: idea.image, steps: idea.steps, supplies: idea.materials }),
-      faqPage(idea.faqs),
+      faqPage(faqs),
     ],
   } : {});
   if (!idea) return <NotFoundPage />;
@@ -59,6 +62,10 @@ export default function DiyIdeaPage() {
         <p className="muted">Safety first: an adult handles all cutting, drilling and power tools. New to tools? Our <Link to="/learn">Learn</Link> guides and <Link to="/workshops">weekend workshops</Link> cover the basics.</p>
       </section>
 
+      <GuideSections sections={guide.sections} />
+
+      <VisualiseHowTo name={idea.title.toLowerCase()} to={visualize} cta="Visualize My Version" />
+
       <div className="ideas-band">
         <div>
           <h2>See it on your own space first</h2>
@@ -67,7 +74,7 @@ export default function DiyIdeaPage() {
         <Link className="btn btn-primary" to={visualize}>Visualize My Version</Link>
       </div>
 
-      <Faqs faqs={idea.faqs} />
+      <Faqs faqs={faqs} />
 
       {related.length > 0 && (
         <section className="ideas-section" aria-labelledby="related-h">

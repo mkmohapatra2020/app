@@ -8,6 +8,7 @@ import { mainNav } from '../../data/site.js';
 import DiyIdeasPage from './DiyIdeasPage.jsx';
 import DiyIdeaPage from './DiyIdeaPage.jsx';
 import TransformPage from './TransformPage.jsx';
+import TransformDetailPage from './TransformDetailPage.jsx';
 
 let view = null;
 afterEach(() => { view?.unmount(); view = null; document.head.querySelectorAll('script[data-page-seo]').forEach((s) => s.remove()); });
@@ -52,13 +53,34 @@ describe('pages', () => {
     view = await render(<MemoryRouter initialEntries={['/diy-ideas/house-numbers']}><Routes><Route path="/diy-ideas/:slug" element={<DiyIdeaPage />} /></Routes></MemoryRouter>);
     await flush();
     expect(document.querySelector('h1')?.textContent).toBe('House Numbers — DIY Project');
-    expect(document.querySelectorAll('.ideas-steps li').length).toBe(6);
+    expect(document.querySelectorAll('[aria-labelledby="howto-h"] .ideas-steps li').length).toBe(6);
+    expect(document.querySelector('#visualise-h')?.textContent).toBe('How to visualise your house numbers before you build');
     const types = [...document.head.querySelectorAll('script[data-page-seo]')].map((s) => JSON.parse(s.textContent)['@type']);
     expect(types).toEqual(expect.arrayContaining(['BreadcrumbList', 'HowTo', 'FAQPage']));
     view.unmount();
     view = await render(<MemoryRouter initialEntries={['/diy-ideas/nope']}><Routes><Route path="/diy-ideas/:slug" element={<DiyIdeaPage />} /></Routes></MemoryRouter>);
     await flush();
     expect(document.body.textContent).toMatch(/not found|404/i);
+  });
+
+  it('every DIY idea and transformation page has 1000+ words of its own (related cards excluded)', async () => {
+    const words = () => {
+      const root = document.body.cloneNode(true);
+      root.querySelectorAll('[aria-labelledby="related-h"]').forEach((n) => n.remove());
+      root.querySelectorAll('*').forEach((n) => n.append(' '));
+      return root.textContent.split(/\s+/).filter(Boolean).length;
+    };
+    const short = [];
+    for (const [base, list, Page] of [['/diy-ideas', DIY_IDEAS, DiyIdeaPage], ['/transform-my-space', TRANSFORMATIONS, TransformDetailPage]]) {
+      for (const { slug } of list) {
+        view = await render(<MemoryRouter initialEntries={[`${base}/${slug}`]}><Routes><Route path={`${base}/:slug`} element={<Page />} /></Routes></MemoryRouter>);
+        await flush();
+        const n = words();
+        if (n < 1000) short.push(`${slug}: ${n}`);
+        view.unmount(); view = null;
+      }
+    }
+    expect(short).toEqual([]);
   });
 
   it('Transform My Space shows 12 spaces with budgets and Transform My Space buttons', async () => {

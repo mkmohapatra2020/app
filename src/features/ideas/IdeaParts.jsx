@@ -16,6 +16,33 @@ export function Faqs({ faqs, title = 'Frequently asked questions', id = 'faqs' }
   );
 }
 
+/** Long-form guide sections ([heading, [paragraphs]]) on the SEO detail pages. */
+export function GuideSections({ sections = [], idPrefix = 'guide' }) {
+  return sections.map(([heading, paras], i) => (
+    <section key={heading} className="ideas-section" aria-labelledby={`${idPrefix}-${i}-h`}>
+      <h2 id={`${idPrefix}-${i}-h`}>{heading}</h2>
+      {paras.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+    </section>
+  ));
+}
+
+/** "Visualise before you build": how Design Studio fits this project (named, so it reads per page). */
+export function VisualiseHowTo({ name, to, cta }) {
+  return (
+    <section className="ideas-section" aria-labelledby="visualise-h">
+      <h2 id="visualise-h">How to visualise your {name} before you build</h2>
+      <ol className="ideas-steps">
+        <li><strong>Take a clear photo of the space.</strong> Stand back far enough to show the whole area in daylight, with the floor, walls and anything that will stay in the picture. A second photo from another angle helps.</li>
+        <li><strong>Open Design Studio and pick what you want to design.</strong> The {cta} button on this page fills in the category and a suggested idea for your {name}, so you only need to add your photos.</li>
+        <li><strong>Describe your version.</strong> Mention sizes, colours, materials, who will use it and your rough budget. Add one or two reference images of styles you like, if you have them.</li>
+        <li><strong>Compare and refine.</strong> Review the concept with your family, then adjust the idea and try again until it feels right. Visualising first costs far less than changing your mind after materials are bought.</li>
+        <li><strong>Build it yourself or with us.</strong> Bring the image to a Weekend-Live workshop in Bhubaneswar to build it with guidance, use it as a brief for your carpenter or contractor, or ask our team for a quote.</li>
+      </ol>
+      <p>Browsing ideas is free and needs no sign-up. <Link to={to}>Start visualising your {name}</Link>.</p>
+    </section>
+  );
+}
+
 /** "What next" band — every page ends with a next step (no dead ends). */
 export function NextSteps({ items, title = 'What would you like to do next?' }) {
   return (

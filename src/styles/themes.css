@@ -128,7 +128,7 @@
 @media (max-width:1280px){.theme-btn{width:42px;padding:0;}.theme-btn .theme-label,.theme-btn .theme-caret{display:none;}}
 /* Theme choices inside the phone/tablet menu */
 .nav-theme-row{display:none;}
-@media (max-width:980px){
+@media (max-width:1279px){
   .nav-theme-row{display:block;padding:6px 8px 6px;}
   .nav-theme-row > span{display:block;font:700 .72rem 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;}
   .nav-theme-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}

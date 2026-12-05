@@ -12,7 +12,7 @@ import LanguageSwitcher, { LanguageRow } from '../../i18n/LanguageSwitcher.tsx';
 import { useT } from '../../i18n/language.ts';
 
 const isHash = (to) => to.startsWith('/#');
-const DESKTOP = 980;
+const DESKTOP = 1279; // below this the menu collapses to the ☰ button (keep in step with the CSS)
 const caret = <svg className="nav-caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 
 // Every link of a header section (its landing page + dropdown items).

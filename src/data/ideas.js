@@ -10,7 +10,7 @@ export const studioLink = ({ studio, prompt, goal }) =>
 
 export const DIY_IDEAS = [
   {
-    slug: 'house-numbers', title: 'House Numbers', icon: '🔢', image: 'heritage-woodcraft', studio: 'product',
+    slug: 'house-numbers', title: 'House Numbers', icon: '🔢', image: 'diy-house-numbers', studio: 'product',
     difficulty: 'Easy', time: '3–4 hours', workshop: true,
     materials: ['Teak or sheesham offcut (12 × 30 cm)', 'Exterior varnish or teak oil', 'Brass or stainless screws', 'Stencil or printed number template'],
     summary: 'A carved or cut-out wooden house number sign that matches your gate, wall colour and architecture.',
