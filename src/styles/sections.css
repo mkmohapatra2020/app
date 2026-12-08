@@ -306,6 +306,9 @@
   footer a{color:#F0C784;text-decoration:none;display:inline-block;padding:4px 0;}
   footer a:hover{text-decoration:underline;}
   footer address{font-style:normal;line-height:1.8;}
+  .footer-local{padding:22px 0;border-bottom:1px solid rgba(244,238,220,.16);}
+  .footer-local ul{display:flex;flex-wrap:wrap;gap:2px 22px;}
+  .footer-local a{font-size:.9rem;}
   .footer-bottom{padding-top:20px;font-size:.78rem;color:#9E8E6E;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
   .footer-bottom a{color:inherit;padding:0;text-decoration:underline;}
 

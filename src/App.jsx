@@ -13,6 +13,7 @@ import { CartProvider } from './context/CartContext.jsx';
 import { RealEstateAccessProvider } from './features/realEstate/access/RealEstateAccessProvider.tsx';
 import HomePage from './pages/HomePage.jsx';
 import useReveal from './hooks/useReveal.js';
+import { LOCAL_SLUGS } from './data/localSlugs.js';
 
 // Every screen except the home page is its own chunk.
 const pages = {
@@ -37,6 +38,8 @@ const pages = {
   DiyIdea: lazy(() => import('./pages/ideas/DiyIdeaPage.jsx')),
   Transform: lazy(() => import('./pages/ideas/TransformPage.jsx')),
   TransformDetail: lazy(() => import('./pages/ideas/TransformDetailPage.jsx')),
+  Local: lazy(() => import('./pages/local/LocalPage.jsx')),
+  Search: lazy(() => import('./pages/search/SearchPage.jsx')),
   Project: lazy(() => import('./pages/projects/ProjectPage.jsx')),
   Shop: lazy(() => import('./pages/shop/ShopPage.jsx')),
   Product: lazy(() => import('./pages/shop/ProductPage.jsx')),
@@ -126,11 +129,14 @@ export default function App() {
                 <Route path="diy-ideas/:slug" element={<P.DiyIdea />} />
                 <Route path="transform-my-space" element={<P.Transform />} />
                 <Route path="transform-my-space/:slug" element={<P.TransformDetail />} />
+                {/* Local SEO pages: /pergola-design-bhubaneswar, /outdoor-living-odisha, ... */}
+                {LOCAL_SLUGS.map(([slug]) => <Route key={slug} path={slug} element={<P.Local slug={slug} />} />)}
                 <Route path="projects/:id" element={<P.Project />} />
                 <Route path="shop" element={<P.Shop />} />
                 <Route path="shop/:id" element={<P.Product />} />
                 <Route path="cart" element={<P.Cart />} />
                 <Route path="checkout" element={auth(<P.Checkout />)} />
+                <Route path="search" element={<P.Search />} />
                 <Route path="contact" element={<P.Contact />} />
                 <Route path="admin" element={auth(<P.Admin />, true)} />
                 <Route path="admin/ai-visualizations" element={auth(<P.AdminViz />, true)} />

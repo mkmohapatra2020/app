@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /admin
+Disallow: /profile
+Disallow: /my-designs
+Disallow: /checkout
+Disallow: /cart
+Disallow: /real-estate
+Disallow: /membership/benefits
+Disallow: /image-generator
+Disallow: /reset-password
+
+Sitemap: https://weekend-live.com/sitemap.xml

@@ -370,7 +370,8 @@
   @media (max-width:1599px) and (min-width:1280px){ .nav-cta{display:none;} }
   @media (max-width:1599px) and (min-width:1280px){
     .nav-inner{padding-left:20px;padding-right:20px;gap:14px;}
-    .nav-links{gap:14px;}
+    .nav-links{gap:12px;}
+    .nav-actions{gap:6px;}
     .nav-links{font-size:.84rem;}
     .nav-signin{padding:0 12px;}
     .nav-signin svg{display:none;}

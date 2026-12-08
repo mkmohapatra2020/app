@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/generate-sitemap.mjs",
     "build": "vite build",
+    "prebuild:swa": "node scripts/generate-sitemap.mjs",
     "preview": "vite preview",
     "build:swa": "vite build --mode swa",
     "typecheck": "tsc --noEmit -p tsconfig.json",

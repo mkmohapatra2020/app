@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { contact, footerLinks, footerMore, tagline } from '../../data/site.js';
+import { LOCAL_SLUGS } from '../../data/localSlugs.js';
 
 export default function Footer() {
   const socials = Object.entries(contact.social).filter(([, url]) => url);
@@ -32,6 +33,10 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+        <nav className="footer-local" aria-label="Local services">
+          <h3>Serving Bhubaneswar &amp; Odisha</h3>
+          <ul>{LOCAL_SLUGS.map(([slug, label]) => <li key={slug}><Link to={`/${slug}`}>{label}</Link></li>)}</ul>
+        </nav>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Weekend-Live · Bhubaneswar, Odisha</span>
           <span>Map data: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0)</span>

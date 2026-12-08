@@ -82,3 +82,13 @@
 :root[data-theme="dark"] .idea-level-easy{color:#9BDDB1;}
 :root[data-theme="dark"] .idea-level-moderate{color:#F0C784;}
 :root[data-theme="dark"] .idea-level-advanced{color:#F4A3A3;}
+
+/* Local SEO pages */
+.local-nap{margin:0;line-height:1.6;}
+.local-nap a{color:var(--accent-text);}
+.local-areas{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:8px;}
+.local-areas li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.88rem;}
+.local-links{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 18px;}
+.local-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);}
+.local-link-note{margin:0;font-size:.9rem;}
+.local-link-note a{color:var(--accent-text);font-weight:600;}

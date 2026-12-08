@@ -8,6 +8,7 @@ import usePageSeo, { breadcrumbs, faqPage, howTo } from '../../hooks/usePageSeo.
 import { Faqs, GuideSections, NextSteps, VisualiseHowTo } from '../../features/ideas/IdeaParts.jsx';
 import { TRANSFORM_GUIDES } from '../../data/transformGuides.js';
 import { TransformCard } from './TransformPage.jsx';
+import { localFor } from '../../data/localSlugs.js';
 import '../../styles/ideas.css';
 
 export default function TransformDetailPage() {
@@ -39,6 +40,7 @@ export default function TransformDetailPage() {
           <dl className="idea-facts">
             <div><dt>Budget range</dt><dd>{item.budget} <small className="muted">(indicative)</small></dd></div>
           </dl>
+          {localFor({ transform: item.slug }) && <p className="local-link-note">Local service: <Link to={`/${localFor({ transform: item.slug })[0]}`}>{localFor({ transform: item.slug })[1]}</Link></p>}
           <p className="idea-story"><strong>Transformation story:</strong> {item.story}</p>
           <Link className="btn btn-primary btn-block" to={visualize}>Transform My Space</Link>
           <Link className="btn btn-outline btn-block" to="/contact">Get a Quote</Link>

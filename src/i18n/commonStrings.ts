@@ -14,6 +14,7 @@ registerStrings('or', {
   Contact: 'ଯୋଗାଯୋଗ',
   'About us': 'ଆମ ବିଷୟରେ',
   'Sign in': 'ସାଇନ୍ ଇନ୍',
+  'Search': 'ଖୋଜନ୍ତୁ',
   'Create account': 'ଆକାଉଣ୍ଟ ଖୋଲନ୍ତୁ',
   'My profile': 'ମୋ ପ୍ରୋଫାଇଲ୍',
   'My AI designs': 'ମୋ AI ଡିଜାଇନ୍',

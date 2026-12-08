@@ -8,6 +8,7 @@ import usePageSeo, { breadcrumbs, faqPage, howTo } from '../../hooks/usePageSeo.
 import { Faqs, GuideSections, NextSteps, VisualiseHowTo } from '../../features/ideas/IdeaParts.jsx';
 import { DIY_GUIDES } from '../../data/diyGuides.js';
 import { IdeaCard } from './DiyIdeasPage.jsx';
+import { localFor } from '../../data/localSlugs.js';
 import '../../styles/ideas.css';
 
 export default function DiyIdeaPage() {
@@ -41,6 +42,7 @@ export default function DiyIdeaPage() {
             <div><dt>Build time</dt><dd>{idea.time}</dd></div>
             <div><dt>Workshop</dt><dd>{idea.workshop ? <Link to="/workshops">Taught at our workshops →</Link> : 'Build at home'}</dd></div>
           </dl>
+          {localFor({ diy: idea.slug }) && <p className="local-link-note">Local service: <Link to={`/${localFor({ diy: idea.slug })[0]}`}>{localFor({ diy: idea.slug })[1]}</Link></p>}
           <Link className="btn btn-primary btn-block" to={visualize}>Visualize My Version</Link>
           <Link className="btn btn-outline btn-block" to="/workshops">Join a Workshop</Link>
         </aside>

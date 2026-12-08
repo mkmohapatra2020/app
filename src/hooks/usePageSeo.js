@@ -60,3 +60,22 @@ export const itemList = (items) => ({
   '@type': 'ItemList',
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, url: `${ORIGIN}${path}` })),
 });
+
+/** Local landing pages: a Service offered by the business, with its address, phone and area served. */
+export const localService = ({ name, description, path, image, areaServed, contact }) => ({
+  '@type': 'Service',
+  name,
+  description,
+  url: `${ORIGIN}${path}`,
+  ...(image ? { image: `${ORIGIN}/images/${image}-1280.webp` } : {}),
+  areaServed: areaServed.map((a) => ({ '@type': 'Place', name: a })),
+  provider: {
+    '@type': 'LocalBusiness',
+    name: 'Weekend-Live',
+    url: ORIGIN,
+    image: `${ORIGIN}/logo.webp`,
+    telephone: contact.phone,
+    email: contact.email,
+    address: { '@type': 'PostalAddress', streetAddress: contact.address[0], addressLocality: 'Bhubaneswar', addressRegion: 'Odisha', addressCountry: 'IN' },
+  },
+});

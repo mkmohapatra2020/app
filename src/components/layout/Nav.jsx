@@ -35,6 +35,18 @@ export default function Nav() {
   const cart = useCart();
   const location = useLocation();
   const navigate = useNavigate();
+  // "/" opens search from anywhere (unless the visitor is typing in a field).
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+      const el = e.target;
+      if (el?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName || '')) return;
+      e.preventDefault();
+      navigate('/search');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navigate]);
   const onHome = location.pathname === '/';
   const prefSection = usePreferredSection();
   const t = useT();
@@ -187,12 +199,16 @@ export default function Nav() {
               ? <><Link to="/profile">{t('My profile')}</Link>{isAdmin && <Link to="/admin">{t('Admin dashboard')}</Link>}<button type="button" className="nav-text-btn" onClick={logout}>{t('Sign out')}</button></>
               : <><Link to="/login">{t('Sign in')}</Link><Link to="/register">{t('Create account')}</Link></>}
           </li>
+          <li className="nav-mobile-only nav-search-item" style={{ '--i': mainNav.length }}><Link to="/search">🔍 {t('Search')}</Link></li>
           <li className="nav-mobile-only" style={{ '--i': mainNav.length + 1 }}><ThemeRow /></li>
           <li className="nav-mobile-only" style={{ '--i': mainNav.length + 2 }}><LanguageRow /></li>
           {pill && <li className="nav-pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width }} />}
         </ul>
         <div className="nav-actions">
           <TryNow showButton={false} />
+          <Link to="/search" className="nav-icon-btn nav-search-btn" aria-label={t('Search')} title={`${t('Search')} ( / )`}>
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m13 13 4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+          </Link>
           <LanguageSwitcher />
           <ThemeSwitcher />
           <Link to="/cart" className="nav-icon-btn" aria-label={`Cart, ${cart.count} item${cart.count === 1 ? '' : 's'}`}>
