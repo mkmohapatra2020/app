@@ -18,7 +18,7 @@ export default function KnowledgeCenter() {
           const to = `/learn/${encodeURIComponent(g.slug || g.id)}`;
           return (
             <article className="article reveal" key={g.slug || g.id} id={`guide-${g.slug || g.id}`}>
-              <Link to={to} className="article-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={g.image} fallback="pillar-diy" alt="" sizes="(max-width: 760px) 100vw, 33vw" /></Link>
+              <Link to={to} className="article-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={g.image} fallback="diy-projects-odisha-weekend-live" alt="" sizes="(max-width: 760px) 100vw, 33vw" /></Link>
               <div className="article-body">
                 <h3><span aria-hidden="true">▶</span> <Link to={to}>{g.title}</Link></h3>
                 <p className="article-sum">{g.summary}{g.minutes ? <small> · {g.minutes} min read</small> : null}</p>

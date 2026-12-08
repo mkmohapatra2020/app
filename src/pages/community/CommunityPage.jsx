@@ -97,7 +97,7 @@ function Post({ post, canInteract }) {
       </header>
       {post.title && <h3>{post.title}</h3>}
       {post.text && <p className="post-text">{post.text}</p>}
-      {post.image && <RemoteImage src={post.image} fallback="hero-workshop" alt="" className="post-img" />}
+      {post.image && <RemoteImage src={post.image} fallback="diy-woodworking-workshop-bhubaneswar" alt="" className="post-img" />}
       <div className="post-actions">
         <button type="button" className={`post-btn${liked ? ' liked' : ''}`} onClick={toggleLike} disabled={!canInteract} aria-pressed={liked}>{liked ? '❤️' : '🤍'} {likes}</button>
         <button type="button" className="post-btn" onClick={() => setShowComments((s) => !s)} aria-expanded={showComments}>💬 {post.commentCount ?? comments.length}</button>

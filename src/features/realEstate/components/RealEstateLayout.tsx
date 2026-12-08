@@ -10,9 +10,10 @@ import { useT } from '../../../i18n/language.ts';
 import { useRealEstateAccess } from '../access/RealEstateAccessProvider.tsx';
 import type { RealEstateFeature } from '../types/realEstateTypes.ts';
 import { LoadingState } from './ApiStateView.tsx';
+import { RE_ROOT } from '../constants.ts';
 import '../i18n/or.ts';
 
-export const RE_ROOT = '/real-estate';
+export { RE_ROOT };
 
 /** Section navigation, with an icon per tab like the site's menu bar. `also` lists other paths that belong to the same tab. */
 export const TABS: { to: string; label: string; icon: string; feature: RealEstateFeature | null; also?: string[] }[] = [

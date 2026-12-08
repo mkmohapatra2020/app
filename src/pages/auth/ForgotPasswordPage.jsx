@@ -20,7 +20,7 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <AuthLayout title="Reset your password" subtitle="We'll email you a link to choose a new password." image="pillar-diy"
+    <AuthLayout title="Reset your password" subtitle="We'll email you a link to choose a new password." image="diy-projects-odisha-weekend-live"
       footer={<Link to="/login">← Back to sign in</Link>}>
       {sent ? (
         <div className="auth-done">

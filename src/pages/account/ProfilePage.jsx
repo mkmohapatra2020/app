@@ -132,7 +132,7 @@ function ProgramsTab() {
     <div className="item-grid">
       {mine.data.map((p) => (
         <article key={p.id || p.title} className="item-card">
-          <div className="item-card-img"><RemoteImage src={p.image} fallback="hero-family" alt="" /></div>
+          <div className="item-card-img"><RemoteImage src={p.image} fallback="family-diy-workshop-bhubaneswar-weekend-live" alt="" /></div>
           <div className="item-card-body">
             {p.status && <span className="pill">{p.status}</span>}
             <h3>{p.title}</h3>
@@ -169,7 +169,7 @@ function DesignsTab() {
       <div className="design-grid">
         {list.data.map((v) => (
           <button type="button" key={v.id} className={`design-card${open?.id === v.id ? ' sel' : ''}`} onClick={() => view(v)}>
-            <RemoteImage src={v.image || v.original} fallback="show-roofgarden" alt="" />
+            <RemoteImage src={v.image || v.original} fallback="roof-garden-design-bhubaneswar" alt="" />
             <span className={`status vis-status vis-${statusLabel(v).toLowerCase()}`}>{statusLabel(v)}</span>
             <span className="design-meta">
               <strong>{v.projectName || 'AI design'}</strong>
@@ -184,7 +184,7 @@ function DesignsTab() {
         <div className="card design-detail" aria-live="polite">
           {detail.loading ? <p className="muted">Loading design…</p> : (
             <>
-              <RemoteImage src={shown.image} fallback="show-roofgarden" alt="AI design result" className="design-full" />
+              <RemoteImage src={shown.image} fallback="roof-garden-design-bhubaneswar" alt="AI design result" className="design-full" />
               {shown.prompt && <p className="muted">{shown.prompt}</p>}
               {shown.suggestions?.length > 0 && <ul className="ticks">{shown.suggestions.map((s) => <li key={s}>{s}</li>)}</ul>}
               {shown.image && <a className="btn btn-outline btn-small" href={shown.image} target="_blank" rel="noopener">Open full size</a>}

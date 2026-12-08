@@ -26,8 +26,9 @@
 </script>
 <meta property="og:title" content="Weekend-Live — Building Skills, Creating Spaces, Connecting Generations">
 <meta property="og:description" content="DIY workshops, outdoor living and senior-friendly home improvements in Bhubaneswar, Odisha.">
-<meta property="og:image" content="/images/hero-family-1280.webp">
-<link rel="preload" as="image" href="/images/hero-family-1280.webp" imagesrcset="/images/hero-family-640.webp 640w, /images/hero-family-1280.webp 1280w" imagesizes="100vw">
+<meta property="og:image" content="https://weekend-live.com/images/family-diy-workshop-bhubaneswar-weekend-live-1280.webp">
+<!-- Home hero photo: preloaded only on the home page, so other pages' own main image is not delayed. -->
+<script>if(location.pathname==="/"){var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="/images/family-diy-workshop-bhubaneswar-weekend-live-1280.webp";l.setAttribute("imagesrcset","/images/family-diy-workshop-bhubaneswar-weekend-live-640.webp 640w, /images/family-diy-workshop-bhubaneswar-weekend-live-960.webp 960w, /images/family-diy-workshop-bhubaneswar-weekend-live-1280.webp 1280w");l.setAttribute("imagesizes","100vw");document.head.appendChild(l);}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://weekend-live.com/#org","name":"Weekend-Live","url":"https://weekend-live.com/","logo":"https://weekend-live.com/logo.webp","email":"connect@weekend-live.com","telephone":"+91 89172 50407",
@@ -38,7 +39,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Fonts load without blocking the first paint (text shows in the fallback font, then swaps). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 </head>
 <body>
 <div id="root"></div>

@@ -29,14 +29,14 @@ export default function SectionPage({ title, eyebrow, intro, actions, sections =
   }, [hash]);
   return (
     <PageShell bare className="section-page" title={title} eyebrow={eyebrow} intro={intro} crumbs={[[null, title]]} actions={actions}>
-      <main id="main" className="section-page-body">
+      <div className="section-page-body">
         {sections.map((S, i) => (
           <ErrorBoundary key={S.displayName || S.name || i} inline name={`${title} section ${i + 1}`}>
             <Suspense fallback={<LoadingSpinner text="Loading…" />}><S /></Suspense>
           </ErrorBoundary>
         ))}
         <RelatedLinks title={relatedTitle} links={related} className="wrap" />
-      </main>
+      </div>
     </PageShell>
   );
 }

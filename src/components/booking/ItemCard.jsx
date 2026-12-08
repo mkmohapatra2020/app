@@ -6,7 +6,7 @@ import { formatDate } from '../../utils/contact.js';
 export default function ItemCard({ item, to, cta = 'View & book', badge }) {
   return (
     <article className="item-card reveal">
-      <Link to={to} className="item-card-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={item.image} fallback="hero-workshop" alt="" /></Link>
+      <Link to={to} className="item-card-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={item.image} fallback="diy-woodworking-workshop-bhubaneswar" alt="" /></Link>
       <div className="item-card-body">
         {badge && <span className="pill">{badge}</span>}
         <h3><Link to={to}>{item.title}</Link></h3>

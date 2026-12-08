@@ -9,6 +9,7 @@ import { eventService } from '../../services/eventService.js';
 import { invalidate } from '../../hooks/useResource.js';
 import { openWhatsApp, formatDate } from '../../utils/contact.js';
 import { useToast } from '../../context/ToastContext.jsx';
+import { track } from '../../services/analytics.js';
 
 const book = {
   workshop: (item, v) => workshopService.book({ workshopId: item.id, ...v }),
@@ -45,7 +46,7 @@ export default function BookingPanel({ kind, item, onBooked }) {
     setErr(errs);
     if (Object.keys(errs).length) return;
     const res = await api.execute({ values: v });
-    if (res.success) { setBooked(true); invalidate(kind); toast(`${kind === 'campaign' ? 'Registered' : 'Booked'} — see you there!`); onBooked?.(res.data); }
+    if (res.success) { track(kind === 'workshop' ? 'workshop_signup' : `${kind}_signup`, { item_id: String(item.id), seats: Number(v.seats) || 1 }); setBooked(true); invalidate(kind); toast(`${kind === 'campaign' ? 'Registered' : 'Booked'} — see you there!`); onBooked?.(res.data); }
   };
   const doCancel = async () => {
     const res = await cancel.execute();

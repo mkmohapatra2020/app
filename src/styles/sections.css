@@ -5,6 +5,7 @@
   :root{ --card:#FFFDF7; --shadow:0 14px 34px rgba(62,42,24,.10); --radius-lg:22px; }
   .skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--teak);color:var(--parchment);padding:10px 16px;border-radius:8px;}
   .skip-link:focus{left:12px;}
+  #main:focus{outline:none;}
   a.nav-logo{text-decoration:none;}
   button.nav-cta{border:0;cursor:pointer;font-family:inherit;min-height:40px;}
   .nav-mobile-cta button{width:100%;border:0;cursor:pointer;font:600 1rem 'Work Sans',sans-serif;padding:12px;background:var(--teak);color:var(--parchment);border-radius:9px;}
@@ -301,7 +302,7 @@
   .footer-logo-mark{height:64px;width:auto;}
   .footer-tag{color:var(--gold);font-weight:600;letter-spacing:.12em;font-size:.86rem;margin-top:4px;}
   .footer-mission{font-size:.9rem;color:#C9BB9B;margin:12px 0 0;max-width:32ch;}
-  footer h3{color:var(--parchment);font:700 .78rem 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;}
+  footer h2,footer h3{color:var(--parchment);font:700 .78rem 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;}
   footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;}
   footer a{color:#F0C784;text-decoration:none;display:inline-block;padding:4px 0;}
   footer a:hover{text-decoration:underline;}

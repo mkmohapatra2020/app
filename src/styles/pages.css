@@ -5,7 +5,7 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:0 8px 22px rgba(62,42,24,.06);}
   .btn-block{width:100%;justify-content:center;}
   .row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;}
-  .page-loading{min-height:60vh;display:grid;place-items:center;}
+  .page-loading{min-height:100vh;display:grid;place-items:center;}
 
   /* page shell */
   .page{min-height:70vh;}

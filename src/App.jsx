@@ -14,6 +14,7 @@ import { RealEstateAccessProvider } from './features/realEstate/access/RealEstat
 import HomePage from './pages/HomePage.jsx';
 import useReveal from './hooks/useReveal.js';
 import { LOCAL_SLUGS } from './data/localSlugs.js';
+import { initAnalytics, trackPageView } from './services/analytics.js';
 
 // Every screen except the home page is its own chunk.
 const pages = {
@@ -40,6 +41,7 @@ const pages = {
   TransformDetail: lazy(() => import('./pages/ideas/TransformDetailPage.jsx')),
   Local: lazy(() => import('./pages/local/LocalPage.jsx')),
   Search: lazy(() => import('./pages/search/SearchPage.jsx')),
+  Gallery: lazy(() => import('./pages/gallery/GalleryPage.jsx')),
   Project: lazy(() => import('./pages/projects/ProjectPage.jsx')),
   Shop: lazy(() => import('./pages/shop/ShopPage.jsx')),
   Product: lazy(() => import('./pages/shop/ProductPage.jsx')),
@@ -65,6 +67,18 @@ const WelcomeModal = lazy(() => import('./features/membership/WelcomeModal.jsx')
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => { if (!hash) window.scrollTo(0, 0); }, [pathname, hash]);
+  return null;
+}
+
+// One page view per route change (path only: query strings can hold typed text). The short delay lets
+// the page set its title first.
+function PageViews() {
+  const { pathname, search } = useLocation();
+  useEffect(() => { initAnalytics(); }, []);
+  useEffect(() => {
+    const t = setTimeout(() => trackPageView(pathname, { search }), 400);
+    return () => clearTimeout(t);
+  }, [pathname]);
   return null;
 }
 
@@ -98,6 +112,7 @@ export default function App() {
         <CartProvider>
           <EnquiryContext.Provider value={enquiry}>
             <ScrollToTop />
+            <PageViews />
             <Routes>
               <Route element={<Layout />}>
                 <Route index element={<HomePage />} />
@@ -129,6 +144,7 @@ export default function App() {
                 <Route path="diy-ideas/:slug" element={<P.DiyIdea />} />
                 <Route path="transform-my-space" element={<P.Transform />} />
                 <Route path="transform-my-space/:slug" element={<P.TransformDetail />} />
+                <Route path="weekend-transformations" element={<P.Gallery />} />
                 {/* Local SEO pages: /pergola-design-bhubaneswar, /outdoor-living-odisha, ... */}
                 {LOCAL_SLUGS.map(([slug]) => <Route key={slug} path={slug} element={<P.Local slug={slug} />} />)}
                 <Route path="projects/:id" element={<P.Project />} />

@@ -9,7 +9,7 @@ import SectionMenu from '../layout/SectionMenu.jsx';
 export default function PageShell({ title, eyebrow, intro, crumbs = [], actions, children, narrow = false, bare = false, className = '' }) {
   useEffect(() => { if (title) document.title = `${title} · Weekend-Live`; return () => { document.title = 'Weekend-Live — DIY Workshops, Outdoor Living & Senior-Friendly Homes in Bhubaneswar'; }; }, [title]);
   return (
-    <div className={`page ${className}`}>
+    <main id="main" tabIndex={-1} className={`page ${className}`}>
       <header className="page-head">
         <div className={`wrap page-head-grid ${narrow ? 'wrap-narrow' : ''}`}>
           <div className="page-head-text">
@@ -27,7 +27,7 @@ export default function PageShell({ title, eyebrow, intro, crumbs = [], actions,
         </div>
       </header>
       {bare ? children : <div className={`wrap page-body ${narrow ? 'wrap-narrow' : ''}`}>{children}</div>}
-    </div>
+    </main>
   );
 }
 

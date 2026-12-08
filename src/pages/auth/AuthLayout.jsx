@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Img from '../../components/common/Img.jsx';
 
 // Split layout used by all account screens: photo panel + form card.
-export default function AuthLayout({ title, subtitle, image = 'hero-family', children, footer }) {
+export default function AuthLayout({ title, subtitle, image = 'family-diy-workshop-bhubaneswar-weekend-live', children, footer }) {
   useEffect(() => { document.title = `${title} · Weekend-Live`; }, [title]);
   return (
     <div className="auth">

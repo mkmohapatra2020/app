@@ -44,7 +44,7 @@ export const mainNav = [
         ['/build-together', 'Build Together', 'Family build days', '👨‍👩‍👧'],
       ] },
     ],
-    feature: { image: 'hero-workshop', title: 'Learn by building', text: 'Weekend sessions for families, kids and first-time builders.', to: '/workshops', cta: 'Book a session' },
+    feature: { image: 'diy-woodworking-workshop-bhubaneswar', title: 'Learn by building', text: 'Weekend sessions for families, kids and first-time builders.', to: '/workshops', cta: 'Book a session' },
   },
   {
     key: 'outdoor', label: 'Outdoor', to: '/outdoor', icon: '🌿',
@@ -53,7 +53,7 @@ export const mainNav = [
       ['/outdoor', 'Outdoor Living Showcase', 'Featured projects', '🏡'],
       ['/outdoor#gallery', 'Structure Types', 'Pergolas, gazebos, decks', '⛺'],
     ] }],
-    feature: { image: 'show-roofgarden', title: 'Generate on your photo', text: 'Upload your terrace and see a pergola added at your exact size.', to: '/outdoor#visualizer', cta: 'Try the visualizer' },
+    feature: { image: 'roof-garden-design-bhubaneswar', title: 'Generate on your photo', text: 'Upload your terrace and see a pergola added at your exact size.', to: '/outdoor#visualizer', cta: 'Try the visualizer' },
   },
   {
     key: 'seniors', label: 'Seniors', to: '/seniors', icon: '🧓',
@@ -67,7 +67,7 @@ export const mainNav = [
         ['/build-together', 'Build Together', 'Three generations, one project', '👨‍👩‍👧'],
       ] },
     ],
-    feature: { image: 'senior-hub', title: 'Free home assessment', text: 'Our team visits and suggests simple safety upgrades.', to: '/seniors#safety-score', cta: 'Check safety score' },
+    feature: { image: 'senior-friendly-living-bhubaneswar', title: 'Free home assessment', text: 'Our team visits and suggests simple safety upgrades.', to: '/seniors#safety-score', cta: 'Check safety score' },
   },
   {
     // No sub-menu: the Kids page shows a single "School Project Work →" button (SectionMenu).
@@ -85,26 +85,26 @@ export const hero = {
   title: ['Live Better.', 'Build Together.', 'Learn Forever.'],
   lede: 'Weekend-Live helps families create meaningful outdoor spaces, learn DIY skills and improve homes for all generations.',
   slides: [
-    { src: 'hero-family', alt: 'Three generations of a family building a wooden birdhouse together under a pergola' },
-    { src: 'hero-workshop', alt: 'Adults of all ages at workbenches during a weekend woodworking workshop' },
-    { src: 'pillar-senior', alt: 'An elderly man walking up a gentle ramp holding a grab rail' },
-    { src: 'pillar-diy', alt: 'Two pairs of hands sanding a small wooden stool together' },
+    { src: 'family-diy-workshop-bhubaneswar-weekend-live', alt: 'Three generations of a family building a wooden birdhouse together under a pergola' },
+    { src: 'diy-woodworking-workshop-bhubaneswar', alt: 'Adults of all ages at workbenches during a weekend woodworking workshop' },
+    { src: 'senior-friendly-home-improvements-odisha', alt: 'An elderly man walking up a gentle ramp holding a grab rail' },
+    { src: 'diy-projects-odisha-weekend-live', alt: 'Two pairs of hands sanding a small wooden stool together' },
   ],
 };
 
 export const pillars = [
   {
-    id: 'diy', title: 'DIY Learning', image: 'pillar-diy', href: '/workshops',
+    id: 'diy', title: 'DIY Learning', image: 'diy-projects-odisha-weekend-live', href: '/workshops',
     text: 'Hands-on weekend workshops where kids, parents and grandparents learn real skills together.',
     points: ['Workshops', 'Woodworking', 'Crafts'],
   },
   {
-    id: 'outdoor', title: 'Outdoor Life', image: 'pillar-outdoor', href: '/outdoor',
+    id: 'outdoor', title: 'Outdoor Life', image: 'pergola-design-bhubaneswar-weekend-live', href: '/outdoor',
     text: "Decks, pergolas and gazebos built for Odisha's sun, salt air and monsoon.",
     points: ['Decks', 'Pergolas', 'Gazebos'],
   },
   {
-    id: 'seniors', title: 'Senior Care', image: 'pillar-senior', href: '/seniors',
+    id: 'seniors', title: 'Senior Care', image: 'senior-friendly-home-improvements-odisha', href: '/seniors',
     text: 'Thoughtful home improvements that help parents and grandparents live safely and independently.',
     points: ['Accessibility', 'Safety', 'Renovations'],
   },
@@ -114,12 +114,12 @@ export const pillars = [
 export const campaigns = [
   {
     id: 'birdhouse', title: 'October Family Bird House Workshop', date: '2026-10-24', age: '6+',
-    seatsLeft: 5, cta: 'Book Seat', image: 'camp-birdhouse',
+    seatsLeft: 5, cta: 'Book Seat', image: 'diy-bird-house-kids-workshop-bhubaneswar',
     text: 'Build, paint and take home a birdhouse for your balcony or garden. Tools and materials included.',
   },
   {
     id: 'toolbox', title: 'Kids Build Their First Toolbox', date: '2026-11-07', age: '8+',
-    seatsLeft: 8, cta: 'Register', image: 'camp-toolbox',
+    seatsLeft: 8, cta: 'Register', image: 'diy-wooden-toolbox-workshop-odisha',
     text: 'A first real woodworking project: measure, cut, nail and finish a toolbox to keep.',
   },
 ];
@@ -155,12 +155,12 @@ export const communityPlaces = [
 
 // Outdoor showcase. Items with a `before` image get the before → after slider.
 export const showcase = [
-  { id: 'deck', title: 'Waterproof Deck', image: 'show-deck', before: 'before-backyard', text: 'An unused backyard turned into a deck that shrugs off monsoon rain.' },
-  { id: 'gazebo', title: 'Farmhouse Gazebo', image: 'show-gazebo', before: 'before-orchard', text: 'A hexagonal gazebo in the orchard, with a stone path to the house.' },
-  { id: 'roof', title: 'Weekend Roof Garden', image: 'show-roofgarden', before: 'before-terrace', text: 'A bare terrace becomes a pergola-shaded garden for evenings.' },
-  { id: 'bamboo', title: 'Bamboo Living Space', image: 'show-bamboo', text: 'Treated bamboo and cane for a cool, eco-friendly sit-out.' },
-  { id: 'kitchen', title: 'Outdoor Kitchen', image: 'show-kitchen', text: 'Stone and timber counters with a roof canopy for farmhouse cooking.' },
-  { id: 'sitout', title: 'Rain-Proof Sitout', image: 'show-sitout', text: 'A clear polycarbonate roof keeps tea time dry in heavy rain.' },
+  { id: 'deck', title: 'Waterproof Deck', image: 'waterproof-garden-deck-bhubaneswar', before: 'backyard-before-deck-makeover-bhubaneswar', text: 'An unused backyard turned into a deck that shrugs off monsoon rain.' },
+  { id: 'gazebo', title: 'Farmhouse Gazebo', image: 'farmhouse-gazebo-design-odisha', before: 'orchard-before-gazebo-farmhouse-odisha', text: 'A hexagonal gazebo in the orchard, with a stone path to the house.' },
+  { id: 'roof', title: 'Weekend Roof Garden', image: 'roof-garden-design-bhubaneswar', before: 'bare-terrace-before-roof-garden-bhubaneswar', text: 'A bare terrace becomes a pergola-shaded garden for evenings.' },
+  { id: 'bamboo', title: 'Bamboo Living Space', image: 'bamboo-balcony-sit-out-odisha', text: 'Treated bamboo and cane for a cool, eco-friendly sit-out.' },
+  { id: 'kitchen', title: 'Outdoor Kitchen', image: 'outdoor-kitchen-design-odisha', text: 'Stone and timber counters with a roof canopy for farmhouse cooking.' },
+  { id: 'sitout', title: 'Rain-Proof Sitout', image: 'rain-proof-sit-out-pergola-odisha', text: 'A clear polycarbonate roof keeps tea time dry in heavy rain.' },
 ];
 
 export const seniorFeatures = [
@@ -175,7 +175,7 @@ export const seniorFeatures = [
 // Knowledge center articles. `body` is shown when "Read more" is opened.
 export const articles = [
   {
-    id: 'woodworking', title: 'Woodworking Basics', image: 'pillar-diy', minutes: 4,
+    id: 'woodworking', title: 'Woodworking Basics', image: 'diy-projects-odisha-weekend-live', minutes: 4,
     summary: 'The five tools and three habits every beginner needs.',
     body: [
       'Start with a small kit: a tape measure, a try square, a fine-tooth hand saw, a hammer and a set of sandpaper (80, 120 and 220 grit). These cover most first projects.',
@@ -185,7 +185,7 @@ export const articles = [
     ],
   },
   {
-    id: 'toolsafety', title: 'Power Tool Safety', image: 'learn-toolsafety', minutes: 3,
+    id: 'toolsafety', title: 'Power Tool Safety', image: 'power-tool-safety-guide', minutes: 3,
     summary: 'Simple rules that prevent most workshop injuries.',
     body: [
       'Always wear safety glasses. Add ear protection for saws and sanders, and a dust mask when sanding.',
@@ -196,7 +196,7 @@ export const articles = [
     ],
   },
   {
-    id: 'furniturecare', title: 'Outdoor Furniture Care', image: 'learn-furniturecare', minutes: 3,
+    id: 'furniturecare', title: 'Outdoor Furniture Care', image: 'outdoor-furniture-care-guide', minutes: 3,
     summary: "Keep timber and cane looking good through Odisha's seasons.",
     body: [
       'Wash wooden furniture with mild soap and water every few months, then let it dry fully in the shade.',
@@ -206,7 +206,7 @@ export const articles = [
     ],
   },
   {
-    id: 'seniorhomes', title: 'Senior Friendly Homes', image: 'senior-hub', minutes: 4,
+    id: 'seniorhomes', title: 'Senior Friendly Homes', image: 'senior-friendly-living-bhubaneswar', minutes: 4,
     summary: 'Small changes that make a big difference for parents and grandparents.',
     body: [
       'Start with the bathroom: grab rails beside the toilet and shower, an anti-slip floor and a shower seat.',
@@ -216,7 +216,7 @@ export const articles = [
     ],
   },
   {
-    id: 'kidsdiy', title: 'Kids DIY Activities', image: 'camp-toolbox', minutes: 3,
+    id: 'kidsdiy', title: 'Kids DIY Activities', image: 'diy-wooden-toolbox-workshop-odisha', minutes: 3,
     summary: 'Age-appropriate projects that build confidence.',
     body: [
       'Ages 6–8: painting and assembling pre-cut kits, sanding, gluing and simple nailing with a light hammer.',
@@ -226,7 +226,7 @@ export const articles = [
     ],
   },
   {
-    id: 'sustainable', title: 'Sustainable Living', image: 'learn-sustainable', minutes: 4,
+    id: 'sustainable', title: 'Sustainable Living', image: 'sustainable-garden-planters-diy', minutes: 4,
     summary: 'Eco-friendly building choices for homes and farmhouses.',
     body: [
       'Reuse reclaimed timber for planters, shelves and raised beds; check it for nails before cutting.',
@@ -246,11 +246,11 @@ export const journey = [
 ];
 
 export const heritage = [
-  { title: 'Traditional Wood Crafts', image: 'heritage-woodcraft', text: 'Carving and joinery skills passed down by Odisha craftspeople.' },
-  { title: 'Village Living Ideas', image: 'heritage-village', text: 'Courtyards, verandas and natural cooling from village homes.' },
-  { title: 'Eco-Friendly Construction', image: 'learn-sustainable', text: 'Local materials and low-waste methods that respect the land.' },
-  { title: 'Bamboo Projects', image: 'heritage-bamboo', text: 'Woven bamboo screens, lamps and furniture.' },
-  { title: 'Handmade Utilities', image: 'camp-toolbox', text: 'Toolboxes, racks and storage made to last.' },
+  { title: 'Traditional Wood Crafts', image: 'odisha-carved-wood-heritage-restoration', text: 'Carving and joinery skills passed down by Odisha craftspeople.' },
+  { title: 'Village Living Ideas', image: 'odisha-heritage-village-craft', text: 'Courtyards, verandas and natural cooling from village homes.' },
+  { title: 'Eco-Friendly Construction', image: 'sustainable-garden-planters-diy', text: 'Local materials and low-waste methods that respect the land.' },
+  { title: 'Bamboo Projects', image: 'odisha-bamboo-craft-heritage', text: 'Woven bamboo screens, lamps and furniture.' },
+  { title: 'Handmade Utilities', image: 'diy-wooden-toolbox-workshop-odisha', text: 'Toolboxes, racks and storage made to last.' },
 ];
 
 // Sample quotes from the brief. Replace with real participant stories
@@ -273,6 +273,7 @@ export const footerLinks = [
   ['/design-studio', 'Design Studio'],
   ['/diy-ideas', 'DIY Ideas'],
   ['/transform-my-space', 'Transform My Space'],
+  ['/weekend-transformations', 'Weekend Transformations'],
 ];
 
 // Footer "More": auxiliary links kept out of the header.

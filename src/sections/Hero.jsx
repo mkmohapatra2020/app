@@ -59,7 +59,7 @@ export default function Hero() {
             ))}
           </div>
           <div className="hero-ba-foot">
-            <p className="hero-ba-hint">Drag to compare · <Link to="/outdoor">See all projects</Link></p>
+            <p className="hero-ba-hint">Drag to compare · <Link to="/weekend-transformations">See all transformations</Link></p>
             {isAuthenticated && <button type="button" className="hero-ba-try" onClick={() => window.dispatchEvent(new CustomEvent('wl:open-try-now', { detail: { mode: 'photo' } }))}>
               <span aria-hidden="true">✦</span> Try now on your space
             </button>}

@@ -4,8 +4,8 @@ import Img from '../components/common/Img.jsx';
 import '../styles/ideas.css';
 
 const CARDS = [
-  { to: '/diy-ideas', image: 'camp-birdhouse', title: 'DIY Ideas', text: 'Explore projects you can build yourself.', cta: 'Explore DIY Ideas' },
-  { to: '/transform-my-space', image: 'show-roofgarden', title: 'Transform My Space', text: "Upload a photo and discover what's possible.", cta: 'Transform My Space' },
+  { to: '/diy-ideas', image: 'diy-bird-house-kids-workshop-bhubaneswar', title: 'DIY Ideas', text: 'Explore projects you can build yourself.', cta: 'Explore DIY Ideas' },
+  { to: '/transform-my-space', image: 'roof-garden-design-bhubaneswar', title: 'Transform My Space', text: "Upload a photo and discover what's possible.", cta: 'Transform My Space' },
 ];
 
 export default function DesignBeforeYouBuild() {

@@ -9,7 +9,7 @@ export const LOCAL_PAGES = {
   'pergola-design-bhubaneswar': {
     title: 'Pergola Design in Bhubaneswar',
     service: 'Pergola design and installation',
-    place: 'Bhubaneswar', image: 'pillar-outdoor', studio: 'pergola',
+    place: 'Bhubaneswar', image: 'pergola-design-bhubaneswar-weekend-live', studio: 'pergola',
     summary: 'Teak, WPC and steel pergolas for terraces, gardens, car porches and entrances in Bhubaneswar — designed for Odisha\'s sun, monsoon and cyclone winds.',
     prompt: 'Design a pergola for my terrace or garden in Bhubaneswar that gives shade and suits my home.',
     lead: "A pergola is one of the quickest ways to make a Bhubaneswar terrace or garden usable for more of the year. It gives dappled shade in the long hot season, a frame for climbers like bougainvillea and jasmine, and a defined outdoor room for evening tea or family gatherings. Weekend-Live helps homeowners in Bhubaneswar plan, visualise and build pergolas that suit their homes and our climate — or learn to build a smaller one themselves at our weekend workshops.",
@@ -50,7 +50,7 @@ export const LOCAL_PAGES = {
   'gazebo-design-bhubaneswar': {
     title: 'Gazebo Design in Bhubaneswar',
     service: 'Gazebo design and installation',
-    place: 'Bhubaneswar', image: 'show-gazebo', studio: 'gazebo',
+    place: 'Bhubaneswar', image: 'farmhouse-gazebo-design-odisha', studio: 'gazebo',
     summary: 'Garden and farmhouse gazebos in timber, steel and bamboo for homes in and around Bhubaneswar — shade in summer and shelter in the monsoon.',
     prompt: 'Design a garden gazebo for my home in Bhubaneswar with seating for my family.',
     lead: "A gazebo gives a garden a true all-weather room. In Bhubaneswar, where summer heat and sudden monsoon showers can end any outdoor plan, a gazebo with a solid roof becomes the place for morning tea, children's homework, birthday gatherings and quiet evenings. Weekend-Live helps families design gazebos that fit their gardens, lawns and farmhouses, and see them in place before construction starts.",
@@ -89,7 +89,7 @@ export const LOCAL_PAGES = {
   'diy-workshops-bhubaneswar': {
     title: 'DIY Workshops in Bhubaneswar',
     service: 'DIY woodworking and making workshops',
-    place: 'Bhubaneswar', image: 'hero-workshop', studio: 'family-diy', cta: ['/workshops', 'See upcoming workshops'],
+    place: 'Bhubaneswar', image: 'diy-woodworking-workshop-bhubaneswar', studio: 'family-diy', cta: ['/workshops', 'See upcoming workshops'],
     summary: 'Hands-on weekend DIY workshops in Bhubaneswar for families, kids, beginners and seniors — build real projects with expert guidance.',
     prompt: 'Design a simple DIY project my family can build together at a weekend workshop.',
     lead: "Weekend-Live runs hands-on DIY workshops in Bhubaneswar where families, children, beginners and grandparents build real things together: bird houses, planters, benches, house number signs, toolboxes and, for confident builders, pergolas and gazebos. Every session is led by experienced instructors, all tools and safety equipment are provided, and you go home with something you made yourself.",
@@ -129,7 +129,7 @@ export const LOCAL_PAGES = {
   'roof-garden-design-bhubaneswar': {
     title: 'Roof Garden Design in Bhubaneswar',
     service: 'Roof and terrace garden design',
-    place: 'Bhubaneswar', image: 'show-roofgarden', studio: 'terrace',
+    place: 'Bhubaneswar', image: 'roof-garden-design-bhubaneswar', studio: 'terrace',
     summary: 'Roof and terrace gardens for Bhubaneswar homes — raised beds, planters, shade, seating and drip irrigation, planned around your slab and our climate.',
     prompt: 'Design a roof garden for my terrace in Bhubaneswar with planters, shade and seating.',
     lead: "Many Bhubaneswar homes have a roof terrace that bakes in the sun and is used only for water tanks and drying clothes. A well-planned roof garden turns it into a cool, green retreat: vegetables and herbs in raised beds, flowering shrubs in planters, a patch of lawn tiles for children, shade over a seating area and drip irrigation to keep everything alive through summer. Weekend-Live helps families design roof gardens that are beautiful, practical and safe for the building.",
@@ -167,7 +167,7 @@ export const LOCAL_PAGES = {
   'outdoor-living-odisha': {
     title: 'Outdoor Living Spaces in Odisha',
     service: 'Outdoor living design: decks, sit-outs, pergolas, gardens and lighting',
-    place: 'Odisha', image: 'show-deck', studio: 'terrace', cta: ['/outdoor', 'Explore Outdoor Living'],
+    place: 'Odisha', image: 'waterproof-garden-deck-bhubaneswar', studio: 'terrace', cta: ['/outdoor', 'Explore Outdoor Living'],
     summary: 'Decks, sit-outs, pergolas, gazebos, gardens and outdoor kitchens for homes across Odisha — designed for tropical heat, heavy monsoons and coastal winds.',
     prompt: 'Design an outdoor living space for my home in Odisha with seating, shade and plants.',
     lead: "Odisha's climate invites life outdoors: mild winters, long bright evenings and the scent of jasmine and champa after the rain. Yet many homes have terraces, courtyards and gardens that go unused because they are too hot, too exposed or simply unplanned. Weekend-Live helps families across Odisha create outdoor living spaces — decks, sit-outs, pergolas, gazebos, roof gardens and outdoor kitchens — that are comfortable through the seasons and built to last.",
@@ -206,7 +206,7 @@ export const LOCAL_PAGES = {
   'farmhouse-design-odisha': {
     title: 'Farmhouse Design in Odisha',
     service: 'Farmhouse and orchard outdoor design',
-    place: 'Odisha', image: 'show-sitout', studio: 'gazebo',
+    place: 'Odisha', image: 'rain-proof-sit-out-pergola-odisha', studio: 'gazebo',
     summary: 'Gazebos, sit-outs, paths, outdoor kitchens and utility structures for weekend farmhouses and orchards across Odisha.',
     prompt: 'Design a weekend farmhouse layout in Odisha with a gazebo, sit-out and garden paths.',
     lead: "A weekend farmhouse or orchard outside Bhubaneswar, Cuttack or Puri is where many Odisha families go to slow down, grow food and gather. The best farmhouses have a few welcoming outdoor spaces — a shaded sit-out or gazebo, a place to cook outdoors, a lawn for children, paths that work in the rain — plus practical structures that make farm life easy. Weekend-Live helps families plan these spaces, visualise them on their own land and build them in phases.",
@@ -246,7 +246,7 @@ export const LOCAL_PAGES = {
   'senior-home-improvements-odisha': {
     title: 'Senior-Friendly Home Improvements in Odisha',
     service: 'Senior-friendly home improvements: ramps, grab rails, lighting and safe flooring',
-    place: 'Odisha', image: 'senior-hub', studio: 'senior', cta: ['/seniors', 'Explore Seniors'],
+    place: 'Odisha', image: 'senior-friendly-living-bhubaneswar', studio: 'senior', cta: ['/seniors', 'Explore Seniors'],
     summary: 'Ramps, grab rails, anti-skid flooring, better lighting and accessible gardens that help parents and grandparents in Odisha live safely and independently.',
     prompt: 'Design senior-friendly improvements for my parents\' home in Odisha, such as a ramp, grab rails and better lighting.',
     lead: "Many families in Odisha have parents and grandparents living with them or nearby, often in homes with steps at the entrance, slippery bathroom floors and dim corridors. Small, well-planned changes make these homes far safer and help older family members stay confident and independent. Weekend-Live helps families plan and visualise senior-friendly improvements — ramps, grab rails, anti-skid flooring, better lighting and accessible outdoor spaces.",

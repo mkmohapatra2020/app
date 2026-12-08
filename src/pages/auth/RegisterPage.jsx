@@ -44,7 +44,7 @@ export default function RegisterPage() {
 
   if (pending) {
     return (
-      <AuthLayout title="Check your messages" subtitle={`We sent a verification code${pending.channel ? ` by ${pending.channel}` : ''}${pending.destination ? ` to ${pending.destination}` : ''}.`} image="hero-workshop"
+      <AuthLayout title="Check your messages" subtitle={`We sent a verification code${pending.channel ? ` by ${pending.channel}` : ''}${pending.destination ? ` to ${pending.destination}` : ''}.`} image="diy-woodworking-workshop-bhubaneswar"
         footer={<button type="button" className="link-btn" onClick={() => { setPending(null); verify.reset(); }}>← Change my details</button>}>
         <form onSubmit={submitOtp} noValidate className="auth-form">
           <TextInput label="Verification code" inputMode="numeric" autoComplete="one-time-code" maxLength={8} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
@@ -58,7 +58,7 @@ export default function RegisterPage() {
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : e.target.value }));
 
   return (
-    <AuthLayout title="Create your account" subtitle="Join workshops, earn badges and plan your weekend spaces." image="hero-workshop"
+    <AuthLayout title="Create your account" subtitle="Join workshops, earn badges and plan your weekend spaces." image="diy-woodworking-workshop-bhubaneswar"
       footer={<>Already have an account? <Link to="/login" state={state}>Sign in</Link></>}>
       <form onSubmit={submit} noValidate className="auth-form">
         <TextInput label="Full name" autoComplete="name" value={form.name} onChange={set('name')} error={errors.name} />

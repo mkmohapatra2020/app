@@ -95,7 +95,7 @@ function RestorationGallery({ id }) {
           <figure key={g.id} className="hr-shot reveal">
             {/* Real photos are shown as-is; sample photos get the styled stage treatment. */}
             <div className={`hr-shot-img is-${stage}${g.photos && g.photos[stage] ? '' : ` stage-${stage}`}`}>
-              {g.photos ? <RemoteImage src={g.photos[stage] || g.photos.after} fallback="heritage-woodcraft" alt={`${g.title} — ${stage}`} /> : <Img name={g.image} alt={`${g.title} — ${stage}`} sizes="(max-width: 760px) 100vw, 33vw" />}
+              {g.photos ? <RemoteImage src={g.photos[stage] || g.photos.after} fallback="odisha-carved-wood-heritage-restoration" alt={`${g.title} — ${stage}`} /> : <Img name={g.image} alt={`${g.title} — ${stage}`} sizes="(max-width: 760px) 100vw, 33vw" />}
               <span className="hr-stage-badge">{STAGES[idx][1]}</span>
             </div>
             <figcaption>

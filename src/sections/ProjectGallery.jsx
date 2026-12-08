@@ -42,7 +42,7 @@ export default function ProjectGallery() {
           <div className="gallery-grid">
             {items.map((v) => (
               <Link to="/my-designs" className="gal-item" key={v.id} title={v.prompt || undefined}>
-                <RemoteImage src={v.image} fallback="show-deck" alt={v.projectName || 'AI design'} sizes="(max-width: 560px) 50vw, 25vw" />
+                <RemoteImage src={v.image} fallback="waterproof-garden-deck-bhubaneswar" alt={v.projectName || 'AI design'} sizes="(max-width: 560px) 50vw, 25vw" />
                 <span className="gal-cap">{v.projectName || 'AI design'}{v.completedAt && <span className="gal-badge">{fmtDay(v.completedAt)}</span>}</span>
               </Link>
             ))}

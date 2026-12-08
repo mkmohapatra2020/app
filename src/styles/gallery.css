@@ -1,0 +1,20 @@
+/* /weekend-transformations — reuses the idea cards (ideas.css); filter chips styled like search. */
+.gallery-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;}
+.gallery-filters button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer;}
+.gallery-filters button span:last-child{font-weight:500;opacity:.7;}
+.gallery-filters button.sel{background:var(--forest,#2f5d3a);border-color:var(--forest,#2f5d3a);color:#fff;}
+.gallery-filters button:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+.gallery-note{margin:0 0 18px;font-size:.88rem;}
+.gallery-cat{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);}
+.gallery-card:focus{outline:3px solid var(--gold);outline-offset:3px;}
+.gallery-materials > span{display:block;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:4px;}
+.gallery-materials ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;}
+.gallery-materials li{padding:3px 10px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;}
+.gallery-card .idea-card-actions button.btn{min-height:44px;cursor:pointer;}
+
+/* Phones: one swipeable row of categories, so the first photo shows on the first screen. */
+@media (max-width:760px){
+  .gallery-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:2px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .gallery-filters::-webkit-scrollbar{display:none;}
+  .gallery-filters button{flex:0 0 auto;}
+}

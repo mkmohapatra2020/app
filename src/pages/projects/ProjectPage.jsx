@@ -27,7 +27,7 @@ export default function ProjectPage() {
       <SourceNote fromApi={p.fromApi} />
       <div className="detail-layout">
         <div>
-          {before && after ? <div className="detail-ba"><BeforeAfter {...srcProps(before, after)} alt={proj.title} sizes="(max-width: 900px) 100vw, 60vw" /></div> : <RemoteImage src={proj.image} fallback="show-deck" alt={proj.title} className="detail-hero" />}
+          {before && after ? <div className="detail-ba"><BeforeAfter {...srcProps(before, after)} alt={proj.title} sizes="(max-width: 900px) 100vw, 60vw" /></div> : <RemoteImage src={proj.image} fallback="waterproof-garden-deck-bhubaneswar" alt={proj.title} className="detail-hero" />}
           {cmp.data?.notes && <p className="muted">{cmp.data.notes}</p>}
           {proj.text && <p className="lead-text">{proj.text}</p>}
         </div>

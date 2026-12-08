@@ -29,7 +29,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <AuthLayout title="Choose a new password" image="pillar-outdoor" footer={<Link to="/login">← Back to sign in</Link>}>
+    <AuthLayout title="Choose a new password" image="pergola-design-bhubaneswar-weekend-live" footer={<Link to="/login">← Back to sign in</Link>}>
       {!token ? (
         <div className="auth-done"><span aria-hidden="true">🔗</span><p>This reset link is missing its code. Please use the link from your email, or <Link to="/forgot-password">request a new one</Link>.</p></div>
       ) : (

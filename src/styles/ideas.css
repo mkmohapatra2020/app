@@ -92,3 +92,6 @@
 .local-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);}
 .local-link-note{margin:0;font-size:.9rem;}
 .local-link-note a{color:var(--accent-text);font-weight:600;}
+
+/* Long guide pages: let the browser skip layout/paint of sections until they are near the screen. */
+.ideas-section,.ideas-faq,.ideas-next{content-visibility:auto;contain-intrinsic-size:auto 520px;}

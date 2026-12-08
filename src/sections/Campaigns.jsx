@@ -28,7 +28,7 @@ export default function Campaigns() {
       <div className="camp-grid">
         {upcoming.map((c) => (
           <article className="camp reveal" key={c.id}>
-            <Link to={`/campaigns/${encodeURIComponent(c.id)}`} className="camp-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={c.image} fallback="camp-birdhouse" alt="" sizes="(max-width: 760px) 100vw, 50vw" /></Link>
+            <Link to={`/campaigns/${encodeURIComponent(c.id)}`} className="camp-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={c.image} fallback="diy-bird-house-kids-workshop-bhubaneswar" alt="" sizes="(max-width: 760px) 100vw, 50vw" /></Link>
             <div className="camp-body">
               <h3><Link to={`/campaigns/${encodeURIComponent(c.id)}`}>{c.title}</Link></h3>
               <dl className="camp-meta">

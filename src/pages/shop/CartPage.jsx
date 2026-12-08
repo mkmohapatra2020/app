@@ -13,7 +13,7 @@ export default function CartPage() {
           <ul className="cart-list">
             {cart.items.map((i) => (
               <li key={i.id} className="cart-item">
-                <RemoteImage src={i.image} fallback="camp-toolbox" alt="" className="cart-img" />
+                <RemoteImage src={i.image} fallback="diy-wooden-toolbox-workshop-odisha" alt="" className="cart-img" />
                 <div className="cart-info"><Link to={`/shop/${encodeURIComponent(i.id)}`}><b>{i.name}</b></Link><span className="muted">{rupees(i.price)} each</span></div>
                 <div className="qty small">
                   <button type="button" onClick={() => cart.setQty(i.id, i.qty - 1)} aria-label={`Decrease ${i.name}`}>−</button>

@@ -14,19 +14,19 @@ export default function Footer() {
             <p className="footer-mission">{tagline}</p>
           </div>
           <nav aria-label="Footer">
-            <h3>Explore</h3>
+            <h2>Explore</h2>
             <ul>{footerLinks.map(([href, label]) => <li key={href}><Link to={href}>{label}</Link></li>)}</ul>
           </nav>
           <nav aria-label="More">
-            <h3>More</h3>
+            <h2>More</h2>
             <ul className="footer-more">{footerMore.map(([href, label, sub]) => <li key={href}><Link to={href} title={sub}>{label}</Link></li>)}</ul>
           </nav>
           <div>
-            <h3>Location</h3>
+            <h2>Location</h2>
             <address>{contact.address.map((l) => <span key={l}>{l}<br /></span>)}</address>
           </div>
           <div>
-            <h3>Contact</h3>
+            <h2>Contact</h2>
             <ul className="footer-contact">
               <li><a href={`mailto:${contact.email}`}>✉️ {contact.email}</a></li>
               {socials.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noopener">{name}</a></li>)}
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
         </div>
         <nav className="footer-local" aria-label="Local services">
-          <h3>Serving Bhubaneswar &amp; Odisha</h3>
+          <h2>Serving Bhubaneswar &amp; Odisha</h2>
           <ul>{LOCAL_SLUGS.map(([slug, label]) => <li key={slug}><Link to={`/${slug}`}>{label}</Link></li>)}</ul>
         </nav>
         <div className="footer-bottom">

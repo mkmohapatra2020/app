@@ -10,7 +10,7 @@ export const studioLink = ({ studio, prompt, goal }) =>
 
 export const DIY_IDEAS = [
   {
-    slug: 'house-numbers', title: 'House Numbers', icon: '🔢', image: 'diy-house-numbers', studio: 'product',
+    slug: 'house-numbers', title: 'House Numbers', icon: '🔢', image: 'diy-wooden-house-number-sign-weekend-live', studio: 'product',
     difficulty: 'Easy', time: '3–4 hours', workshop: true,
     materials: ['Teak or sheesham offcut (12 × 30 cm)', 'Exterior varnish or teak oil', 'Brass or stainless screws', 'Stencil or printed number template'],
     summary: 'A carved or cut-out wooden house number sign that matches your gate, wall colour and architecture.',
@@ -20,7 +20,7 @@ export const DIY_IDEAS = [
     faqs: [['Which wood lasts longest outdoors?', 'Teak is the most weather-resistant; sheesham is a good, cheaper option if it is sealed well and re-oiled every year.'], ['Can children help?', 'Yes — sanding, painting and choosing the design are great tasks for kids; an adult does the cutting.'], ['How do I keep the numbers readable at night?', 'Choose a strong contrast with the wall, or add a small solar spotlight above the sign.']],
   },
   {
-    slug: 'garden-planters', title: 'Garden Planters', icon: '🪴', image: 'learn-sustainable', studio: 'product',
+    slug: 'garden-planters', title: 'Garden Planters', icon: '🪴', image: 'sustainable-garden-planters-diy', studio: 'product',
     difficulty: 'Easy', time: 'Half a day', workshop: true,
     materials: ['Treated pine or reclaimed wood planks', 'Landscape fabric liner', 'Exterior wood oil', 'Galvanised screws'],
     summary: 'Raised and box planters for herbs, flowers and vegetables on a terrace, balcony or garden edge.',
@@ -30,7 +30,7 @@ export const DIY_IDEAS = [
     faqs: [['Will wooden planters rot?', 'A fabric liner and an oiled exterior keep them going for years; reclaimed hardwood lasts longest.'], ['How deep should a vegetable planter be?', 'Around 30 cm for leafy greens and herbs, 45 cm or more for tomatoes and root vegetables.'], ['Are raised beds good for seniors?', 'Yes — a bed at 60–75 cm height lets older gardeners work sitting or standing without bending.']],
   },
   {
-    slug: 'outdoor-benches', title: 'Outdoor Benches', icon: '🪑', image: 'show-sitout', studio: 'product',
+    slug: 'outdoor-benches', title: 'Outdoor Benches', icon: '🪑', image: 'rain-proof-sit-out-pergola-odisha', studio: 'product',
     difficulty: 'Moderate', time: '1–2 days', workshop: true,
     materials: ['Teak, acacia or WPC slats', 'Stainless steel screws', 'Exterior oil or polyurethane', 'Rubber feet'],
     summary: 'A sturdy garden or terrace bench, sized for your space and comfortable for every age.',
@@ -40,7 +40,7 @@ export const DIY_IDEAS = [
     faqs: [['Teak or WPC?', 'Teak feels warmer and ages beautifully; WPC needs almost no maintenance and does not crack.'], ['How do I make it senior-friendly?', 'Add armrests to push up from, keep the seat firm and avoid low seats.'], ['Can it stay out in the monsoon?', 'Yes with a good finish, but raising it on feet and re-oiling yearly extends its life.']],
   },
   {
-    slug: 'bird-houses', title: 'Bird Houses', icon: '🐦', image: 'camp-birdhouse', studio: 'product',
+    slug: 'bird-houses', title: 'Bird Houses', icon: '🐦', image: 'diy-bird-house-kids-workshop-bhubaneswar', studio: 'product',
     difficulty: 'Easy', time: '2–3 hours', workshop: true,
     materials: ['Untreated pine or mango wood', 'Wood glue and small nails', 'Non-toxic outdoor paint', 'Hook or bracket'],
     summary: 'Simple nesting boxes that bring sparrows and mynas back to your garden — a favourite family project.',
@@ -50,7 +50,7 @@ export const DIY_IDEAS = [
     faqs: [['Which birds will use it?', 'Sparrows, mynas and magpie-robins readily use boxes in Odisha gardens.'], ['Should I paint the inside?', 'No — leave the inside untreated; paint only the outside with non-toxic paint.'], ['Is it safe for kids to build?', 'Yes, with an adult doing the drilling and cutting.']],
   },
   {
-    slug: 'garden-decor', title: 'Garden Decor', icon: '🏮', image: 'show-bamboo', studio: 'product',
+    slug: 'garden-decor', title: 'Garden Decor', icon: '🏮', image: 'bamboo-balcony-sit-out-odisha', studio: 'product',
     difficulty: 'Easy', time: 'Half a day', workshop: false,
     materials: ['Bamboo poles', 'Jute twine', 'Clay pots and terracotta pieces', 'Exterior lacquer'],
     summary: 'Bamboo screens, trellises, hanging pots and terracotta accents that add character to any garden.',
@@ -60,7 +60,7 @@ export const DIY_IDEAS = [
     faqs: [['How long does bamboo last outside?', 'Treated and lacquered bamboo lasts 3–5 years outdoors; keep it off wet soil.'], ['Is this a good kids project?', 'Yes — lashing, painting pots and planting are all child-friendly tasks.'], ['Where can I buy treated bamboo?', 'Ask at our workshops or the Shop; we can point you to local suppliers.']],
   },
   {
-    slug: 'kids-projects', title: 'Kids Projects', icon: '🧒', image: 'pillar-diy', studio: 'kids-diy',
+    slug: 'kids-projects', title: 'Kids Projects', icon: '🧒', image: 'diy-projects-odisha-weekend-live', studio: 'kids-diy',
     difficulty: 'Easy', time: '2–3 hours', workshop: true,
     materials: ['Pre-cut softwood pieces', 'Sandpaper and wood glue', 'Child-safe paints', 'Clamps'],
     summary: 'Safe, educational builds for ages 8–15 — stools, toolboxes, pen stands and school projects with adult supervision.',
@@ -70,7 +70,7 @@ export const DIY_IDEAS = [
     faqs: [['What age can kids start?', 'From about 8 with close supervision; 12–15 year olds can take on more of the build.'], ['Who handles the tools?', 'A qualified adult does all cutting, drilling and any power-tool work.'], ['Can this be a school project?', 'Yes — many families bring school project work to our Kids workshops.']],
   },
   {
-    slug: 'workshop-furniture', title: 'Workshop Furniture', icon: '🧰', image: 'camp-toolbox', studio: 'product',
+    slug: 'workshop-furniture', title: 'Workshop Furniture', icon: '🧰', image: 'diy-wooden-toolbox-workshop-odisha', studio: 'product',
     difficulty: 'Moderate', time: '1–2 days', workshop: true,
     materials: ['Plywood (18 mm) and pine', 'Wood screws and glue', 'Castors (optional)', 'Polyurethane finish'],
     summary: 'Workbenches, tool walls, toolboxes and storage that make your own DIY corner organised and safe.',
@@ -80,7 +80,7 @@ export const DIY_IDEAS = [
     faqs: [['What height should a workbench be?', 'Roughly wrist height when standing — about 85–95 cm for most adults.'], ['Plywood or solid wood?', '18 mm plywood makes a flat, stable top at lower cost.'], ['Can I make it foldable?', 'Yes — wall-mounted fold-down benches suit small flats.']],
   },
   {
-    slug: 'outdoor-lighting', title: 'Outdoor Lighting', icon: '💡', image: 'show-deck', studio: 'terrace',
+    slug: 'outdoor-lighting', title: 'Outdoor Lighting', icon: '💡', image: 'waterproof-garden-deck-bhubaneswar', studio: 'terrace',
     difficulty: 'Moderate', time: 'Half a day', workshop: false,
     materials: ['Weatherproof (IP65) fittings', 'Solar or low-voltage lights', 'Conduit and clips', 'Timer or sensor'],
     summary: 'Path lights, string lights and warm accent lighting that make terraces and gardens usable after dark.',
@@ -90,7 +90,7 @@ export const DIY_IDEAS = [
     faqs: [['Is solar lighting bright enough?', 'For paths and accents, yes; seating areas may need low-voltage wired lights.'], ['Do I need an electrician?', 'Yes for any mains connection; solar and plug-in lights you can fit yourself.'], ['What colour light is best?', 'Warm white (2700–3000 K) feels relaxing and flatters plants and wood.']],
   },
   {
-    slug: 'pergolas', title: 'Pergolas', icon: '🏡', image: 'pillar-outdoor', studio: 'pergola',
+    slug: 'pergolas', title: 'Pergolas', icon: '🏡', image: 'pergola-design-bhubaneswar-weekend-live', studio: 'pergola',
     difficulty: 'Advanced', time: '2–4 weekends', workshop: true,
     materials: ['Teak, sal or WPC posts and beams', 'Stainless steel brackets and bolts', 'Concrete footings', 'Shade cloth or climbers'],
     summary: 'A pergola over a terrace, garden seat or entrance — shade, structure and a place for climbers.',
@@ -100,7 +100,7 @@ export const DIY_IDEAS = [
     faqs: [['Do I need permission?', 'Usually not for a free-standing garden pergola; check your society or local rules for rooftops.'], ['Teak or WPC?', 'Teak looks traditional and warm; WPC needs very little upkeep in the humid climate.'], ['Can a family build it?', 'Yes with help — our team can handle the footings and heavy lifting.']],
   },
   {
-    slug: 'mini-gazebos', title: 'Mini Gazebos', icon: '⛺', image: 'show-gazebo', studio: 'gazebo',
+    slug: 'mini-gazebos', title: 'Mini Gazebos', icon: '⛺', image: 'farmhouse-gazebo-design-odisha', studio: 'gazebo',
     difficulty: 'Advanced', time: '2–3 weekends', workshop: true,
     materials: ['Hardwood or bamboo frame', 'Roofing: thatch, shingles or polycarbonate', 'Concrete footings', 'Stainless fixings'],
     summary: 'A compact garden gazebo for two to six people — a shaded retreat for reading, tea or play.',
@@ -110,7 +110,7 @@ export const DIY_IDEAS = [
     faqs: [['How much space do I need?', 'Allow the gazebo width plus about 1 m all round for access.'], ['Which roof suits the monsoon?', 'Shingles or polycarbonate shed heavy rain best; thatch needs a steeper pitch.'], ['Can it be moved later?', 'Bolted frames on removable anchors can be relocated.']],
   },
   {
-    slug: 'solar-structures', title: 'Solar Structures', icon: '☀️', image: 'show-roofgarden', studio: 'terrace',
+    slug: 'solar-structures', title: 'Solar Structures', icon: '☀️', image: 'roof-garden-design-bhubaneswar', studio: 'terrace',
     difficulty: 'Advanced', time: '2–3 weekends', workshop: false,
     materials: ['Galvanised steel or treated timber frame', 'Solar panel mounting rails', 'Weatherproof cabling', 'Concrete or ballast footings'],
     summary: 'Solar pergolas, carports and terrace canopies that give shade and generate power.',
@@ -120,7 +120,7 @@ export const DIY_IDEAS = [
     faqs: [['Will my roof take the weight?', 'Have an engineer check the slab; ballasted frames avoid drilling the waterproofing.'], ['Who connects the panels?', 'Always a certified solar installer, for safety and subsidies.'], ['Are there subsidies?', 'Rooftop solar schemes are often available; ask your installer about current programmes.']],
   },
   {
-    slug: 'farmhouse-utilities', title: 'Farmhouse Utilities', icon: '🌾', image: 'before-orchard', studio: 'product',
+    slug: 'farmhouse-utilities', title: 'Farmhouse Utilities', icon: '🌾', image: 'orchard-before-gazebo-farmhouse-odisha', studio: 'product',
     difficulty: 'Moderate', time: '1–2 days', workshop: false,
     materials: ['Sal or treated timber', 'Galvanised mesh and hardware', 'Corrugated sheets', 'Exterior paint'],
     summary: 'Tool sheds, compost bins, potting tables, gates and storage built for farm and orchard life.',
@@ -133,7 +133,7 @@ export const DIY_IDEAS = [
 
 export const TRANSFORMATIONS = [
   {
-    slug: 'front-elevation', title: 'Front Elevation', icon: '🏢', before: 'before-backyard', after: 'show-sitout', studio: 'elevation', budget: '₹1.5–6 lakh',
+    slug: 'front-elevation', title: 'Front Elevation', icon: '🏢', before: 'backyard-before-deck-makeover-bhubaneswar', after: 'rain-proof-sit-out-pergola-odisha', studio: 'elevation', budget: '₹1.5–6 lakh',
     summary: 'See an under-construction or tired exterior as a finished facade with new finishes and landscaping.',
     story: 'A two-storey home in Bhubaneswar needed a fresh face before a family wedding: wood cladding, a new porch canopy and planters turned a plain wall into a welcoming entrance.',
     prompt: "Show my home's front elevation finished with a modern, climate-suited facade, entrance and landscaping.",
@@ -142,7 +142,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Can I use a photo of an unfinished house?', 'Yes — Design Studio shows the finished exterior on an under-construction building.'], ['Is the budget fixed?', 'No, ranges are indicative; your quote depends on size and materials.'], ['Do you do the work?', 'Yes, our team can quote and build after you choose a design.']],
   },
   {
-    slug: 'terrace', title: 'Terrace', icon: '🌇', before: 'before-terrace', after: 'show-roofgarden', studio: 'terrace', budget: '₹80,000–4 lakh',
+    slug: 'terrace', title: 'Terrace', icon: '🌇', before: 'bare-terrace-before-roof-garden-bhubaneswar', after: 'roof-garden-design-bhubaneswar', studio: 'terrace', budget: '₹80,000–4 lakh',
     summary: 'Deck flooring, shade, planters and seating that turn a bare roof into an outdoor living room.',
     story: 'A hot, unused roof in Cuttack became an evening family space with WPC decking, a shade sail, raised planters and warm string lights.',
     prompt: 'Transform my terrace into a shaded outdoor living space with decking, planters and seating.',
@@ -151,7 +151,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Will decking damage my roof?', 'Not if it sits on pedestals that keep drainage clear.'], ['How hot does it get?', 'Shade and plants can reduce surface heat considerably.'], ['Can seniors use it safely?', 'Yes — add railings, non-slip surfaces and good lighting.']],
   },
   {
-    slug: 'garden', title: 'Garden', icon: '🌳', before: 'before-backyard', after: 'show-deck', studio: 'terrace', budget: '₹50,000–3 lakh',
+    slug: 'garden', title: 'Garden', icon: '🌳', before: 'backyard-before-deck-makeover-bhubaneswar', after: 'waterproof-garden-deck-bhubaneswar', studio: 'terrace', budget: '₹50,000–3 lakh',
     summary: 'Paths, lawns, seating decks and planting plans that make a garden easy to enjoy and maintain.',
     story: 'An overgrown backyard became a family garden with a small deck, stepping-stone paths and low-maintenance native planting.',
     prompt: 'Transform my garden with paths, a seating deck and low-maintenance planting.',
@@ -160,7 +160,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Which plants suit Odisha?', 'Bougainvillea, ixora, hibiscus and native grasses handle heat and rain well.'], ['Can I do it in stages?', 'Yes — start with paths and seating, then planting.'], ['Do you design only?', 'You can visualise for free and ask us to quote the build.']],
   },
   {
-    slug: 'balcony', title: 'Balcony', icon: '🪟', before: 'before-terrace', after: 'show-bamboo', studio: 'terrace', budget: '₹15,000–80,000',
+    slug: 'balcony', title: 'Balcony', icon: '🪟', before: 'bare-terrace-before-roof-garden-bhubaneswar', after: 'bamboo-balcony-sit-out-odisha', studio: 'terrace', budget: '₹15,000–80,000',
     summary: 'Compact seating, vertical gardens and screens that make a small balcony feel bigger.',
     story: 'A narrow apartment balcony gained a fold-down seat, a bamboo privacy screen and a vertical herb wall.',
     prompt: 'Transform my balcony with compact seating, a vertical garden and a privacy screen.',
@@ -169,7 +169,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Is weight a concern?', 'Keep heavy soil planters near the wall and check with your building.'], ['How do I stop water staining?', 'Use planters with trays and drainage away from the edge.'], ['Can it be renter-friendly?', 'Yes — choose free-standing pieces that need no drilling.']],
   },
   {
-    slug: 'farmhouse', title: 'Farmhouse', icon: '🌾', before: 'before-orchard', after: 'show-gazebo', studio: 'gazebo', budget: '₹2–10 lakh',
+    slug: 'farmhouse', title: 'Farmhouse', icon: '🌾', before: 'orchard-before-gazebo-farmhouse-odisha', after: 'farmhouse-gazebo-design-odisha', studio: 'gazebo', budget: '₹2–10 lakh',
     summary: 'Gazebos, sit-outs, paths and family spaces for weekend farmhouses and orchards.',
     story: 'A family orchard outside Bhubaneswar gained a timber gazebo, a fire-pit sit-out and shaded paths for weekend gatherings.',
     prompt: 'Transform my farmhouse grounds with a gazebo, sit-out and paths for family weekends.',
@@ -178,7 +178,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Can you build in rural areas?', 'Yes, we work across Odisha.'], ['Which materials suit farms?', 'Sal, teak, bamboo and stone age naturally and blend in.'], ['How long does it take?', 'Most structures take two to six weeks depending on size.']],
   },
   {
-    slug: 'courtyard', title: 'Courtyard', icon: '🏛️', before: 'before-backyard', after: 'show-sitout', studio: 'pergola', budget: '₹40,000–2.5 lakh',
+    slug: 'courtyard', title: 'Courtyard', icon: '🏛️', before: 'backyard-before-deck-makeover-bhubaneswar', after: 'rain-proof-sit-out-pergola-odisha', studio: 'pergola', budget: '₹40,000–2.5 lakh',
     summary: 'Shade, seating, a water feature and planting for the open heart of a traditional home.',
     story: 'A paved inner courtyard gained a teak pergola, a tulsi planter and built-in seating for family evenings.',
     prompt: 'Transform my courtyard with shade, seating and planting suited to a traditional home.',
@@ -187,7 +187,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Will shade block light indoors?', 'Slatted pergolas let light through while cutting heat.'], ['Can I keep the tulsi in the centre?', 'Of course — designs can work around it.'], ['Is drainage affected?', 'We keep existing drainage clear.']],
   },
   {
-    slug: 'pergola', title: 'Pergola', icon: '🏡', before: 'before-terrace', after: 'pillar-outdoor', studio: 'pergola', budget: '₹1–4 lakh',
+    slug: 'pergola', title: 'Pergola', icon: '🏡', before: 'bare-terrace-before-roof-garden-bhubaneswar', after: 'pergola-design-bhubaneswar-weekend-live', studio: 'pergola', budget: '₹1–4 lakh',
     summary: 'A teak or WPC pergola with climbers and lighting over a terrace, garden or driveway.',
     story: 'A sun-baked terrace got a WPC pergola with climbers, turning it into a shaded dining spot.',
     prompt: 'Add a pergola to my space with shade, climbers and lighting.',
@@ -196,7 +196,7 @@ export const TRANSFORMATIONS = [
     faqs: [['How tall should it be?', 'About 2.4–2.7 m clear height feels open without catching too much wind.'], ['Does it need foundations?', 'Yes, concrete footings or anchored base plates.'], ['How long does it last?', 'Teak and WPC pergolas last many years with simple care.']],
   },
   {
-    slug: 'gazebo', title: 'Gazebo', icon: '⛺', before: 'before-orchard', after: 'show-gazebo', studio: 'gazebo', budget: '₹1.5–5 lakh',
+    slug: 'gazebo', title: 'Gazebo', icon: '⛺', before: 'orchard-before-gazebo-farmhouse-odisha', after: 'farmhouse-gazebo-design-odisha', studio: 'gazebo', budget: '₹1.5–5 lakh',
     summary: 'A shaded garden or farmhouse gazebo for gatherings, rain or shine.',
     story: 'A family added a hexagonal gazebo by their pond for tea, reading and grandchildren\'s play.',
     prompt: 'Add a gazebo to my garden for shade and shelter from rain.',
@@ -205,7 +205,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Square or hexagonal?', 'Hexagonal feels traditional; square fits tighter spaces.'], ['Which roof is best for rain?', 'Shingles or tiles on a steep pitch.'], ['Can it have a floor?', 'Yes — raised timber or stone floors keep it dry.']],
   },
   {
-    slug: 'roof-garden', title: 'Roof Garden', icon: '🌿', before: 'before-terrace', after: 'show-roofgarden', studio: 'terrace', budget: '₹1–5 lakh',
+    slug: 'roof-garden', title: 'Roof Garden', icon: '🌿', before: 'bare-terrace-before-roof-garden-bhubaneswar', after: 'roof-garden-design-bhubaneswar', studio: 'terrace', budget: '₹1–5 lakh',
     summary: 'Planters, lawn tiles, shade and seating that turn a roof into a cool green retreat.',
     story: 'A bare roof became a vegetable and herb garden with a shaded seating corner for the whole family.',
     prompt: 'Transform my roof into a green roof garden with planters, shade and seating.',
@@ -214,7 +214,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Will plants leak into my house?', 'Not with proper waterproofing and drainage under the planters.'], ['What grows well?', 'Herbs, leafy greens, chillies and flowering shrubs.'], ['Does it cool the house?', 'Yes, green roofs reduce heat reaching the top floor.']],
   },
   {
-    slug: 'outdoor-kitchen', title: 'Outdoor Kitchen', icon: '🍳', before: 'before-backyard', after: 'show-kitchen', studio: 'terrace', budget: '₹1–6 lakh',
+    slug: 'outdoor-kitchen', title: 'Outdoor Kitchen', icon: '🍳', before: 'backyard-before-deck-makeover-bhubaneswar', after: 'outdoor-kitchen-design-odisha', studio: 'terrace', budget: '₹1–6 lakh',
     summary: 'Counters, a barbecue or tandoor, shade and storage for cooking and dining outside.',
     story: 'A terrace corner became an outdoor kitchen with a granite counter, tandoor and a shaded dining table.',
     prompt: 'Add an outdoor kitchen to my space with counters, a grill or tandoor, shade and dining.',
@@ -223,7 +223,7 @@ export const TRANSFORMATIONS = [
     faqs: [['Which counter top is best outside?', 'Granite and concrete handle heat and rain well.'], ['Do I need a chimney?', 'An open, well-ventilated spot is usually enough.'], ['Is plumbing required?', 'A sink is useful; it can drain to an existing outlet.']],
   },
   {
-    slug: 'landscape', title: 'Landscape', icon: '🏞️', before: 'before-orchard', after: 'show-deck', studio: 'terrace', budget: '₹60,000–4 lakh',
+    slug: 'landscape', title: 'Landscape', icon: '🏞️', before: 'orchard-before-gazebo-farmhouse-odisha', after: 'waterproof-garden-deck-bhubaneswar', studio: 'terrace', budget: '₹60,000–4 lakh',
     summary: 'Levels, paths, lawns, stone and planting for a complete outdoor plan.',
     story: 'A sloping plot was terraced with stone steps, a lawn and native shrubs that hold the soil through the monsoon.',
     prompt: 'Design a complete landscape for my outdoor space with paths, lawn and planting.',
@@ -232,7 +232,7 @@ export const TRANSFORMATIONS = [
     faqs: [['How do I handle waterlogging?', 'Grading, gravel drains and rain gardens move water away.'], ['Is a lawn hard to keep?', 'Choose tough grasses and keep lawns small.'], ['Can it be phased?', 'Yes — a master plan lets you build in stages.']],
   },
   {
-    slug: 'senior-friendly', title: 'Senior-Friendly Improvements', icon: '👵', before: 'pillar-senior', after: 'senior-hub', studio: 'senior', budget: '₹25,000–2 lakh',
+    slug: 'senior-friendly', title: 'Senior-Friendly Improvements', icon: '👵', before: 'senior-friendly-home-improvements-odisha', after: 'senior-friendly-living-bhubaneswar', studio: 'senior', budget: '₹25,000–2 lakh',
     summary: 'Ramps, grab rails, better lighting and safe flooring so parents and grandparents stay independent.',
     story: 'An elderly couple\'s entrance gained a gentle ramp, handrails and brighter lighting, so they could go out without help.',
     prompt: 'Make my home safer for seniors with ramps, grab rails, lighting and non-slip flooring.',

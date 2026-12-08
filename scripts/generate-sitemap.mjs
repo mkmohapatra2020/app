@@ -8,7 +8,7 @@ import { LOCAL_SLUGS } from '../src/data/localSlugs.js';
 const ORIGIN = 'https://weekend-live.com';
 
 // Public pages only — nothing behind sign-in (profile, checkout, admin, real estate...).
-const STATIC = ['/', '/diy-ideas', '/transform-my-space', '/design-studio', '/workshops', '/outdoor', '/seniors', '/kids',
+const STATIC = ['/', '/diy-ideas', '/transform-my-space', '/weekend-transformations', '/design-studio', '/workshops', '/outdoor', '/seniors', '/kids',
   '/build-together', '/events', '/community', '/learn', '/heritage', '/elderly-diy', '/incubator', '/shop', '/membership', '/contact'];
 
 export function sitemapPaths() {

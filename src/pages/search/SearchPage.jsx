@@ -11,6 +11,7 @@ import { projectService } from '../../services/projectService.js';
 import { SEARCH_TYPES, articleEntries, projectEntries, searchEntries, staticEntries, workshopEntries } from '../../features/search/searchIndex.js';
 import '../../styles/ideas.css';
 import '../../styles/search.css';
+import { track } from '../../services/analytics.js';
 
 const SUGGESTIONS = ['Pergola', 'Gazebo', 'Terrace', 'Roof garden', 'Kids', 'Senior', 'Bench', 'Workshop'];
 const PAGE = 30;
@@ -62,6 +63,12 @@ export default function SearchPage() {
   const all = useMemo(() => searchEntries([...staticEntries(), ...live], q), [q, live]);
   const counts = useMemo(() => all.reduce((c, r) => ({ ...c, [r.type]: (c[r.type] || 0) + 1 }), {}), [all]);
   const results = type ? all.filter((r) => r.type === type) : all;
+  // Record a search once the visitor stops typing (not every keystroke).
+  useEffect(() => {
+    if (!q.trim()) return undefined;
+    const t = setTimeout(() => track('search', { search_term: q.trim().slice(0, 100), results: all.length }), 1200);
+    return () => clearTimeout(t);
+  }, [q]); // eslint-disable-line react-hooks/exhaustive-deps
   const setType = (t) => setParams((p) => { const n = new URLSearchParams(p); if (t) n.set('type', t); else n.delete('type'); return n; }, { replace: true });
 
   return (

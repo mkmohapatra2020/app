@@ -16,7 +16,7 @@ export default function ArticlePage() {
     <PageShell title={article.title} eyebrow={article.category || 'Guide'} crumbs={[['/learn', 'Learn'], [null, article.title]]} narrow>
       <SourceNote fromApi={a.fromApi} />
       <p className="muted article-meta">{[article.author, article.date && new Date(article.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), article.minutes && `${article.minutes} min read`].filter(Boolean).join(' · ')}</p>
-      <RemoteImage src={article.image} fallback="pillar-diy" alt="" className="detail-hero" />
+      <RemoteImage src={article.image} fallback="diy-projects-odisha-weekend-live" alt="" className="detail-hero" />
       {article.summary && <p className="lead-text">{article.summary}</p>}
       {article.isHtml
         ? <div className="prose" dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.html) }} />

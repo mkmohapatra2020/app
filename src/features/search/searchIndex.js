@@ -6,6 +6,7 @@ import { LOCAL_SLUGS } from '../../data/localSlugs.js';
 import { LOCAL_PAGES } from '../../data/localPages.js';
 import { STUDIO_CATEGORIES } from '../../data/studioCategories.js';
 import { showcase } from '../../data/site.js';
+import { GALLERY } from '../../data/gallery.js';
 
 /** Result groups, in display order. */
 export const SEARCH_TYPES = [
@@ -28,6 +29,7 @@ const PAGES = [
   ['/design-studio', 'Design Studio', 'Upload a photo of your space and see an AI design concept.', 'ai visualise visualize design photo'],
   ['/diy-ideas', 'DIY Ideas', 'Projects you can build this weekend.', 'diy build make'],
   ['/transform-my-space', 'Transform My Space', 'Before and after ideas for terraces, gardens, balconies and more.', 'makeover renovation before after'],
+  ['/weekend-transformations', 'Weekend Transformations', 'Before and after gallery with materials and budgets.', 'gallery photos before after examples'],
   ['/learn', 'Learn', 'Guides, tutorials and learning paths.', 'guide tutorial article'],
   ['/heritage', 'Heritage', 'Heritage restoration and traditional crafts of Odisha.', 'restoration craft carving'],
   ['/elderly-diy', 'DIY for Seniors', 'Gentle DIY activities for older adults.', 'elderly senior craft'],
@@ -48,6 +50,7 @@ export function staticEntries() {
     ...TRANSFORMATIONS.map((t) => ({ type: 'transformation', title: `${t.title} transformation`, text: t.summary, to: `/transform-my-space/${t.slug}`, image: t.after, icon: t.icon, keywords: `${t.story} makeover before after` })),
     ...LOCAL_SLUGS.map(([slug, label]) => ({ type: 'local', title: LOCAL_PAGES[slug]?.title || label, text: LOCAL_PAGES[slug]?.summary || '', to: `/${slug}`, image: LOCAL_PAGES[slug]?.image, icon: '📍', keywords: `${label} bhubaneswar odisha local near me` })),
     ...STUDIO_CATEGORIES.map((c) => ({ type: 'studio', title: c.name, text: c.description, to: `/design-studio?category=${encodeURIComponent(c.code)}`, icon: c.icon, keywords: `design studio ai visualise ${c.businessArea}` })),
+    ...GALLERY.map((g) => ({ type: 'gallery', title: `${g.title} — before & after`, text: g.description, to: `/weekend-transformations#${g.id}`, image: g.after, icon: '🖼️', keywords: `${g.categoryLabel} ${g.materials.join(' ')} gallery before after` })),
     ...showcase.map((s) => ({ type: 'gallery', title: s.title, text: s.text, to: '/outdoor', image: s.image, icon: '🖼️', keywords: s.before ? 'before after' : '' })),
     ...PAGES.map(([to, title, text, keywords]) => ({ type: 'page', title, text, to, icon: '🔗', keywords })),
   ];

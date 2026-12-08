@@ -30,12 +30,12 @@ export default function HeritagePage() {
       </div>
       {tab === 'projects' && <SourceNote fromApi={projects.fromApi} />}
       {src.loading ? <SkeletonGrid /> : !src.data?.length ? <EmptyState icon="🎋" title="Coming soon">{tab === 'crafts' ? 'Craft technique guides are on their way.' : 'The craft gallery is being curated.'}</EmptyState> : tab === 'gallery' ? (
-        <div className="gallery-grid">{src.data.map((g) => <figure className="gal-item" key={g.id || g.image}><RemoteImage src={g.image} fallback="heritage-bamboo" alt={g.title} /><figcaption>{g.title}</figcaption></figure>)}</div>
+        <div className="gallery-grid">{src.data.map((g) => <figure className="gal-item" key={g.id || g.image}><RemoteImage src={g.image} fallback="odisha-bamboo-craft-heritage" alt={g.title} /><figcaption>{g.title}</figcaption></figure>)}</div>
       ) : (
         <div className="item-grid">
           {src.data.map((h) => (
             <article key={h.id || h.title} className="item-card reveal">
-              <div className="item-card-img"><RemoteImage src={h.image} fallback="heritage-woodcraft" alt="" /></div>
+              <div className="item-card-img"><RemoteImage src={h.image} fallback="odisha-carved-wood-heritage-restoration" alt="" /></div>
               <div className="item-card-body">
                 {(h.region || h.level) && <span className="pill">{h.region || h.level}</span>}
                 <h3>{h.title}</h3>

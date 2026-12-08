@@ -219,3 +219,9 @@
     outline:2px solid var(--teal);
     outline-offset:2px;
   }
+
+/* WCAG 2.2: keep keyboard focus clear of the sticky menu bar (2.4.11) and give small links and
+   selects a 24px tap target (2.5.8) without changing the layout. */
+:focus-visible{scroll-margin-top:96px;scroll-margin-bottom:24px;}
+.crumbs a,.idea-card-title a{padding-block:5px;}
+select{min-height:24px;}

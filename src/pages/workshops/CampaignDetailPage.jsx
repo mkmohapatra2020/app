@@ -19,7 +19,7 @@ export default function CampaignDetailPage() {
       <SourceNote fromApi={c.fromApi} />
       <div className="detail-layout">
         <div>
-          <RemoteImage src={item.image} fallback="camp-birdhouse" alt={item.title} className="detail-hero" />
+          <RemoteImage src={item.image} fallback="diy-bird-house-kids-workshop-bhubaneswar" alt={item.title} className="detail-hero" />
           <ul className="item-meta big">
             {item.date && <li>📅 {formatDate(item.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{item.time ? ` · ${item.time}` : ''}</li>}
             {item.location && <li>📍 {item.location}</li>}

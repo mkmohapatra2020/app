@@ -26,14 +26,14 @@ export const seriesIcon = (name = '') => Object.entries(SERIES_ICON).find(([k]) 
 // Photo per series from the site's image library, used when the API sends no imageUrl.
 // Two per series, alternated by the card's position so neighbouring cards differ.
 const SERIES_PHOTO = {
-  wood: ['pillar-diy', 'hero-workshop'], finish: ['learn-furniturecare', 'pillar-diy'], heritage: ['heritage-woodcraft', 'heritage-bamboo'],
-  home: ['learn-sustainable', 'show-kitchen'], outdoor: ['show-deck', 'show-gazebo'], plumb: ['show-kitchen', 'learn-sustainable'],
-  power: ['learn-toolsafety', 'hero-workshop'], tool: ['learn-toolsafety', 'camp-toolbox'], senior: ['pillar-senior', 'senior-hub'],
-  stone: ['heritage-village', 'show-sitout'], water: ['show-sitout', 'show-roofgarden'], innov: ['camp-toolbox', 'show-bamboo'],
-  incub: ['show-bamboo', 'camp-toolbox'], inter: ['hero-family', 'camp-birdhouse'], family: ['hero-family', 'camp-birdhouse'], kids: ['camp-birdhouse', 'hero-family'],
+  wood: ['diy-projects-odisha-weekend-live', 'diy-woodworking-workshop-bhubaneswar'], finish: ['outdoor-furniture-care-guide', 'diy-projects-odisha-weekend-live'], heritage: ['odisha-carved-wood-heritage-restoration', 'odisha-bamboo-craft-heritage'],
+  home: ['sustainable-garden-planters-diy', 'outdoor-kitchen-design-odisha'], outdoor: ['waterproof-garden-deck-bhubaneswar', 'farmhouse-gazebo-design-odisha'], plumb: ['outdoor-kitchen-design-odisha', 'sustainable-garden-planters-diy'],
+  power: ['power-tool-safety-guide', 'diy-woodworking-workshop-bhubaneswar'], tool: ['power-tool-safety-guide', 'diy-wooden-toolbox-workshop-odisha'], senior: ['senior-friendly-home-improvements-odisha', 'senior-friendly-living-bhubaneswar'],
+  stone: ['odisha-heritage-village-craft', 'rain-proof-sit-out-pergola-odisha'], water: ['rain-proof-sit-out-pergola-odisha', 'roof-garden-design-bhubaneswar'], innov: ['diy-wooden-toolbox-workshop-odisha', 'bamboo-balcony-sit-out-odisha'],
+  incub: ['bamboo-balcony-sit-out-odisha', 'diy-wooden-toolbox-workshop-odisha'], inter: ['family-diy-workshop-bhubaneswar-weekend-live', 'diy-bird-house-kids-workshop-bhubaneswar'], family: ['family-diy-workshop-bhubaneswar-weekend-live', 'diy-bird-house-kids-workshop-bhubaneswar'], kids: ['diy-bird-house-kids-workshop-bhubaneswar', 'family-diy-workshop-bhubaneswar-weekend-live'],
 };
 export const seriesPhoto = (name = '', n = 0) => {
-  const set = Object.entries(SERIES_PHOTO).find(([k]) => name.toLowerCase().includes(k))?.[1] || ['hero-workshop', 'pillar-outdoor'];
+  const set = Object.entries(SERIES_PHOTO).find(([k]) => name.toLowerCase().includes(k))?.[1] || ['diy-woodworking-workshop-bhubaneswar', 'pergola-design-bhubaneswar-weekend-live'];
   return set[Math.abs(Number(n) || 0) % set.length];
 };
 
@@ -214,7 +214,7 @@ function Guides() {
         <div className="article-grid">
           {list.map((a) => (
             <article key={a.slug || a.id} className="article">
-              <Link to={`/learn/${encodeURIComponent(a.slug || a.id)}`} className="article-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={a.image} fallback="pillar-diy" alt="" /></Link>
+              <Link to={`/learn/${encodeURIComponent(a.slug || a.id)}`} className="article-img" tabIndex={-1} aria-hidden="true"><RemoteImage src={a.image} fallback="diy-projects-odisha-weekend-live" alt="" /></Link>
               <div className="article-body">
                 <h3><Link to={`/learn/${encodeURIComponent(a.slug || a.id)}`}>{a.title || a.slug}</Link></h3>
                 {a.summary && <p className="article-sum">{a.summary}{a.minutes ? <small> · {a.minutes} min read</small> : null}</p>}

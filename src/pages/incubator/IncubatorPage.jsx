@@ -26,10 +26,10 @@ export default function IncubatorPage() {
   const shown = stage === 'All' ? gallery : gallery.filter((g) => (g.stage || '').toLowerCase() === stage.toLowerCase());
 
   return (
-    <div className="page inc">
+    <main id="main" tabIndex={-1} className="page inc">
       <SectionMenu />
       <header className="inc-hero">
-        <Img name="hero-workshop" alt="" className="inc-hero-bg" eager sizes="100vw" />
+        <Img name="diy-woodworking-workshop-bhubaneswar" alt="" className="inc-hero-bg" eager sizes="100vw" />
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb"><Link to="/">Home</Link> / DIY Incubator</nav>
           <span className="eyebrow">{I.eyebrow}</span>
@@ -126,6 +126,6 @@ export default function IncubatorPage() {
           <button type="button" className="btn btn-primary" onClick={() => submit()}>Submit Your Idea</button>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

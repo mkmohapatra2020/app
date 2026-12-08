@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BeforeAfter from '../../components/common/BeforeAfter.jsx';
 import { ACTIVE_STATUSES, STOP_STATUSES, aiWorkflowService as W } from '../../services/aiWorkflowService.js';
+import { track } from '../../services/analytics.js';
 
 const POLL_START = 3000;
 const POLL_MAX_GAP = 20000;
@@ -115,7 +116,7 @@ export function ResultImages({ images = [], title, beforeUrl = '', onExpired }) 
           )}
           <figcaption>
             <span>Result {img.order}</span>
-            <a className="btn btn-outline btn-small" href={img.url} download={`weekend-live-design-${img.order}`} target="_blank" rel="noopener">Download</a>
+            <a className="btn btn-outline btn-small" href={img.url} download={`weekend-live-design-${img.order}`} onClick={() => track('image_download', { source: 'design_studio' })} target="_blank" rel="noopener">Download</a>
           </figcaption>
         </figure>
       ))}
@@ -147,7 +148,7 @@ function TransformationCard({ images, title, beforeUrl }) {
       )}
       <div className="hero-ba-foot">
         <p className="hero-ba-hint">Drag to compare your site photo with the design.</p>
-        <a className="hero-ba-try wf-transform-dl" href={img.url} download={`weekend-live-design-${img.order}`} target="_blank" rel="noopener">⬇ Download result {img.order}</a>
+        <a className="hero-ba-try wf-transform-dl" href={img.url} download={`weekend-live-design-${img.order}`} onClick={() => track('image_download', { source: 'design_studio' })} target="_blank" rel="noopener">⬇ Download result {img.order}</a>
       </div>
     </section>
   );

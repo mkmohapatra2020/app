@@ -25,7 +25,7 @@ export default function EventsPage() {
           {src.data.map((e) => (
             <li key={e.id} className="card event">
               <div className="event-date">{e.date ? <><b>{formatDate(e.date, { day: 'numeric' })}</b><span>{formatDate(e.date, { month: 'short' })}</span></> : <b>TBA</b>}</div>
-              <RemoteImage src={e.image} fallback="hero-workshop" alt="" className="event-img" />
+              <RemoteImage src={e.image} fallback="diy-woodworking-workshop-bhubaneswar" alt="" className="event-img" />
               <div className="event-body">
                 <h3>{e.title}</h3>
                 <p className="muted">{[e.time, e.location, e.age && `Age ${e.age}`].filter(Boolean).join(' · ')}</p>

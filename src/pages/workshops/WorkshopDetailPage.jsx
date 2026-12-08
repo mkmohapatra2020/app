@@ -23,7 +23,7 @@ export default function WorkshopDetailPage() {
       <SourceNote fromApi={w.fromApi} />
       <div className="detail-layout">
         <div>
-          <RemoteImage src={item.image} fallback="hero-workshop" alt={item.title} className="detail-hero" />
+          <RemoteImage src={item.image} fallback="diy-woodworking-workshop-bhubaneswar" alt={item.title} className="detail-hero" />
           <ul className="item-meta big">
             {item.date && <li>📅 {formatDate(item.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}{item.time ? ` · ${item.time}` : ''}</li>}
             {item.location && <li>📍 {item.location}</li>}

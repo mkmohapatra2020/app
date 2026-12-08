@@ -11,7 +11,7 @@ export default function SeniorHub() {
     <Section id="seniors" eyebrow="Elderly home improvement hub" title="Helping seniors stay independent"
       intro="Safe, dignified upgrades that let parents and grandparents keep living the way they like.">
       <div className="senior-layout">
-        <div className="senior-img reveal"><Img name="senior-hub" alt="A senior-friendly bathroom with grab rails, anti-slip tiles and a shower seat" sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <div className="senior-img reveal"><Img name="senior-friendly-living-bhubaneswar" alt="A senior-friendly bathroom with grab rails, anti-slip tiles and a shower seat" sizes="(max-width: 900px) 100vw, 45vw" /></div>
         <div className="reveal">
           <ul className="senior-list">
             {seniorFeatures.map(([t, d]) => <li key={t}><span className="check" aria-hidden="true">✓</span><div><strong>{t}</strong><span>{d}</span></div></li>)}

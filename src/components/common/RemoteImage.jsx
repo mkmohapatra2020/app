@@ -3,7 +3,7 @@ import Img from './Img.jsx';
 
 // Shows an image from the API (absolute URL) or a local /images name; falls
 // back to a local image if the remote one fails to load.
-export default function RemoteImage({ src, fallback = 'pillar-outdoor', alt = '', className = '', sizes }) {
+export default function RemoteImage({ src, fallback = 'pergola-design-bhubaneswar-weekend-live', alt = '', className = '', sizes }) {
   const [failed, setFailed] = useState(false);
   const remote = src && /^(https?:|data:|blob:|\/)/.test(src);
   if (!src || failed) return <Img name={fallback} alt={alt} className={className} sizes={sizes} />;

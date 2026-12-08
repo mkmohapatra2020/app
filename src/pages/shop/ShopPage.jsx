@@ -29,7 +29,7 @@ export default function ShopPage() {
         <div className="product-grid">
           {list.map((p) => (
             <article key={p.id} className="product reveal">
-              <Link to={`/shop/${encodeURIComponent(p.id)}`} className="product-img" aria-label={p.name}><RemoteImage src={p.image} fallback="camp-toolbox" alt="" /></Link>
+              <Link to={`/shop/${encodeURIComponent(p.id)}`} className="product-img" aria-label={p.name}><RemoteImage src={p.image} fallback="diy-wooden-toolbox-workshop-odisha" alt="" /></Link>
               <div className="product-body">
                 <h3><Link to={`/shop/${encodeURIComponent(p.id)}`}>{p.name}</Link></h3>
                 <p className="price">{rupees(p.price)} {p.mrp > p.price && <s>{rupees(p.mrp)}</s>}</p>

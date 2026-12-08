@@ -55,6 +55,7 @@ export default function TransformPage() {
       <Faqs faqs={IDEAS_FAQ} />
       <NextSteps items={[
         ['/design-studio?goal=transform', 'Upload My Space', 'Get design ideas for your own photo', '✨'],
+        ['/weekend-transformations', 'Weekend Transformations', 'Real before & after makeovers', '🖼️'],
         ['/diy-ideas', 'DIY Ideas', 'Projects you can build yourself', '⭐'],
         ['/contact', 'Get a Quote', 'Our team can build it for you', '📞'],
       ]} />

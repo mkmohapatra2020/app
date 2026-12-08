@@ -26,7 +26,7 @@ export default function ProductPage() {
       <SourceNote fromApi={p.fromApi} />
       <div className="detail-layout">
         <div>
-          <RemoteImage src={images[img]} fallback="camp-toolbox" alt={prod.name} className="detail-hero" />
+          <RemoteImage src={images[img]} fallback="diy-wooden-toolbox-workshop-odisha" alt={prod.name} className="detail-hero" />
           {images.length > 1 && <div className="thumbs">{images.map((s, i) => <button key={s} type="button" className={i === img ? 'sel' : ''} onClick={() => setImg(i)} aria-label={`Image ${i + 1}`}><RemoteImage src={s} alt="" /></button>)}</div>}
           {prod.text && <p className="lead-text">{prod.text}</p>}
         </div>

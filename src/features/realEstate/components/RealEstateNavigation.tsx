@@ -7,7 +7,7 @@
 import type { CSSProperties } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useT } from '../../../i18n/language.ts';
-import { RE_ROOT } from './RealEstateLayout.tsx';
+import { RE_ROOT } from '../constants.ts';
 import '../realEstateNav.css';
 
 export default function RealEstateNavigation({ index = 0 }: { index?: number }) {

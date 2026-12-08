@@ -9,6 +9,7 @@ import { learnService as L, youtubeEmbed } from '../../services/learnService.js'
 import { WorkshopCard, seriesIcon, seriesPhoto } from './LearnPage.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 import '../../styles/learn.css';
+import { track } from '../../services/analytics.js';
 
 // /learn/workshops/:id — GET /learn/workshops/{id} + POST …/register.
 export default function LearnWorkshopPage() {
@@ -34,7 +35,7 @@ export default function LearnWorkshopPage() {
     e.preventDefault();
     if (reg.loading || full) return;
     const r = await reg.execute({ id: d.id, participants: people });
-    if (r.success) { setDone(r.message || `You're registered for ${d.title}.`); toast('Registered — see you at the workshop!'); }
+    if (r.success) { track('workshop_signup', { item_id: String(d.id), source: 'learn' }); setDone(r.message || `You're registered for ${d.title}.`); toast('Registered — see you at the workshop!'); }
   };
 
   return (

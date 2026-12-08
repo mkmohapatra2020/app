@@ -25,7 +25,7 @@ export default function ElderDiyPage() {
   const shown = level ? activities.filter((a) => a.difficulty === level) : activities;
 
   return (
-    <div className={`page elder${big ? ' elder-big' : ''}`}>
+    <main id="main" tabIndex={-1} className={`page elder${big ? ' elder-big' : ''}`}>
       <SectionMenu />
       <header className="elder-hero">
         <div className="wrap">
@@ -42,7 +42,7 @@ export default function ElderDiyPage() {
                 </button>
               </div>
             </div>
-            <div className="elder-hero-img"><Img name="hero-family" alt="Grandparents building a wooden birdhouse with their family" eager sizes="(max-width: 900px) 100vw, 45vw" /></div>
+            <div className="elder-hero-img"><Img name="family-diy-workshop-bhubaneswar-weekend-live" alt="Grandparents building a wooden birdhouse with their family" eager sizes="(max-width: 900px) 100vw, 45vw" /></div>
           </div>
         </div>
       </header>
@@ -99,6 +99,6 @@ export default function ElderDiyPage() {
         </section>
         <p className="elder-more">Looking for safety upgrades at home instead? See our <Link to="/seniors">senior-friendly home improvements</Link>.</p>
       </div>
-    </div>
+    </main>
   );
 }

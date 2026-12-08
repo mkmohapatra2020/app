@@ -7,6 +7,7 @@ import { membershipService } from '../../services/membershipService.js';
 import { preparePhoto } from '../../utils/photo.js';
 import { isGuest } from '../../services/guestKey.js';
 import { fmtMoney } from './RequestCard.jsx';
+import { track } from '../../services/analytics.js';
 
 // Only the request id is kept across a refresh (never SAS links or files).
 const DRAFT_KEY = 'wl:viz-draft';
@@ -264,6 +265,7 @@ export default function NewDesignForm({ resume, onSubmitted }) {
     setSubmitting(false);
     if (res.aborted) return;
     if (res.success) {
+      track('design_submit', { category: category?.id || '', mode: res.data.mode || mode || '', site_photos: siteCount, references: refCount, guest: isGuest() });
       writeDraftId('');
       onSubmitted?.({ id: draft.id, status: res.data.status, mode: res.data.mode || mode, projectName: payload.projectName, category: category.label, prompt: payload.userPrompt, submittedAt: new Date().toISOString(), sitePhotoCount: siteCount, referenceCount: refCount, images: [] });
       files.forEach((f) => URL.revokeObjectURL(f.preview));
@@ -314,7 +316,7 @@ export default function NewDesignForm({ resume, onSubmitted }) {
               <span aria-hidden="true">✨</span>All categories
             </button>
             {GOALS.map((g) => (
-              <button key={g.id} type="button" role="radio" aria-checked={goal === g.id} className={`studio-goal${goal === g.id ? ' sel' : ''}`} onClick={() => setGoal(g.id)}>
+              <button key={g.id} type="button" role="radio" aria-checked={goal === g.id} className={`studio-goal${goal === g.id ? ' sel' : ''}`} onClick={() => { track('studio_goal_select', { goal: g.id }); setGoal(g.id); }}>
                 <span aria-hidden="true">{g.icon}</span>{g.label}
               </button>
             ))}
@@ -324,7 +326,7 @@ export default function NewDesignForm({ resume, onSubmitted }) {
           {!cats.loading && !categories.length && <p className="enq-error" role="alert">Categories could not be loaded right now. Please try again shortly.</p>}
           <div className="studio-cats" role="radiogroup" aria-labelledby="studio-cat-label">
             {shownCategories.map((c) => (
-              <button key={c.id} type="button" role="radio" aria-checked={form.categoryId === c.id} className={`studio-cat${form.categoryId === c.id ? ' sel' : ''}`} onClick={() => setForm((f) => ({ ...f, categoryId: c.id }))}>
+              <button key={c.id} type="button" role="radio" aria-checked={form.categoryId === c.id} className={`studio-cat${form.categoryId === c.id ? ' sel' : ''}`} onClick={() => { track('studio_category_select', { category: c.id }); setForm((f) => ({ ...f, categoryId: c.id })); }}>
                 <span aria-hidden="true">{c.icon}</span><strong>{c.label}</strong><small>{c.hint}</small>
               </button>
             ))}
