@@ -18,6 +18,7 @@ registerStrings('or', {
   'Create account': 'ଆକାଉଣ୍ଟ ଖୋଲନ୍ତୁ',
   'My profile': 'ମୋ ପ୍ରୋଫାଇଲ୍',
   'My AI designs': 'ମୋ AI ଡିଜାଇନ୍',
+  'My designs': 'ମୋ ଡିଜାଇନ୍',
   'Admin dashboard': 'ଆଡମିନ୍ ଡ୍ୟାସବୋର୍ଡ',
   'AI review queue': 'AI ସମୀକ୍ଷା ତାଲିକା',
   'Sign out': 'ସାଇନ୍ ଆଉଟ୍',

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Img from '../components/common/Img.jsx';
 import BeforeAfter from '../components/common/BeforeAfter.jsx';
 import { hero, showcase } from '../data/site.js';
@@ -15,14 +15,9 @@ export default function Hero() {
   // Only the first photo loads with the page; the rest arrive after 'load'.
   const [allSlides, setAllSlides] = useState(false);
   const [pair, setPair] = useState(0);
-  const picked = useRef(false);
   useEffect(() => afterLoad(() => setAllSlides(true), 1500), []);
-  useEffect(() => {
-    if (!allSlides || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const t = setInterval(() => setI((n) => (n + 1) % hero.slides.length), 5500);
-    const u = setInterval(() => { if (!picked.current) setPair((n) => (n + 1) % PAIRS.length); }, 9000);
-    return () => { clearInterval(t); clearInterval(u); };
-  }, [allSlides]);
+  // Photos and before/after pairs change only when the visitor picks one: nothing
+  // moves on its own, so attention stays on the two buttons.
 
   return (
     <header className="hero" id="top">
@@ -38,9 +33,10 @@ export default function Hero() {
         <h1>{hero.title.map((t, n) => <span key={t} className={n === 1 ? 'accent' : ''}>{t} </span>)}</h1>
         <p className="lede">{hero.lede}</p>
         <div className="hero-ctas">
-          <Link className="btn btn-primary" to="/diy-ideas">DIY Ideas</Link>
-          <Link className="btn btn-ghost" to="/transform-my-space">Transform My Space</Link>
+          <Link className="btn btn-primary" to="/diy-ideas">Find a DIY project</Link>
+          <Link className="btn btn-ghost" to="/transform-my-space">Redesign my space from a photo</Link>
         </div>
+        <p className="hero-free">✓ Free to try · ✓ No sign-up needed</p>
         <div className="hero-dots" role="tablist" aria-label="Hero photos">
           {hero.slides.map((s, n) => (
             <button key={s.src} type="button" role="tab" aria-selected={n === i} aria-label={s.alt} className={n === i ? 'is-on' : ''} onClick={() => { setAllSlides(true); setI(n); }} />
@@ -52,10 +48,10 @@ export default function Hero() {
             <span className="hero-ba-badge">Weekend transformation</span>
             <span className="hero-ba-title" key={PAIRS[pair].id}>{PAIRS[pair].title}</span>
           </div>
-          <BeforeAfter key={PAIRS[pair].id} before={PAIRS[pair].before} after={PAIRS[pair].image} alt={PAIRS[pair].title} auto eager sizes="(max-width: 980px) 100vw, 40vw" />
+          <BeforeAfter key={PAIRS[pair].id} before={PAIRS[pair].before} after={PAIRS[pair].image} alt={PAIRS[pair].title} eager sizes="(max-width: 980px) 100vw, 40vw" />
           <div className="hero-ba-tabs" role="tablist" aria-label="Choose a transformation">
             {PAIRS.map((p, n) => (
-              <button key={p.id} type="button" role="tab" aria-selected={n === pair} className={n === pair ? 'is-on' : ''} onClick={() => { picked.current = true; setPair(n); }}>{p.title}</button>
+              <button key={p.id} type="button" role="tab" aria-selected={n === pair} className={n === pair ? 'is-on' : ''} onClick={() => setPair(n)}>{p.title}</button>
             ))}
           </div>
           <div className="hero-ba-foot">

@@ -1,13 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import TryNow from '../../features/tryNow/TryNow.jsx';
-import ThemeSwitcher, { ThemeRow } from '../../theme/ThemeSwitcher.jsx';
-import { mainNav, nav } from '../../data/site.js';
+import { ThemeRow } from '../../theme/ThemeSwitcher.jsx';
+import { headerNav, mainNav, nav } from '../../data/site.js';
 import useSession from '../../hooks/useSession.js';
 import { useCart } from '../../context/CartContext.jsx';
 import { authService } from '../../services/authService.js';
 import { activeSection, bestItem, rememberSection, usePreferredSection } from './navState.js';
-import RealEstateNavigation from '../../features/realEstate/components/RealEstateNavigation.tsx';
 import LanguageSwitcher, { LanguageRow } from '../../i18n/LanguageSwitcher.tsx';
 import { useT } from '../../i18n/language.ts';
 
@@ -108,7 +107,10 @@ export default function Nav() {
   // Active header section: home-page anchor in view, or the current route.
   const activeMenu = onHome ? mainNav.find((m) => section && linksOf(m).includes(section)) : activeSection(location, prefSection);
   // /real-estate/* belongs to the Real Estate item, which isn't part of mainNav.
-  const activeKey = location.pathname.startsWith('/real-estate') ? 'real-estate' : activeMenu?.key || '';
+  const sectionKey = location.pathname.startsWith('/real-estate') ? 'real-estate' : activeMenu?.key || '';
+  // The top bar groups sections: e.g. Kids and Seniors pages highlight "For Families".
+  const activeKey = headerNav.find((h) => h.key === sectionKey || h.covers?.includes(sectionKey))?.key
+    || headerNav.find((h) => h.groups && linksOf(h).includes(location.pathname))?.key || '';
   // The dropdown item for this exact page (path + ?query + #hash), highlighted in its menu.
   const currentItem = !onHome && activeMenu ? bestItem(activeMenu, location) : null;
 
@@ -136,7 +138,7 @@ export default function Nav() {
 
   // Dropdown item: icon tile + label + one-line description. --d staggers the entrance.
   const itemLink = (m) => ([to, label, sub, icon], i) => {
-    const current = activeKey === m.key && currentItem?.to === to;
+    const current = !m.to ? location.pathname === to : activeKey === m.key && currentItem?.to === to;
     return (
     <li key={`${to}-${label}`} style={{ '--d': i }}>
       <Link to={to} className={`nav-item${current ? ' is-current' : ''}`} aria-current={current ? 'page' : undefined} onClick={() => rememberSection(m.key)}>
@@ -165,18 +167,19 @@ export default function Nav() {
           aria-controls="primary-navigation" onClick={() => setOpen((o) => !o)}
         ><span></span><span></span><span></span></button>
         <ul className="nav-links" id="primary-navigation" ref={listRef}>
-          {mainNav.map((m, i) => (m.groups ? (
-            <li key={m.key} className={`nav-menu${menu === m.key ? ' is-open' : ''}`} style={{ '--i': i }}>
+          {headerNav.map((m, i) => (m.groups ? (
+            <li key={m.key} className={`nav-menu${m.to ? '' : ' nav-list-only'}${menu === m.key ? ' is-open' : ''}`} style={{ '--i': i }}>
               <button type="button" data-key={m.key} className={`nav-menu-btn${activeKey === m.key ? ' is-active' : ''}`} aria-expanded={menu === m.key} aria-controls={`menu-${m.key}`}
                 onClick={() => {
                   // Desktop: the section name opens its page, where its sub-menu is shown (SectionMenu).
                   // Phones: it expands the accordion, which starts with an "All …" link.
-                  if (window.innerWidth > DESKTOP) { rememberSection(m.key); setMenu(''); navigate(m.to); } else setMenu((k) => (k === m.key ? '' : m.key));
+                  // Items without a page ("For Families", "More") always open their list.
+                  if (window.innerWidth > DESKTOP && m.to) { rememberSection(m.key); setMenu(''); navigate(m.to); } else setMenu((k) => (k === m.key ? '' : m.key));
                 }}>
                 {m.icon && <span className="nav-menu-icon" aria-hidden="true">{m.icon}</span>}{t(m.label)}{caret}
               </button>
               <div id={`menu-${m.key}`} className={`nav-dropdown nav-mega nav-mega-${m.groups.length}${m.feature ? ' has-feature' : ''}${menu === m.key ? ' open' : ''}`}>
-                <Link to={m.to} className="nav-mega-all" onClick={() => rememberSection(m.key)}>{t('All {label}', { label: t(m.label) })} <span aria-hidden="true">→</span></Link>
+                {m.to && <Link to={m.to} className="nav-mega-all" onClick={() => rememberSection(m.key)}>{t('All {label}', { label: t(m.label) })} <span aria-hidden="true">→</span></Link>}
                 <div className="nav-mega-groups">
                   {m.groups.map((g, gi) => (
                     <div key={g.title || gi} className="nav-mega-group">
@@ -190,18 +193,17 @@ export default function Nav() {
             </li>
           ) : (
             <li key={m.key} style={{ '--i': i }}>
-              <NavLink to={m.to} data-key={m.key} onClick={() => rememberSection(m.key)} className={({ isActive }) => `nav-studio${isActive || activeKey === m.key ? ' is-active' : ''}`}>{m.icon && <span className="nav-menu-icon" aria-hidden="true">{m.icon}</span>}{t(m.label)}</NavLink>
+              <NavLink to={m.to} data-key={m.key} onClick={() => rememberSection(m.key)} className={({ isActive }) => `nav-studio${m.tone ? ` nav-tone nav-tone-${m.tone}` : ''}${isActive || activeKey === m.key ? ' is-active' : ''}`}>{m.icon && <span className="nav-menu-icon" aria-hidden="true">{m.icon}</span>}{t(m.label)}</NavLink>
             </li>
           )))}
-          <RealEstateNavigation index={mainNav.length} />
-          <li className="nav-mobile-only" style={{ '--i': mainNav.length }}>
+          <li className="nav-mobile-only" style={{ '--i': headerNav.length }}>
             {isAuthenticated
               ? <><Link to="/profile">{t('My profile')}</Link>{isAdmin && <Link to="/admin">{t('Admin dashboard')}</Link>}<button type="button" className="nav-text-btn" onClick={logout}>{t('Sign out')}</button></>
               : <><Link to="/login">{t('Sign in')}</Link><Link to="/register">{t('Create account')}</Link></>}
           </li>
-          <li className="nav-mobile-only nav-search-item" style={{ '--i': mainNav.length }}><Link to="/search">🔍 {t('Search')}</Link></li>
-          <li className="nav-mobile-only" style={{ '--i': mainNav.length + 1 }}><ThemeRow /></li>
-          <li className="nav-mobile-only" style={{ '--i': mainNav.length + 2 }}><LanguageRow /></li>
+          <li className="nav-mobile-only nav-search-item" style={{ '--i': headerNav.length }}><Link to="/search">🔍 {t('Search')}</Link></li>
+          <li className="nav-mobile-only" style={{ '--i': headerNav.length + 1 }}><ThemeRow /></li>
+          <li className="nav-mobile-only" style={{ '--i': headerNav.length + 2 }}><LanguageRow /></li>
           {pill && <li className="nav-pill" aria-hidden="true" style={{ transform: `translateX(${pill.left}px)`, width: pill.width }} />}
         </ul>
         <div className="nav-actions">
@@ -210,7 +212,6 @@ export default function Nav() {
             <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="m13 13 4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
           </Link>
           <LanguageSwitcher />
-          <ThemeSwitcher />
           <Link to="/cart" className="nav-icon-btn" aria-label={`Cart, ${cart.count} item${cart.count === 1 ? '' : 's'}`}>
             <span aria-hidden="true">🛒</span>{cart.count > 0 && <b className="nav-badge">{cart.count}</b>}
           </Link>
@@ -223,9 +224,9 @@ export default function Nav() {
                 <ul className={`nav-dropdown nav-dropdown-right${userOpen ? ' open' : ''}`}>
                   <li className="nav-dropdown-head">{user?.name || user?.email}</li>
                   <li><Link to="/profile">{t('My profile')}</Link></li>
-                  <li><Link to="/my-designs">{t('My AI designs')}</Link></li>
+                  <li><Link to="/my-designs">{t('My designs')}</Link></li>
+                  {/* Admin pages: one link (the dashboard links on to the review queue). */}
                   {isAdmin && <li><Link to="/admin">{t('Admin dashboard')}</Link></li>}
-                  {isAdmin && <li><Link to="/admin/ai-visualizations">{t('AI review queue')}</Link></li>}
                   <li><button type="button" onClick={logout}>{t('Sign out')}</button></li>
                 </ul>
               </>

@@ -159,3 +159,36 @@
 /* Header search: an icon button; on phones it moves into the ☰ menu (no room in the bar). */
 @media (max-width:560px){ .nav-search-btn{display:none !important;} }
 @media (min-width:561px){ .nav-search-item{display:none !important;} }
+
+/* Floating "Need help?" WhatsApp button (bottom-right, every page). */
+.help-fab{position:fixed;right:18px;bottom:18px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:11px 16px 11px 13px;border-radius:999px;background:#1f8f4e;color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .2s ease;}
+.help-fab:hover,.help-fab:focus-visible{transform:translateY(-2px);color:#fff;}
+@media (max-width:600px){.help-fab{right:12px;bottom:12px;padding:12px;}.help-fab span{display:none;}}
+@media print{.help-fab{display:none;}}
+
+/* Simplified top bar (five items): larger, easier-to-read labels on desktop. */
+@media (min-width:1280px){
+  .nav-links > li > a,.nav-links > li > .nav-menu-btn{font-size:.95rem;font-weight:600;}
+  /* "For Families" and "More" have no page of their own: they open their list. */
+  .nav-menu.nav-list-only .nav-dropdown{display:grid !important;}
+  .nav-menu.nav-list-only .nav-menu-btn .nav-caret{display:inline-block;}
+}
+
+/* Footer theme choice */
+.footer-theme{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.footer-theme button{border:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:.85rem;padding:3px 10px;border-radius:999px;cursor:pointer;}
+.footer-theme button[aria-checked="true"]{border-color:var(--gold);color:var(--gold);}
+
+/* "More": both column headings start at the same height. */
+@media (min-width:1280px){ #menu-more .nav-mega-group{padding-top:0 !important;} }
+
+/* Two main menu choices as coloured buttons (gold = DIY Ideas & Workshops, green = Transform My Space). */
+.nav .nav-tone{display:inline-flex;align-items:center;gap:6px;padding:8px 16px !important;border-radius:100px;font-weight:700;line-height:1.2;white-space:nowrap;}
+.nav .nav-tone-gold{background:#D9952A;color:#241708 !important;}
+.nav .nav-tone-gold:hover,.nav .nav-tone-gold.is-active{background:#E7A63A;}
+.nav .nav-tone-green{background:#1F6B47;color:#fff !important;}
+.nav .nav-tone-green:hover,.nav .nav-tone-green.is-active{background:#23794F;}
+.nav .nav-tone.is-active{box-shadow:0 0 0 2px var(--parchment),0 0 0 4px currentColor;}
+@media (max-width:1279px){
+  .nav .nav-tone{display:flex;justify-content:center;margin:6px 0;padding:14px 16px !important;font-size:1.05rem;}
+}

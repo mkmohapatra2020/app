@@ -75,6 +75,9 @@ export default function NudgeModal() {
   useEffect(() => {
     const snoozedUntil = store.get(`${KEY}-off`, 0);
     if (Date.now() < snoozedUntil) return undefined;
+    // Never on a first visit: let new visitors look around without pop-ups
+    // (wl-visits is counted by services/analytics.js).
+    if (Number(store.get('wl-visits', 0)) < 2) return undefined;
     const nudges = buildNudges(enquiry, navigate);
     let timer;
 

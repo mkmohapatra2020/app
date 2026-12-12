@@ -28,7 +28,8 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const state = (location.state || {}) as LoginState;
-  const back = state.from && state.from !== '/login' ? state.from : '/profile';
+  // After sign-in: straight to the AI Design Studio, unless the visitor was sent here from a page they wanted (e.g. checkout).
+  const back = state.from && state.from !== '/login' ? state.from : '/design-studio';
   const { toast } = useToast();
 
   const [form, setForm] = useState<Record<Field, string>>({ usernameOrEmail: '', password: '' });

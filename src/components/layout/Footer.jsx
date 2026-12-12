@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { contact, footerLinks, footerMore, tagline } from '../../data/site.js';
 import { LOCAL_SLUGS } from '../../data/localSlugs.js';
+import { THEMES, useTheme } from '../../theme/theme.js';
 
 export default function Footer() {
   const socials = Object.entries(contact.social).filter(([, url]) => url);
@@ -39,9 +40,23 @@ export default function Footer() {
         </nav>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Weekend-Live · Bhubaneswar, Odisha</span>
+          <FooterTheme />
           <span>Map data: <a href="https://github.com/datameet/maps" target="_blank" rel="noopener">DataMeet</a> (CC BY 4.0)</span>
         </div>
       </div>
     </footer>
+  );
+}
+
+// Light / dark choice (moved here from the top bar to keep the header simple).
+function FooterTheme() {
+  const { pref, setTheme } = useTheme();
+  return (
+    <span className="footer-theme" role="radiogroup" aria-label="Colour theme">
+      Theme:{' '}
+      {THEMES.map((t) => (
+        <button key={t.id} type="button" role="radio" aria-checked={pref === t.id} onClick={() => setTheme(t.id)}>{t.label}</button>
+      ))}
+    </span>
   );
 }

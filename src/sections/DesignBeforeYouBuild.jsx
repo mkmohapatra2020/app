@@ -8,6 +8,14 @@ const CARDS = [
   { to: '/transform-my-space', image: 'roof-garden-design-bhubaneswar', title: 'Transform My Space', text: "Upload a photo and discover what's possible.", cta: 'Transform My Space' },
 ];
 
+// Four plain steps so visitors know what happens after they click.
+const HOW = [
+  ['📷', 'Upload a photo', 'Of your terrace, garden, room or wall.'],
+  ['💬', 'Tell your idea', 'What you want and your budget.'],
+  ['✨', 'See your design', 'Ready in a few minutes.'],
+  ['🔨', 'Build it', 'Yourself, at a workshop, or our team builds it.'],
+];
+
 export default function DesignBeforeYouBuild() {
   return (
     <section className="dbyb" aria-labelledby="dbyb-h">
@@ -28,6 +36,14 @@ export default function DesignBeforeYouBuild() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="dbyb-how" aria-labelledby="dbyb-how-h">
+          <h3 id="dbyb-how-h">How it works</h3>
+          <ol>
+            {HOW.map(([icon, title, text], n) => (
+              <li key={title}><span className="dbyb-how-num" aria-hidden="true">{icon}</span><b>{n + 1}. {title}</b><span>{text}</span></li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

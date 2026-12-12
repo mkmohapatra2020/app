@@ -330,3 +330,59 @@
   .enq-error{margin:0;padding:10px 12px;border-radius:9px;background:#f8e1d8;color:#7a2a12;font-size:.88rem;}
   .enq-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;}
   .enq-note{margin:0;font-size:.76rem;color:var(--ink-soft);text-align:right;}
+
+/* Home "Start here": four goal cards in one row on wide screens. */
+@media (min-width:1100px){
+  .pillar-grid.pillar-grid-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
+  .pillar-grid-4 .pillar-body{padding:20px 20px 22px;}
+  .pillar-grid-4 .pillar-body h3{font-size:1.2rem;}
+}
+.pillar-grid-4 .pillar-body .btn{white-space:normal;}
+.hero-free{margin:14px 0 0;font-size:.95rem;color:var(--parchment);opacity:.9;}
+/* Phones: compact goal cards (small photo beside the text) so all four fit in about one screen. */
+@media (max-width:600px){
+  .pillar-grid.pillar-grid-4{gap:12px;}
+  .pillar-grid-4 .pillar{display:grid;grid-template-columns:96px minmax(0,1fr);}
+  .pillar-grid-4 .pillar-img{height:100%;}
+  .pillar-grid-4 .pillar-img img{height:100%;aspect-ratio:auto;}
+  .pillar-grid-4 .pillar-body{padding:14px 14px 16px;}
+  .pillar-grid-4 .pillar-body h3{font-size:1.05rem;margin-bottom:4px;}
+  .pillar-grid-4 .pillar-body p{font-size:.9rem;margin-bottom:10px;}
+  .pillar-grid-4 .ticks{display:none;}
+  .pillar-grid-4 .pillar-body .btn{padding:8px 14px;font-size:.88rem;min-height:40px;}
+}
+
+/* ---- Home start: "What brings you here today?" — two big, clearly coloured choices ---- */
+.chooser{position:relative;isolation:isolate;overflow:hidden;padding:56px 0 44px;background:var(--teak);color:#F4EEDC;}
+.chooser-media{position:absolute;inset:0;z-index:-1;}
+.chooser-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.chooser-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,17,6,.55) 0%,rgba(28,17,6,.45) 45%,rgba(28,17,6,.7) 100%);}
+.chooser h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;text-align:center;margin:0;color:#F4EEDC;text-shadow:0 2px 18px rgba(0,0,0,.45);}
+.chooser-sub{text-align:center;margin:10px 0 26px;font-size:1.15rem;color:#F0C784;font-weight:600;text-shadow:0 1px 10px rgba(0,0,0,.5);}
+.chooser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:960px;margin:0 auto;}
+.chooser-card{position:relative;display:flex;flex-direction:column;padding:26px 26px 24px;border-radius:22px;text-decoration:none;color:var(--ink);border:2px solid transparent;box-shadow:0 16px 40px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.chooser-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(36,23,8,.16);}
+.chooser-card:focus-visible{outline:3px solid var(--teal);outline-offset:4px;}
+.chooser-gold{background:#FFF4E0;border-color:#F0C784;}
+.chooser-gold:hover{border-color:#D9952A;}
+.chooser-green{background:#E6F3EC;border-color:#A9D4BC;}
+.chooser-green:hover{border-color:#2E7D57;}
+.chooser-icon{font-size:2.1rem;line-height:1;}
+.chooser-card h2{font-size:clamp(1.35rem,2.4vw,1.7rem);margin:12px 0 6px;color:#241708;}
+.chooser-who{margin:0 0 10px;color:#4A3B29;font-size:.95rem;}
+.chooser-card ul{margin:0 0 20px;padding-left:20px;color:#3a2d1e;line-height:1.7;}
+.chooser-card ul li::marker{color:#9a7a4a;}
+/* Solid, high-contrast buttons that never blend into the card */
+.chooser-btn{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:100px;font:700 1.02rem 'Work Sans',sans-serif;letter-spacing:.01em;transition:background .2s ease,transform .2s ease;}
+.chooser-gold .chooser-btn{background:#D9952A;color:#241708;box-shadow:0 6px 0 #A86E14,0 10px 22px rgba(169,110,20,.35);}
+.chooser-green .chooser-btn{background:#1F6B47;color:#fff;box-shadow:0 6px 0 #124A30,0 10px 22px rgba(18,74,48,.35);}
+.chooser-card:hover .chooser-btn{transform:translateY(-1px);}
+.chooser-gold:hover .chooser-btn{background:#E7A63A;}
+.chooser-green:hover .chooser-btn{background:#23794F;}
+.chooser-free{text-align:center;margin:24px 0 0;color:#F4EEDC;font-size:.95rem;text-shadow:0 1px 8px rgba(0,0,0,.6);}
+@media (max-width:700px){
+  .chooser{padding:26px 0 28px;}
+  .chooser-grid{grid-template-columns:1fr;gap:16px;}
+  .chooser-card{padding:20px 18px 18px;}
+  .chooser-sub{margin-bottom:18px;}
+}

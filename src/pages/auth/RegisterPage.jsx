@@ -79,7 +79,7 @@ export default function RegisterPage() {
         <FormAlert>{reg.error}</FormAlert>
         <SubmitButton loading={reg.loading} loadingText="Creating account…" className="btn-block">Create account</SubmitButton>
       </form>
-      <SocialLogin onSuccess={() => navigate(state?.from || '/profile', { replace: true })} onError={(m) => toast(m, 'error')} />
+      <SocialLogin onSuccess={() => navigate(state?.from || '/design-studio', { replace: true })} onError={(m) => toast(m, 'error')} />
     </AuthLayout>
   );
 }

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import Hero from '../sections/Hero.jsx';
+import StartChooser from '../sections/StartChooser.jsx';
 import DesignBeforeYouBuild from '../sections/DesignBeforeYouBuild.jsx';
+import Pillars from '../sections/Pillars.jsx';
 import LazySection from '../components/common/LazySection.jsx';
 import ErrorBoundary from '../components/common/ErrorBoundary.jsx';
 import useHashScroll from '../hooks/useHashScroll.js';
@@ -11,7 +12,6 @@ import { afterLoad } from '../utils/idle.js';
 // Everything below the hero is code-split and rendered when it nears the viewport.
 // `minHeight` reserves roughly the section's height so the page doesn't jump.
 const SECTIONS = [
-  { name: 'pillars', anchor: 'about', minHeight: 900, load: () => import('../sections/Pillars.jsx') },
   { name: 'flagships', anchor: 'flagships', minHeight: 760, load: () => import('../sections/Flagships.jsx') },
   { name: 'workshops', anchor: 'diy', minHeight: 900, load: () => import('../sections/Campaigns.jsx') },
   { name: 'project configurator', minHeight: 520, load: () => import('../features/configurator/ConfiguratorSection.jsx') },
@@ -50,8 +50,9 @@ export default function HomePage() {
 
   return (
     <>
-      <ErrorBoundary inline name="banner"><Hero /></ErrorBoundary>
+      <ErrorBoundary inline name="start chooser"><StartChooser /></ErrorBoundary>
       <main id="main">
+        <ErrorBoundary inline name="start here"><Pillars /></ErrorBoundary>
         <ErrorBoundary inline name="design before you build"><DesignBeforeYouBuild /></ErrorBoundary>
         {SECTIONS.map((s) => <LazySection key={s.name} {...s} />)}
       </main>

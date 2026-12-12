@@ -77,13 +77,44 @@ export const mainNav = [
   { key: 'studio', label: 'Design Studio', to: '/design-studio', icon: '🎨' },
 ];
 
+// Top bar: six clear choices. Items without `to` open a list instead of a page.
+// `covers` = mainNav section keys whose pages highlight this item.
+// (`mainNav` above still drives each section's own sub-menu and active state.)
+export const headerNav = [
+  // Two clear choices, shown as coloured buttons; everything else is in "More".
+  { key: 'diy-ideas', label: 'DIY Ideas & Workshops', to: '/diy-ideas', icon: '🔨', tone: 'gold', covers: ['workshops'] },
+  { key: 'design', label: 'Transform My Space', to: '/transform-my-space', icon: '🏡', tone: 'green', covers: ['transform', 'studio'] },
+  {
+    key: 'more', label: 'More', icon: '☰', covers: ['outdoor', 'kids', 'seniors', 'real-estate'],
+    groups: [
+      { title: 'Workshops & families', items: [
+        ['/workshops', 'Workshops', 'Weekend dates and booking', '🔨'],
+        ['/kids', 'Kids', 'Young builders, ages 8–15', '🧒'],
+        ['/seniors', 'Seniors', 'Safer homes for parents', '🧓'],
+        ['/build-together', 'Build Together', 'Family build days', '👨‍👩‍👧'],
+      ] },
+      { title: 'Outdoor & community', items: [
+        ['/outdoor', 'Outdoor', 'Decks, pergolas, gazebos', '🌿'],
+        ['/heritage', 'Heritage', 'Restore family pieces', '🏛️'],
+        ['/community', 'Community', 'Builders near you', '🤝'],
+        ['/real-estate', 'Real Estate', 'Plots and homes', '🏡'],
+      ] },
+      { title: 'Learn & shop', items: [
+        ['/learn', 'Learn', 'Guides and tutorials', '📚'],
+        ['/shop', 'Shop', 'Kits, tools, materials', '🛒'],
+        ['/membership', 'Membership', 'Plans and benefits', '⭐'],
+      ] },
+    ],
+  },
+];
+
 // Flat [to, label] list of every header link (used for section highlighting).
 export const nav = mainNav.flatMap((m) => [[m.to, m.label], ...(m.groups || []).flatMap((g) => g.items.map(([to, label]) => [to, label]))]);
 
 export const hero = {
   eyebrow: tagline,
   title: ['Live Better.', 'Build Together.', 'Learn Forever.'],
-  lede: 'Weekend-Live helps families create meaningful outdoor spaces, learn DIY skills and improve homes for all generations.',
+  lede: 'We run DIY workshops, design outdoor spaces and make homes safer for seniors — in Bhubaneswar, Odisha.',
   slides: [
     { src: 'family-diy-workshop-bhubaneswar-weekend-live', alt: 'Three generations of a family building a wooden birdhouse together under a pergola' },
     { src: 'diy-woodworking-workshop-bhubaneswar', alt: 'Adults of all ages at workbenches during a weekend woodworking workshop' },
@@ -92,21 +123,27 @@ export const hero = {
   ],
 };
 
+// Home "What would you like to do?" — one card per visitor goal, written as "I want to…".
 export const pillars = [
   {
-    id: 'diy', title: 'DIY Learning', image: 'diy-projects-odisha-weekend-live', href: '/workshops',
-    text: 'Hands-on weekend workshops where kids, parents and grandparents learn real skills together.',
-    points: ['Workshops', 'Woodworking', 'Crafts'],
+    id: 'diy', title: 'I want to build something myself', image: 'diy-projects-odisha-weekend-live', href: '/diy-ideas',
+    text: 'Pick a DIY project and see the steps, tools, time and cost.', cta: 'Find a project',
+    points: ['Step-by-step guides', 'Free to browse'],
   },
   {
-    id: 'outdoor', title: 'Outdoor Life', image: 'pergola-design-bhubaneswar-weekend-live', href: '/outdoor',
-    text: "Decks, pergolas and gazebos built for Odisha's sun, salt air and monsoon.",
-    points: ['Decks', 'Pergolas', 'Gazebos'],
+    id: 'outdoor', title: 'I want to redesign my terrace, garden or home', image: 'pergola-design-bhubaneswar-weekend-live', href: '/transform-my-space',
+    text: 'Upload a photo of your space and see a new design on it.', cta: 'Upload a photo',
+    points: ['Pergolas, decks, gardens', 'No sign-up needed'],
   },
   {
-    id: 'seniors', title: 'Senior Care', image: 'senior-friendly-home-improvements-odisha', href: '/seniors',
-    text: 'Thoughtful home improvements that help parents and grandparents live safely and independently.',
-    points: ['Accessibility', 'Safety', 'Renovations'],
+    id: 'learn', title: 'I want to learn with my family or kids', image: 'diy-woodworking-workshop-bhubaneswar', href: '/workshops',
+    text: 'Join a hands-on weekend workshop with our team.', cta: 'See dates',
+    points: ['Kids, parents, grandparents', 'All tools provided'],
+  },
+  {
+    id: 'seniors', title: 'I want a safer home for my parents', image: 'senior-friendly-home-improvements-odisha', href: '/seniors',
+    text: 'Grab rails, ramps and simple safety upgrades, with a free home check.', cta: 'Free safety check',
+    points: ['Free 2-minute check', 'Our team visits'],
   },
 ];
 

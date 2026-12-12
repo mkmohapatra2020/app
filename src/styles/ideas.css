@@ -95,3 +95,13 @@
 
 /* Long guide pages: let the browser skip layout/paint of sections until they are near the screen. */
 .ideas-section,.ideas-faq,.ideas-next{content-visibility:auto;contain-intrinsic-size:auto 520px;}
+
+/* Home: "How it works" — four plain steps under the two cards. */
+.dbyb-how{margin-top:28px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);}
+.dbyb-how h3{font:600 1.3rem 'Fraunces',serif;margin:0 0 14px;text-align:center;color:var(--heading);}
+.dbyb-how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.dbyb-how li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;}
+.dbyb-how-num{font-size:1.7rem;line-height:1;margin-bottom:4px;}
+.dbyb-how b{color:var(--heading);}
+.dbyb-how li span:last-child{color:var(--ink-soft);font-size:.93rem;}
+@media (max-width:760px){.dbyb-how ol{grid-template-columns:repeat(2,minmax(0,1fr));}}

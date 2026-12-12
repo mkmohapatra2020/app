@@ -13,6 +13,7 @@ import { CartProvider } from './context/CartContext.jsx';
 import { RealEstateAccessProvider } from './features/realEstate/access/RealEstateAccessProvider.tsx';
 import HomePage from './pages/HomePage.jsx';
 import useReveal from './hooks/useReveal.js';
+import HelpButton from './components/layout/HelpButton.jsx';
 import { LOCAL_SLUGS } from './data/localSlugs.js';
 import { initAnalytics, trackPageView } from './services/analytics.js';
 
@@ -94,6 +95,7 @@ function Layout() {
         </Suspense>
       </ErrorBoundary>
       <LazySection name="footer" anchor="contact" minHeight={420} load={loadFooter} />
+      <HelpButton />
       <ErrorBoundary inline name="welcome"><Suspense fallback={null}><WelcomeModal /></Suspense></ErrorBoundary>
     </>
   );
