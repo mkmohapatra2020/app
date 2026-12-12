@@ -52,8 +52,8 @@ export default function HomePage() {
     <>
       <ErrorBoundary inline name="start chooser"><StartChooser /></ErrorBoundary>
       <main id="main">
+        <ErrorBoundary inline name="how it works"><DesignBeforeYouBuild /></ErrorBoundary>
         <ErrorBoundary inline name="start here"><Pillars /></ErrorBoundary>
-        <ErrorBoundary inline name="design before you build"><DesignBeforeYouBuild /></ErrorBoundary>
         {SECTIONS.map((s) => <LazySection key={s.name} {...s} />)}
       </main>
       {afterLoaded && <Suspense fallback={null}><NudgeModal /></Suspense>}

@@ -105,3 +105,43 @@
 .dbyb-how b{color:var(--heading);}
 .dbyb-how li span:last-child{color:var(--ink-soft);font-size:.93rem;}
 @media (max-width:760px){.dbyb-how ol{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+/* Home: "How it works" sits straight under the start screen. */
+.dbyb.dbyb-only-how{padding:36px 0 8px;}
+.dbyb-only-how .dbyb-how{margin-top:0;}
+
+/* ---- "How it works": four coloured step cards joined by a dotted path ---- */
+.dbyb-only-how .dbyb-how{border:0;background:none;padding:8px 0 0;text-align:center;}
+.how-eyebrow{display:inline-block;padding:5px 14px;border-radius:100px;background:rgba(225,169,76,.18);color:#A86E14;font:700 .75rem 'Work Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;}
+.dbyb-only-how .dbyb-how h3{font:600 clamp(1.7rem,3vw,2.3rem) 'Fraunces',serif;margin:10px 0 28px;}
+.dbyb-how ol.how-steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;}
+.dbyb-how ol.how-steps::before{content:'';position:absolute;top:40px;left:12%;right:12%;border-top:3px dashed rgba(168,110,20,.35);z-index:0;}
+.dbyb-how li.how-step{--c:#D9952A;--soft:#FFF4E0;--tint:#FBE6C2;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 16px 22px;border-radius:20px;background:linear-gradient(180deg,var(--tint) 0%,var(--soft) 100%);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-top:4px solid var(--c);box-shadow:0 8px 24px rgba(36,23,8,.08);transition:transform .2s ease,box-shadow .2s ease;margin-top:40px;}
+.dbyb-how li.how-step:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(36,23,8,.14);}
+.dbyb-how li.how-step-2{--c:#1F6B47;--soft:#E6F3EC;--tint:#D3ECDD;}
+.dbyb-how li.how-step-3{--c:#2F6E73;--soft:#E3F1F2;--tint:#D2E9EB;}
+.dbyb-how li.how-step-4{--c:#8A5A2B;--soft:#F5E9DC;--tint:#EEDCC6;}
+.how-badge{position:relative;display:grid;place-items:center;width:80px;height:80px;margin-top:-40px;border-radius:50%;background:#fff;border:4px solid var(--c);box-shadow:0 6px 16px rgba(36,23,8,.15);}
+.how-icon{font-size:2rem;line-height:1;}
+.how-n{position:absolute;top:-6px;right:-6px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:800 .85rem 'Work Sans',sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+.dbyb-how li.how-step b{margin-top:8px;font:700 1.08rem 'Work Sans',sans-serif;color:var(--c);}
+.how-text{color:#4A3B29;font-size:.94rem;line-height:1.5;}
+[data-theme="dark"] .dbyb-how li.how-step{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 34%,#1c130a),color-mix(in srgb,var(--c) 16%,#1c130a));}
+[data-theme="dark"] .dbyb-how li.how-step b{filter:brightness(1.7);}
+[data-theme="dark"] .dbyb-how .how-text{color:#E9DFCB;}
+[data-theme="dark"] .how-eyebrow{color:#F0C784;}
+@media (max-width:860px){
+  .dbyb-how ol.how-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px;}
+  .dbyb-how ol.how-steps::before{display:none;}
+}
+@media (max-width:480px){
+  .dbyb-how ol.how-steps{grid-template-columns:1fr;gap:4px;}
+  .dbyb-how li.how-step{flex-direction:row;text-align:left;align-items:center;gap:14px;padding:14px;margin-top:12px;border-top:1px solid var(--line);border-left:4px solid var(--c);}
+  .how-badge{flex:none;width:58px;height:58px;margin-top:0;border-width:3px;}
+  .how-icon{font-size:1.5rem;}
+  .how-n{width:22px;height:22px;font-size:.72rem;}
+  .dbyb-how li.how-step b{margin:0;display:block;}
+  .dbyb-how li.how-step > b,.dbyb-how li.how-step > .how-text{grid-column:2;}
+  .dbyb-how li.how-step{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;}
+  .how-badge{grid-row:1 / span 2;}
+}
