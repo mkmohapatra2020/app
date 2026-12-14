@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import PageShell, { EmptyState, SkeletonGrid } from '../../components/common/PageShell.jsx';
 import useResource from '../../hooks/useResource.js';
-import { aiWorkflowService as W } from '../../services/aiWorkflowService.js';
+import { ACTIVE_STATUSES, aiWorkflowService as W } from '../../services/aiWorkflowService.js';
+import GeneratingPopup from '../../features/aiVisualization/GeneratingPopup.jsx';
 import NewDesignForm from '../../features/aiVisualization/NewDesignForm.jsx';
 import RequestCard, { ResultImages, fmtWhen } from '../../features/aiVisualization/RequestCard.jsx';
 import { refreshMembership } from '../../features/membership/useMembership.js';
@@ -28,6 +29,7 @@ export default function DesignStudioPage() {
   const [fresh, setFresh] = useState([]); // just-submitted, shown before history reloads
   const [latest, setLatest] = useState({}); // id → newest copy reported by its card
   const [resume, setResume] = useState(null);
+  const [watchId, setWatchId] = useState(''); // just-submitted request shown in the pop-up
 
   const list = useMemo(() => {
     const seen = new Set();
@@ -43,7 +45,12 @@ export default function DesignStudioPage() {
     const el = document.querySelector('.studio .tabs');
     if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90), behavior: 'smooth' });
   });
-  const onSubmitted = (req) => { setFresh((f) => [req, ...f]); setResume(null); refreshMembership(); setTab('requests'); toTabs(); };
+  const onSubmitted = (req) => { setFresh((f) => [req, ...f]); setResume(null); refreshMembership(); setTab('requests'); toTabs(); setWatchId(req.id); };
+  // The pop-up follows the request's status (reported by its card) and closes by itself
+  // once it stops generating; the card then shows the result.
+  const watched = watchId ? list.find((r) => r.id === watchId) : null;
+  const closePopup = useCallback(() => setWatchId(''), []);
+  useEffect(() => { if (watched && !ACTIVE_STATUSES.includes(watched.status)) setWatchId(''); }, [watched?.status]); // eslint-disable-line react-hooks/exhaustive-deps
   const onResubmit = (req) => { setResume(req); setTab('new'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   return (
@@ -57,6 +64,7 @@ export default function DesignStudioPage() {
         ))}
       </div>
       {tab === 'new' && <NewDesignForm key={resume?.id || 'new'} resume={resume} onSubmitted={onSubmitted} />}
+      {tab === 'requests' && watched && ACTIVE_STATUSES.includes(watched.status) && <GeneratingPopup request={watched} onClose={closePopup} />}
       {tab === 'requests' && <Requests list={list} loading={history.loading && !list.length} error={history.error} onRetry={history.reload} onNew={() => setTab('new')} onResubmit={onResubmit} onStatus={onStatus} />}
       {tab === 'gallery' && <Gallery list={list} loading={history.loading && !list.length} onNew={() => setTab('new')} onExpired={history.reload} />}
     </PageShell>

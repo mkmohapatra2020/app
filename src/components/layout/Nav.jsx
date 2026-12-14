@@ -23,6 +23,15 @@ const linksOf = (m) => [m.to, ...(m.groups || []).flatMap((g) => g.items.map(([t
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState(''); // key of the open dropdown
+  const [grp, setGrp] = useState(''); // phones: which menu group is opened (all start closed)
+  const [phone, setPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(max-width:760px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia?.('(max-width:760px)');
+    if (!mq) return undefined;
+    const on = () => setPhone(mq.matches);
+    mq.addEventListener?.('change', on);
+    return () => mq.removeEventListener?.('change', on);
+  }, []);
   const [userOpen, setUserOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [section, setSection] = useState('');
@@ -50,7 +59,7 @@ export default function Nav() {
   const prefSection = usePreferredSection();
   const t = useT();
 
-  const closeAll = () => { setOpen(false); setMenu(''); setUserOpen(false); };
+  const closeAll = () => { setOpen(false); setMenu(''); setUserOpen(false); setGrp(''); };
   useEffect(closeAll, [location.pathname, location.hash, location.search]);
 
   useEffect(() => {
@@ -167,7 +176,15 @@ export default function Nav() {
           aria-controls="primary-navigation" onClick={() => setOpen((o) => !o)}
         ><span></span><span></span><span></span></button>
         <ul className="nav-links" id="primary-navigation" ref={listRef}>
-          {headerNav.map((m, i) => (m.groups ? (
+          {/* Phones: account first, so Sign in is seen without scrolling. */}
+          <li className="nav-mobile-only nav-account" style={{ '--i': 0 }}>
+            {isAuthenticated
+              ? <><Link to="/profile">👤 {t('My profile')}</Link>{isAdmin && <Link to="/admin">{t('Admin dashboard')}</Link>}<button type="button" className="nav-text-btn" onClick={logout}>{t('Sign out')}</button></>
+              : <div className="nav-account-btns"><Link to="/login" className="nav-account-signin">👤 {t('Sign in')}</Link><Link to="/register" className="nav-account-join">{t('Create account')}</Link></div>}
+          </li>
+          {/* The two coloured buttons (DIY Ideas, Transform My Space) are not shown in the header
+              on any screen; the home page's two tiles lead there. */}
+          {headerNav.filter((m) => !m.tone).map((m, i) => (m.groups ? (
             <li key={m.key} className={`nav-menu${m.to ? '' : ' nav-list-only'}${menu === m.key ? ' is-open' : ''}`} style={{ '--i': i }}>
               <button type="button" data-key={m.key} className={`nav-menu-btn${activeKey === m.key ? ' is-active' : ''}`} aria-expanded={menu === m.key} aria-controls={`menu-${m.key}`}
                 onClick={() => {
@@ -183,8 +200,12 @@ export default function Nav() {
                 <div className="nav-mega-groups">
                   {m.groups.map((g, gi) => (
                     <div key={g.title || gi} className="nav-mega-group">
-                      {g.title && <p className="nav-mega-title">{g.title}</p>}
-                      <ul>{g.items.map(itemLink(m))}</ul>
+                      {g.title && (phone ? (
+                        // Phones: each group opens and closes with a tap.
+                        <button type="button" className={`nav-mega-title nav-group-btn${grp === g.title ? ' is-open' : ''}`} aria-expanded={grp === g.title}
+                          onClick={() => setGrp((k) => (k === g.title ? '' : g.title))}>{g.title}{caret}</button>
+                      ) : <p className="nav-mega-title">{g.title}</p>)}
+                      {(!phone || !g.title || grp === g.title) && <ul>{g.items.map(itemLink(m))}</ul>}
                     </div>
                   ))}
                 </div>
@@ -196,11 +217,6 @@ export default function Nav() {
               <NavLink to={m.to} data-key={m.key} onClick={() => rememberSection(m.key)} className={({ isActive }) => `nav-studio${m.tone ? ` nav-tone nav-tone-${m.tone}` : ''}${isActive || activeKey === m.key ? ' is-active' : ''}`}>{m.icon && <span className="nav-menu-icon" aria-hidden="true">{m.icon}</span>}{t(m.label)}</NavLink>
             </li>
           )))}
-          <li className="nav-mobile-only" style={{ '--i': headerNav.length }}>
-            {isAuthenticated
-              ? <><Link to="/profile">{t('My profile')}</Link>{isAdmin && <Link to="/admin">{t('Admin dashboard')}</Link>}<button type="button" className="nav-text-btn" onClick={logout}>{t('Sign out')}</button></>
-              : <><Link to="/login">{t('Sign in')}</Link><Link to="/register">{t('Create account')}</Link></>}
-          </li>
           <li className="nav-mobile-only nav-search-item" style={{ '--i': headerNav.length }}><Link to="/search">🔍 {t('Search')}</Link></li>
           <li className="nav-mobile-only" style={{ '--i': headerNav.length + 1 }}><ThemeRow /></li>
           <li className="nav-mobile-only" style={{ '--i': headerNav.length + 2 }}><LanguageRow /></li>

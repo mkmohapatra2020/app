@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BeforeAfter from '../../components/common/BeforeAfter.jsx';
 import { ACTIVE_STATUSES, STOP_STATUSES, aiWorkflowService as W } from '../../services/aiWorkflowService.js';
-import WhileYouWait from '../../components/common/WhileYouWait.jsx';
 import { track } from '../../services/analytics.js';
 
 const POLL_START = 3000;
@@ -156,6 +155,20 @@ function TransformationCard({ images, title, beforeUrl }) {
 }
 
 /** One submitted request: status, review notes, results, resubmit. */
+// Time since the request was sent (m:ss), shown inside the spinning ring.
+// Counts from submittedAt when it is known and recent, otherwise from when the card appeared.
+export function WaitTimer({ since }) {
+  const [start] = useState(() => {
+    const t = Date.parse(since || '');
+    return Number.isFinite(t) && Date.now() - t >= 0 && Date.now() - t < 3600e3 ? t : Date.now();
+  });
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, []);
+  const sec = Math.max(0, Math.floor((now - start) / 1000));
+  const txt = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  return <div className="wf-ring" role="timer" aria-label={`Waiting ${txt}`}><span className="wf-ring-time">{txt}</span></div>;
+}
+
 export default function RequestCard({ request, onResubmit, onStatus }) {
   const { req, error, refresh } = useRequestPolling(request.id, request);
   const r = req || request;
@@ -180,14 +193,13 @@ export default function RequestCard({ request, onResubmit, onStatus }) {
         </div>
       </header>
 
-      {/* While it is being made: show what Weekend-Live offers, right in the card. */}
+      {/* While it is being made: the wait time ("While you wait" is in the pop-up). */}
       {ACTIVE_STATUSES.includes(r.status) && (
         <>
           <div className="wf-making" role="status">
-            <div className="wf-ring" aria-hidden="true"><span>✦</span></div>
+            <WaitTimer since={r.submittedAt} />
             <p className="wf-making-h">Creating your design…</p>
           </div>
-          <WhileYouWait />
         </>
       )}
       {r.status === 'PendingReview' && <p className="wf-note">Our team reviews manual requests before generating. No image yet is normal — we will update this card.</p>}

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import StartChooser from '../sections/StartChooser.jsx';
 import DesignBeforeYouBuild from '../sections/DesignBeforeYouBuild.jsx';
 import Pillars from '../sections/Pillars.jsx';
@@ -23,7 +23,6 @@ const SECTIONS = [
   { name: 'membership', anchor: 'club', minHeight: 640, load: () => import('../sections/Membership.jsx') },
 ];
 
-const NudgeModal = lazy(() => import('../features/nudge/NudgeModal.jsx'));
 
 // Sections that now have their own pages: old /#anchor links forward there.
 const MOVED = {
@@ -35,11 +34,10 @@ const MOVED = {
 export default function HomePage() {
   useHashScroll();
   const location = useLocation();
-  const [afterLoaded, setAfterLoaded] = useState(false);
 
   // Once the page has loaded and the browser is idle, prefetch every section
-  // chunk so scrolling never waits on the network, and mount the nudge.
-  useEffect(() => afterLoad(() => { SECTIONS.forEach((s) => s.load()); setAfterLoaded(true); }, 3000), []);
+  // chunk so scrolling never waits on the network.
+  useEffect(() => afterLoad(() => { SECTIONS.forEach((s) => s.load()); }, 3000), []);
   const navigate = useNavigate();
   // Links like /#diy from other pages: scroll once the home page is shown;
   // anchors of sections that moved to their own page are forwarded there.
@@ -56,7 +54,6 @@ export default function HomePage() {
         <ErrorBoundary inline name="start here"><Pillars /></ErrorBoundary>
         {SECTIONS.map((s) => <LazySection key={s.name} {...s} />)}
       </main>
-      {afterLoaded && <Suspense fallback={null}><NudgeModal /></Suspense>}
     </>
   );
 }

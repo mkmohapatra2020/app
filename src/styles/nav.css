@@ -200,3 +200,22 @@
   .nav .nav-list-only > .nav-menu-btn{display:none;}
   .nav .nav-list-only .nav-dropdown{display:block;padding:2px 0 6px;}
 }
+/* Phones: account row at the top of the ☰ menu; menu groups open with a tap. */
+@media (max-width:1279px){
+  .nav .nav-account{border-top:0;margin-top:0;padding-top:2px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px;}
+  .nav .nav-account-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .nav .nav-account .nav-account-signin,.nav .nav-account .nav-account-join{display:flex !important;justify-content:center;align-items:center;padding:12px 10px !important;border-radius:12px;font-weight:700;text-align:center !important;}
+  .nav .nav-account .nav-account-signin{background:var(--gold);color:#241708 !important;}
+  .nav .nav-account .nav-account-join{border:1.5px solid var(--gold);color:var(--heading) !important;}
+}
+.nav .nav-group-btn{width:calc(100% - 20px);background:none;border:0;cursor:pointer;padding:12px 0;margin:2px 10px;font-size:.78rem;text-align:left;}
+.nav .nav-group-btn::after{display:none;}
+.nav .nav-group-btn .nav-caret{margin-left:auto;transition:transform .2s ease;}
+.nav .nav-group-btn.is-open .nav-caret{transform:rotate(180deg);}
+@media (max-width:760px){ .nav .nav-list-only .nav-mega-group{border-bottom:1px solid var(--line);} }
+.nav .nav-links .nav-group-btn{display:flex;align-items:center;}
+.nav .nav-links .nav-account a.nav-account-signin{color:#241708 !important;}
+/* Follows the theme: dark text in the light theme, light text in dark/forest. */
+.nav .nav-links .nav-account a.nav-account-join{color:var(--heading) !important;background:transparent;}
+/* Laptop/desktop: "More" sits on the right, next to search, language, cart and Sign in. */
+@media (min-width:1280px){ .nav .nav-links{margin-left:auto;margin-right:14px;} }

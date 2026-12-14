@@ -432,3 +432,32 @@
   .chooser-green .chooser-btn{box-shadow:0 4px 0 #124A30,0 8px 16px rgba(18,74,48,.3);}
   .chooser-free{margin-top:12px;font-size:.85rem;}
 }
+
+/* Start tiles: more prominent — thicker coloured frame, coloured glow, bigger title,
+   icon in a coloured badge. (Adds no height, so both still fit one phone screen.) */
+.chooser-card{border-width:3px;}
+.chooser-gold{border-color:#F0B54E;box-shadow:0 0 0 4px rgba(240,181,78,.22),0 18px 44px rgba(217,149,42,.38);}
+.chooser-green{border-color:#4CC285;box-shadow:0 0 0 4px rgba(76,194,133,.22),0 18px 44px rgba(31,107,71,.42);}
+.chooser-gold:hover{border-color:#FFCB6B;box-shadow:0 0 0 6px rgba(240,181,78,.32),0 22px 50px rgba(217,149,42,.5);}
+.chooser-green:hover{border-color:#6BD9A0;box-shadow:0 0 0 6px rgba(76,194,133,.32),0 22px 50px rgba(31,107,71,.55);}
+.chooser-card h2{font-size:clamp(1.5rem,2.8vw,1.95rem);font-weight:800;letter-spacing:-.01em;}
+.chooser-gold h2{color:#FFD58A;}
+.chooser-green h2{color:#9FEBC2;}
+.chooser-card .chooser-icon{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;font-size:1.5rem;text-shadow:none;}
+.chooser-gold .chooser-icon{background:#F0B54E;}
+.chooser-green .chooser-icon{background:#4CC285;}
+@media (prefers-reduced-motion: no-preference){
+  .chooser-card{animation:chooser-glow 3.2s ease-in-out infinite;}
+  .chooser-green{animation-delay:1.6s;}
+}
+@keyframes chooser-glow{50%{filter:brightness(1.08);}}
+@media (max-width:700px){
+  .chooser-card h2{font-size:1.3rem;}
+  .chooser-card .chooser-icon{width:34px;height:34px;font-size:1.1rem;}
+  .chooser-gold{box-shadow:0 0 0 3px rgba(240,181,78,.25),0 10px 26px rgba(217,149,42,.4);}
+  .chooser-green{box-shadow:0 0 0 3px rgba(76,194,133,.25),0 10px 26px rgba(31,107,71,.45);}
+}
+/* Phones: tile titles always on one line ("DIY Ideas & Workshops"), shrinking on narrow screens. */
+@media (max-width:700px){
+  .chooser-card h2{white-space:nowrap;font-size:min(1.3rem,5.4vw);letter-spacing:-.015em;}
+}

@@ -63,7 +63,6 @@ const pages = {
   RealEstate: lazy(() => import('./features/realEstate/routes/realEstateRoutes.tsx')),
 };
 const loadFooter = () => import('./components/layout/Footer.jsx');
-const WelcomeModal = lazy(() => import('./features/membership/WelcomeModal.jsx'));
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -96,7 +95,6 @@ function Layout() {
       </ErrorBoundary>
       <LazySection name="footer" anchor="contact" minHeight={420} load={loadFooter} />
       <HelpButton />
-      <ErrorBoundary inline name="welcome"><Suspense fallback={null}><WelcomeModal /></Suspense></ErrorBoundary>
     </>
   );
 }

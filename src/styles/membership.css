@@ -273,3 +273,36 @@
 [data-theme="dark"] .wf-making-h{color:#F4EEDC;}
 @keyframes wf-twinkle{50%{transform:scale(.82);opacity:.75;}}
 @media (prefers-reduced-motion: reduce){.wf-ring::before,.wf-ring span{animation:none;}}
+/* Ring with the wait time inside. */
+.wf-making .wf-ring{width:58px;height:58px;}
+.wf-making .wf-ring::before{border-width:3px;}
+.wf-ring .wf-ring-time{font:700 .95rem 'Work Sans',sans-serif;font-variant-numeric:tabular-nums;color:#B97A1E;animation:none;}
+[data-theme="dark"] .wf-ring .wf-ring-time,[data-theme="forest"] .wf-ring .wf-ring-time{color:#F0C784;}
+.wf-making-h{font-size:1.15rem;}
+/* Design Studio: "Creating your design…" pop-up after Submit (closes itself when done). */
+.genpop{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:16px;background:rgba(20,12,4,.62);backdrop-filter:blur(3px);animation:genpop-fade .2s ease;}
+.genpop-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px 20px 18px;border-radius:22px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4);animation:genpop-up .25s ease;}
+.genpop-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(127,110,90,.15);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer;}
+.genpop-making{justify-content:center;margin:26px 0 6px;}
+.genpop .wf-making-h{white-space:nowrap;}
+.genpop .wyw{margin-top:14px;}
+@keyframes genpop-fade{from{opacity:0;}}
+@keyframes genpop-up{from{opacity:0;transform:translateY(12px) scale(.98);}}
+@media (prefers-reduced-motion: reduce){.genpop,.genpop-card{animation:none;}}
+/* Phones: a small pop-up in the middle, with space above and below. */
+@media (max-width:600px){
+  .genpop{padding:16px 22px;}
+  .genpop-card{width:100%;max-width:340px;max-height:72vh;padding:14px 14px 12px;border-radius:18px;}
+  .genpop-x{top:6px;right:6px;width:30px;height:30px;font-size:1.2rem;}
+  .genpop-making{margin:20px 0 4px;gap:8px;}
+  .genpop .wf-making .wf-ring{width:46px;height:46px;}
+  .genpop .wf-ring .wf-ring-time{font-size:.8rem;}
+  .genpop .wf-making-h{font-size:1rem;}
+  .genpop .wyw{margin-top:8px;}
+  .genpop .wyw-eyebrow{font-size:.62rem;margin-bottom:6px;}
+  .genpop .wyw-img{height:105px;}
+  .genpop .wyw-body{padding:8px 10px;}
+  .genpop .wyw-title{font-size:.9rem;}
+  .genpop .wyw-text{font-size:.8rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .genpop .wyw-dots{margin-top:6px;}
+}

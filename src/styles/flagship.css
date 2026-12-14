@@ -388,3 +388,32 @@
 .studio-goal:hover{border-color:var(--forest-soft);}
 .studio-goal.sel{background:var(--forest);border-color:var(--forest);color:#fff;}
 .studio-goal:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+
+/* Design Studio, simplified: 3 steps + "More options" + a short checklist. */
+.studio-simple .studio-main{display:grid;gap:16px;}
+.studio-simple .studio-step.is-done{border-color:#7DBF95;}
+.studio-simple .studio-step.is-done .studio-num{background:#2E7D57;}
+.studio-ideas{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.studio-ideas .chip{cursor:pointer;font-size:.86rem;}
+.studio-showall{margin-top:10px;}
+.studio-more{padding:0;}
+.studio-more > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:18px 22px;font:600 1.05rem 'Fraunces',serif;color:var(--heading);}
+.studio-more > summary::-webkit-details-marker{display:none;}
+.studio-more > summary::before{content:'+';display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font:700 1.1rem 'Work Sans',sans-serif;color:var(--ink-soft);}
+.studio-more[open] > summary::before{content:'−';}
+.studio-more > summary em{font:400 .85rem 'Work Sans',sans-serif;}
+.studio-more[open]{padding:0 22px 20px;}
+.studio-more[open] > summary{padding:18px 0;}
+.studio-sub{font:700 .78rem 'Work Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text);margin:18px 0 8px;}
+.studio-more > summary + * .studio-sub:first-child,.studio-more > summary + .studio-sub{margin-top:4px;}
+.studio-check{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.studio-check li{padding:10px 12px;border-radius:12px;border:1px dashed var(--line);color:var(--ink-soft);font-weight:600;}
+.studio-check li.ok{border-style:solid;border-color:#7DBF95;background:rgba(46,125,87,.08);color:var(--heading);}
+.studio-go{min-height:54px;font-size:1.08rem;}
+@media (max-width:700px){
+  .studio-simple .studio-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .studio-simple .studio-cat{padding:10px 10px;min-height:0;gap:2px;}
+  .studio-simple .studio-cat strong{font-size:.92rem;line-height:1.2;}
+  .studio-simple .studio-cat small{display:none;}
+  .studio-simple .studio-step{padding:16px;}
+}
