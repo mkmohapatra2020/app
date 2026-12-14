@@ -240,3 +240,36 @@
 .assign-facts dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere;}
 .assign-confirm{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface,#fff);display:grid;gap:10px;}
 .assign-confirm p{margin:0;}
+
+/* ---- "While you wait": what Weekend-Live offers, shown during AI image jobs ---- */
+.wyw{margin:16px auto 0;max-width:560px;width:100%;text-align:left;}
+.wyw-eyebrow{margin:0 0 8px;font:700 .72rem 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);text-align:center;}
+.wyw-card{display:grid;grid-template-columns:150px 1fr;gap:0;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;box-shadow:0 8px 22px rgba(36,23,8,.10);animation:wyw-in .45s ease;transition:transform .2s ease,box-shadow .2s ease;}
+.wyw-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(36,23,8,.16);}
+.wyw-img{width:100%;height:100%;min-height:118px;object-fit:cover;}
+.wyw-body{display:flex;flex-direction:column;gap:4px;padding:14px 16px;}
+.wyw-title{font:700 1.02rem 'Work Sans',sans-serif;color:var(--heading);}
+.wyw-text{font-size:.92rem;line-height:1.45;color:var(--ink-soft);}
+.wyw-more{margin-top:auto;font-weight:700;font-size:.86rem;color:var(--accent-text);}
+.wyw-dots{display:flex;justify-content:center;gap:6px;margin-top:10px;}
+.wyw-dots button{width:8px;height:8px;padding:0;border:0;border-radius:8px;background:var(--line);cursor:pointer;transition:width .25s ease,background .25s ease;}
+.wyw-dots button.is-on{width:22px;background:var(--gold);}
+.wyw-dots button:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+@keyframes wyw-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+@media (prefers-reduced-motion: reduce){.wyw-card{animation:none;}}
+@media (max-width:520px){.wyw-card{grid-template-columns:1fr;}.wyw-img{height:130px;min-height:0;}}
+
+/* Design Studio: "While you wait" inside an in-progress request card (narrow → stacked). */
+.wf-card .wyw{margin:10px 0 0;max-width:none;}
+.wf-card .wyw-eyebrow{text-align:left;}
+.wf-card .wyw-card{grid-template-columns:1fr;box-shadow:none;}
+.wf-card .wyw-img{height:150px;min-height:0;}
+/* In-progress card: small spinning ring beside "Creating your design…" */
+.wf-making{display:flex;align-items:center;gap:10px;margin:10px 0 2px;}
+.wf-ring{position:relative;flex:none;width:30px;height:30px;display:grid;place-items:center;}
+.wf-ring::before{content:"";position:absolute;inset:0;border-radius:50%;border:2.5px solid rgba(201,138,43,.22);border-top-color:#D9952A;border-right-color:#E1A94C;animation:try-spin 1.4s linear infinite;}
+.wf-ring span{font-size:.75rem;color:#D9952A;animation:wf-twinkle 1.6s ease-in-out infinite;}
+.wf-making-h{margin:0;font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;line-height:1.2;color:var(--ink);}
+[data-theme="dark"] .wf-making-h{color:#F4EEDC;}
+@keyframes wf-twinkle{50%{transform:scale(.82);opacity:.75;}}
+@media (prefers-reduced-motion: reduce){.wf-ring::before,.wf-ring span{animation:none;}}

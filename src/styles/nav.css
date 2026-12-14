@@ -189,6 +189,14 @@
 .nav .nav-tone-green{background:#1F6B47;color:#fff !important;}
 .nav .nav-tone-green:hover,.nav .nav-tone-green.is-active{background:#23794F;}
 .nav .nav-tone.is-active{box-shadow:0 0 0 2px var(--parchment),0 0 0 4px currentColor;}
+/* Tablets / narrow windows (☰ menu): the two coloured buttons stay, full width. */
 @media (max-width:1279px){
   .nav .nav-tone{display:flex;justify-content:center;margin:6px 0;padding:14px 16px !important;font-size:1.05rem;}
+}
+/* Phones only: no coloured buttons (the home screen already has the two big cards),
+   and "More" is shown fully opened as a plain list — no extra tap. */
+@media (max-width:760px){
+  .nav .nav-tone-item{display:none;}
+  .nav .nav-list-only > .nav-menu-btn{display:none;}
+  .nav .nav-list-only .nav-dropdown{display:block;padding:2px 0 6px;}
 }

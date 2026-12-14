@@ -192,7 +192,7 @@ export default function Nav() {
               </div>
             </li>
           ) : (
-            <li key={m.key} style={{ '--i': i }}>
+            <li key={m.key} className={m.tone ? 'nav-tone-item' : undefined} style={{ '--i': i }}>
               <NavLink to={m.to} data-key={m.key} onClick={() => rememberSection(m.key)} className={({ isActive }) => `nav-studio${m.tone ? ` nav-tone nav-tone-${m.tone}` : ''}${isActive || activeKey === m.key ? ' is-active' : ''}`}>{m.icon && <span className="nav-menu-icon" aria-hidden="true">{m.icon}</span>}{t(m.label)}</NavLink>
             </li>
           )))}

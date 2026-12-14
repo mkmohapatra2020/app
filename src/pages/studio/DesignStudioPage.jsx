@@ -37,7 +37,13 @@ export default function DesignStudioPage() {
   const onStatus = (r) => setLatest((m) => ({ ...m, [r.id]: r }));
   const active = list.filter((r) => ['Submitted', 'Queued', 'Processing', 'Generating', 'ChangesRequested'].includes(r.status)).length;
 
-  const onSubmitted = (req) => { setFresh((f) => [req, ...f]); setResume(null); refreshMembership(); setTab('requests'); };
+  // After submitting, show the request list from its top (the form was long, so the
+  // page would otherwise stay scrolled down at the footer).
+  const toTabs = () => requestAnimationFrame(() => {
+    const el = document.querySelector('.studio .tabs');
+    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 90), behavior: 'smooth' });
+  });
+  const onSubmitted = (req) => { setFresh((f) => [req, ...f]); setResume(null); refreshMembership(); setTab('requests'); toTabs(); };
   const onResubmit = (req) => { setResume(req); setTab('new'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
   return (

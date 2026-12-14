@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import WhileYouWait from '../../components/common/WhileYouWait.jsx';
 import { useSearchParams } from 'react-router-dom';
 import PageShell, { EmptyState, SkeletonGrid } from '../../components/common/PageShell.jsx';
 import useApi from '../../hooks/useApi.js';
@@ -98,6 +99,7 @@ function ImageGenerator({ quota, onGenerated, preset }) {
         {gen.loading ? <><span className="try-btn-spinner" aria-hidden="true" /> Generating… {elapsed}s</> : 'Generate'}
       </button>
       {gen.loading && <div className="imggen-progress" role="status"><span className="slide-spinner" aria-hidden="true" /><p>Creating your image — this usually takes 20–60 seconds.</p></div>}
+      {gen.loading && <WhileYouWait />}
       {gen.data?.url && !gen.loading && (
         <figure className="imggen-result" aria-live="polite">
           <img src={gen.data.url} alt={`Generated image: ${prompt}`} />

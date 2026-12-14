@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import BeforeAfter from '../../components/common/BeforeAfter.jsx';
 import { ACTIVE_STATUSES, STOP_STATUSES, aiWorkflowService as W } from '../../services/aiWorkflowService.js';
+import WhileYouWait from '../../components/common/WhileYouWait.jsx';
 import { track } from '../../services/analytics.js';
 
 const POLL_START = 3000;
@@ -160,8 +161,18 @@ export default function RequestCard({ request, onResubmit, onStatus }) {
   const r = req || request;
   // Tell the list when the status moves, so the card is regrouped (e.g. In progress → Completed).
   useEffect(() => { if (r.status && r.status !== request.status) onStatus?.(r); }, [r.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  // A design finished while the page was open: bring its card (now with the result) into view.
+  const cardRef = useRef(null);
+  const wasActive = useRef(ACTIVE_STATUSES.includes(request.status));
+  const imgCount = (r.images || []).length;
+  useEffect(() => {
+    if (wasActive.current && r.status === 'Completed' && imgCount) {
+      wasActive.current = false;
+      cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [r.status, imgCount]);
   return (
-    <article className="card wf-card" aria-live="polite">
+    <article ref={cardRef} className="card wf-card" aria-live="polite">
       <header className="wf-card-head">
         <div>
           <div className="wf-tags"><StatusChip status={r.status} />{r.category && <span className="pill">{r.category}</span>}<span className="pill pill-quiet">{r.mode}</span></div>
@@ -169,7 +180,16 @@ export default function RequestCard({ request, onResubmit, onStatus }) {
         </div>
       </header>
 
-      {ACTIVE_STATUSES.includes(r.status) && <p className="wf-wait"><span className="slide-spinner" aria-hidden="true" /> {['Processing', 'Generating'].includes(r.status) ? 'Generating your design — usually under two minutes.' : 'Queued for generation…'}</p>}
+      {/* While it is being made: show what Weekend-Live offers, right in the card. */}
+      {ACTIVE_STATUSES.includes(r.status) && (
+        <>
+          <div className="wf-making" role="status">
+            <div className="wf-ring" aria-hidden="true"><span>✦</span></div>
+            <p className="wf-making-h">Creating your design…</p>
+          </div>
+          <WhileYouWait />
+        </>
+      )}
       {r.status === 'PendingReview' && <p className="wf-note">Our team reviews manual requests before generating. No image yet is normal — we will update this card.</p>}
       {r.status === 'ChangesRequested' && (
         <div className="wf-review" role="status">
